@@ -1,0 +1,499 @@
+/* WAEI YUDAWI V23.2 - additive premium interactions
+ * Public-only preferences and effects. No CMS writes, auth changes, Supabase calls,
+ * content edits, external audio assets, or changes to administrator permissions.
+ */
+(() => {
+  'use strict';
+  const GUARD = '__waeiPremiumUX23_2Installed';
+  if (window[GUARD]) return;
+  window[GUARD] = true;
+
+  const AUDIO_KEY = 'waei_audio_enabled_v1';
+  const PROGRESS_KEY = 'waei_progress_v1';
+  const $ = id => document.getElementById(id);
+  const safeRead = key => { try { return localStorage.getItem(key); } catch (_) { return null; } };
+  const safeWrite = (key, value) => { try { localStorage.setItem(key, value); return true; } catch (_) { return false; } };
+  const safeJSON = (key, fallback) => {
+    try { const value = JSON.parse(safeRead(key) || 'null'); return value && typeof value === 'object' && !Array.isArray(value) ? value : fallback; }
+    catch (_) { return fallback; }
+  };
+  let soundEnabled = safeRead(AUDIO_KEY) === '1';
+  let audioContext = null;
+  let masterGain = null;
+  let breathingTimer = 0;
+  let recoverySliderStart = null;
+  let storyCompleted = false;
+  let recoveryCompleted = false;
+  let clashCompleted = false;
+  const lastSoundAt = new Map();
+  let lastHapticAt = 0;
+  const reducedMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+
+  function progress() {
+    const raw = safeJSON(PROGRESS_KEY, {});
+    return {
+      storyIndex: Number.isInteger(raw.storyIndex) && raw.storyIndex >= 0 ? raw.storyIndex : null,
+      storyLabel: typeof raw.storyLabel === 'string' ? raw.storyLabel.slice(0, 120) : '',
+      recoveryIndex: Number.isInteger(raw.recoveryIndex) && raw.recoveryIndex >= 0 ? raw.recoveryIndex : null,
+      recoveryLabel: typeof raw.recoveryLabel === 'string' ? raw.recoveryLabel.slice(0, 120) : '',
+      recoveryMode: raw.recoveryMode === 'recovery' ? 'recovery' : 'impact'
+    };
+  }
+  function saveProgress(patch) {
+    const next = { ...progress(), ...patch, version: 1, updatedAt: Date.now() };
+    safeWrite(PROGRESS_KEY, JSON.stringify(next));
+  }
+
+  function getContext() {
+    if (audioContext) return audioContext;
+    const AudioCtor = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtor) return null;
+    try {
+      audioContext = new AudioCtor();
+      masterGain = audioContext.createGain();
+      masterGain.gain.value = soundEnabled ? 0.23 : 0;
+      masterGain.connect(audioContext.destination);
+      return audioContext;
+    } catch (_) { audioContext = null; masterGain = null; return null; }
+  }
+  function tone(frequency, start, duration, level = 0.5, type = 'sine', endFrequency = frequency) {
+    if (!audioContext || !masterGain) return;
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    const peak = Math.max(0.0001, Math.min(0.75, level * 0.22));
+    oscillator.type = type;
+    oscillator.frequency.setValueAtTime(Math.max(30, frequency), start);
+    if (endFrequency !== frequency) oscillator.frequency.exponentialRampToValueAtTime(Math.max(30, endFrequency), start + duration);
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.linearRampToValueAtTime(peak, start + Math.min(0.025, duration * 0.25));
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+    oscillator.connect(gain); gain.connect(masterGain);
+    oscillator.start(start); oscillator.stop(start + duration + 0.025);
+  }
+  function filteredNoise(start, duration, level = 0.3, lowpass = 1000, highpass = 120) {
+    if (!audioContext || !masterGain) return;
+    const length = Math.max(1, Math.floor(audioContext.sampleRate * duration));
+    const buffer = audioContext.createBuffer(1, length, audioContext.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < length; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(Math.sin(Math.PI * i / length), 1.45);
+    const source = audioContext.createBufferSource();
+    const low = audioContext.createBiquadFilter();
+    const high = audioContext.createBiquadFilter();
+    const gain = audioContext.createGain();
+    source.buffer = buffer;
+    low.type = 'lowpass'; low.frequency.value = lowpass;
+    high.type = 'highpass'; high.frequency.value = highpass;
+    gain.gain.value = Math.max(0.0001, Math.min(0.18, level * 0.12));
+    source.connect(low); low.connect(high); high.connect(gain); gain.connect(masterGain);
+    source.start(start); source.stop(start + duration + 0.02);
+  }
+  async function play(kind) {
+    if (!soundEnabled || document.visibilityState === 'hidden') return;
+    const now = (window.performance && performance.now) ? performance.now() : Date.now();
+    const minimumGap = kind === 'transition' || kind === 'tap' ? 120 : 180;
+    if (now - (lastSoundAt.get(kind) || 0) < minimumGap) return;
+    lastSoundAt.set(kind, now);
+    const context = getContext();
+    if (!context) return;
+    try {
+      if (context.state === 'suspended') await context.resume();
+      if (context.state !== 'running' || !masterGain || !soundEnabled) return;
+      masterGain.gain.setTargetAtTime(0.23, context.currentTime, 0.018);
+      const t = context.currentTime + 0.018;
+      switch (kind) {
+        case 'correct':
+          [523.25, 659.25, 783.99].forEach((f, i) => tone(f, t + i * 0.085, 0.22, 0.48, 'sine'));
+          break;
+        case 'wrong':
+          tone(311.13, t, 0.19, 0.42, 'sine', 293.66);
+          tone(261.63, t + 0.13, 0.22, 0.36, 'sine', 246.94);
+          break;
+        case 'soft':
+          tone(440, t, 0.12, 0.24, 'sine', 392);
+          break;
+        case 'tap':
+          tone(620, t, 0.055, 0.20, 'sine', 520);
+          break;
+        case 'transition':
+          filteredNoise(t, 0.18, 0.28, 1450, 260);
+          tone(392, t + 0.025, 0.17, 0.18, 'sine', 523.25);
+          break;
+        case 'discover':
+          [587.33, 739.99, 880].forEach((f, i) => tone(f, t + i * 0.09, 0.25, 0.32, 'sine'));
+          break;
+        case 'heart':
+          for (let i = 0; i < 2; i++) {
+            const at = t + i * 0.72;
+            tone(92, at, 0.13, 0.78, 'triangle', 72);
+            tone(155, at + 0.015, 0.07, 0.18, 'sine', 118);
+            tone(76, at + 0.17, 0.15, 0.60, 'triangle', 58);
+          }
+          break;
+        case 'breath':
+          filteredNoise(t, 0.72, 0.72, 1100, 180);
+          filteredNoise(t + 0.86, 0.78, 0.56, 760, 130);
+          break;
+        case 'labStart':
+          tone(392, t, 0.17, 0.28, 'sine', 493.88);
+          tone(587.33, t + 0.12, 0.20, 0.24, 'sine', 659.25);
+          filteredNoise(t, 0.12, 0.15, 1300, 500);
+          break;
+        case 'complete':
+          [392, 523.25, 659.25, 783.99].forEach((f, i) => tone(f, t + i * 0.115, 0.26, 0.36, 'sine'));
+          break;
+        case 'signature':
+          [440, 587.33, 783.99].forEach((f, i) => tone(f, t + i * 0.14, 0.32, 0.34, 'sine'));
+          break;
+      }
+    } catch (_) { /* Audio is an optional enhancement; never interrupt the core interaction. */ }
+  }
+  function vibrate(kind) {
+    if (document.visibilityState === 'hidden' || typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return false;
+    const hapticNow = Date.now();
+    if (hapticNow - lastHapticAt < 90) return false;
+    lastHapticAt = hapticNow;
+    const patterns = {
+      correct: [14], wrong: [10, 48, 10], neutral: [8], heart: [18, 62, 18],
+      transition: [7], simulation: [9], complete: [14, 42, 20]
+    };
+    try { return navigator.vibrate(patterns[kind] || [8]) === true; }
+    catch (_) { return false; }
+  }
+  function updateAudioButton() {
+    const button = $('wy-premium-audio-toggle');
+    if (!button) return;
+    button.setAttribute('aria-pressed', String(soundEnabled));
+    button.setAttribute('aria-label', soundEnabled ? '\u0643\u062a\u0645 \u0627\u0644\u0635\u0648\u062a' : '\u062a\u0641\u0639\u064a\u0644 \u0627\u0644\u0635\u0648\u062a');
+    button.title = soundEnabled ? '\u0643\u062a\u0645 \u0627\u0644\u0635\u0648\u062a' : '\u062a\u0641\u0639\u064a\u0644 \u0627\u0644\u0635\u0648\u062a';
+    button.innerHTML = `<i class="fa-solid ${soundEnabled ? 'fa-volume-high' : 'fa-volume-xmark'}" aria-hidden="true"></i>`;
+  }
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    safeWrite(AUDIO_KEY, soundEnabled ? '1' : '0');
+    if (masterGain && audioContext) masterGain.gain.setTargetAtTime(soundEnabled ? 0.23 : 0, audioContext.currentTime, 0.012);
+    updateAudioButton();
+    if (soundEnabled) void play('tap');
+  }
+  function hapticAndSound(kind, hapticKind = kind) { void play(kind); vibrate(hapticKind); }
+
+  function wrapGlobal(name, after) {
+    const original = window[name];
+    if (typeof original !== 'function' || original.__wyPremium23_2) return;
+    const wrapped = function (...args) {
+      const before = {
+        breathingDisabled: $('strawTestStartBtn')?.disabled === true,
+        screen: document.querySelector('[id^="screen-"]:not(.hidden)')?.id || ''
+      };
+      const result = original.apply(this, args);
+      try { after(args, result, before); } catch (_) { /* fail open */ }
+      return result;
+    };
+    Object.defineProperty(wrapped, '__wyPremium23_2', { value: true });
+    window[name] = wrapped;
+  }
+  function readScenarioChoice(scenarioIndex, choiceIndex) {
+    try {
+      if (typeof getLocal === 'function' && typeof KEY_SCENARIOS !== 'undefined' && typeof defaultPeerScenarios !== 'undefined') {
+        return getLocal(KEY_SCENARIOS, defaultPeerScenarios)?.[Number(scenarioIndex)]?.choices?.[Number(choiceIndex)];
+      }
+    } catch (_) {}
+    return null;
+  }
+  function installAnswerHooks() {
+    wrapGlobal('choosePlantAnswer', args => {
+      const correct = args[0] === 'no';
+      hapticAndSound(correct ? 'correct' : 'wrong');
+    });
+    wrapGlobal('selectScenarioChoice', args => {
+      const choice = readScenarioChoice(args[0], args[1]);
+      if (!choice) return;
+      if (choice.score === 'good') hapticAndSound('correct');
+      else if (choice.score === 'neutral') hapticAndSound('soft', 'neutral');
+      else hapticAndSound('wrong');
+    });
+    wrapGlobal('submitClashDecision', args => {
+      let choice = null;
+      try {
+        if (typeof getLocal === 'function' && typeof KEY_SCENARIOS !== 'undefined' && typeof defaultPeerScenarios !== 'undefined') {
+          const rows = getLocal(KEY_SCENARIOS, defaultPeerScenarios);
+          const currentIndex = typeof clashCurrentIndex !== 'undefined' ? clashCurrentIndex : 0;
+          choice = rows?.[Number(currentIndex) || 0]?.choices?.[Number(args[0])];
+        }
+      } catch (_) {}
+      if (!choice) return;
+      const delta = typeof choice.deltaPurity === 'number' ? choice.deltaPurity : choice.score === 'good' ? 0 : choice.score === 'neutral' ? -15 : -40;
+      if (delta === 0) hapticAndSound('correct');
+      else if (delta <= -30) hapticAndSound('wrong');
+      else hapticAndSound('soft', 'neutral');
+    });
+    wrapGlobal('startStrawBreathingTest', (_args, _result, before) => {
+      if (before.breathingDisabled) return;
+      clearTimeout(breathingTimer);
+      hapticAndSound('breath', 'simulation');
+      breathingTimer = window.setTimeout(() => {
+        const title = $('strawTestStatusTitle')?.textContent || '';
+        if (title.includes('\u0627\u0646\u062a\u0647\u062a \u0627\u0644\u0645\u062d\u0627\u0643\u0627\u0629')) hapticAndSound('complete');
+      }, 10350);
+    });
+    wrapGlobal('renderClashArenaCurrentRound', () => {
+      const playBox = $('clashArenaPlayBox'), resultBox = $('clashResultCelebrationBox');
+      if (playBox && resultBox && playBox.classList.contains('hidden') && !resultBox.classList.contains('hidden') && !clashCompleted) {
+        clashCompleted = true;
+        hapticAndSound('complete');
+      }
+    });
+    wrapGlobal('resetClashArenaQuiz', () => { clashCompleted = false; });
+  }
+
+  function parseCount(id) {
+    const match = String($(id)?.textContent || '').match(/(\d+)\s*\/\s*(\d+)/);
+    return match ? { current: Number(match[1]), total: Number(match[2]) } : null;
+  }
+  function inlineIndex(button, method) {
+    const value = button?.getAttribute('onclick') || '';
+    const match = value.match(new RegExp('\\.' + method + '\\((\\d+)\\)'));
+    return match ? Number(match[1]) : null;
+  }
+  function activeStepIndex(container) {
+    if (!container) return null;
+    const active = container.querySelector('.is-active[onclick], [aria-pressed="true"][onclick]');
+    return inlineIndex(active, 'storySet') ?? inlineIndex(active, 'recoverySet') ?? inlineIndex(active, 'chatScene');
+  }
+  function animateText(ids) {
+    if (reducedMotion.matches || document.documentElement.classList.contains('wy8-no-motion')) return;
+    ids.forEach(id => {
+      const element = $(id);
+      if (!element) return;
+      element.classList.remove('wy-premium-enter');
+      void element.offsetWidth;
+      element.classList.add('wy-premium-enter');
+    });
+  }
+  function saveStoryPosition() {
+    const container = $('wy-v7-story-steps');
+    const active = container?.querySelector('.wy-v7-step.is-active[onclick]');
+    const index = inlineIndex(active, 'storySet');
+    if (index === null || !active) return null;
+    const label = active.textContent.trim().slice(0, 120);
+    saveProgress({ storyIndex: index, storyLabel: label });
+    return { index, label };
+  }
+  function restoreStoryPosition() {
+    const saved = progress();
+    if (saved.storyIndex === null || !window.waeiV7?.storySet) return;
+    const steps = Array.from($('wy-v7-story-steps')?.querySelectorAll('.wy-v7-step[onclick]') || []);
+    if (!steps.length) return;
+    let target = saved.storyLabel ? steps.find(button => button.textContent.trim() === saved.storyLabel) : null;
+    if (!target && !saved.storyLabel) target = steps.find(button => inlineIndex(button, 'storySet') === saved.storyIndex);
+    const index = inlineIndex(target, 'storySet');
+    if (index !== null) window.waeiV7.storySet(index);
+  }
+  function saveRecoveryPosition() {
+    const container = $('wy-v7-recovery-phases');
+    const active = container?.querySelector('.wy-v7-step.is-active[onclick]');
+    const index = inlineIndex(active, 'recoverySet');
+    if (index === null || !active) return null;
+    const label = active.textContent.trim().slice(0, 120);
+    saveProgress({ recoveryIndex: index, recoveryLabel: label });
+    return { index, label };
+  }
+  function restoreRecoveryPosition() {
+    const saved = progress();
+    if (saved.recoveryMode !== 'recovery') return;
+    const steps = Array.from($('wy-v7-recovery-phases')?.querySelectorAll('.wy-v7-step[onclick]') || []);
+    if (!steps.length) return;
+    const target = saved.recoveryLabel ? steps.find(button => button.textContent.trim() === saved.recoveryLabel) : steps.find(button => inlineIndex(button, 'recoverySet') === saved.recoveryIndex);
+    const index = inlineIndex(target, 'recoverySet');
+    if (index === null) return;
+    window.waeiV8?.atlasMode('recovery');
+    window.waeiV7?.recoverySet(index);
+  }
+  function changedCount(before, after) { return !!before && !!after && before.current !== after.current; }
+  function onStoryNavigation(target) {
+    const before = parseCount('wy-v7-story-count');
+    queueMicrotask(() => {
+      const after = parseCount('wy-v7-story-count');
+      if (!changedCount(before, after)) return;
+      const completing = after.current === after.total && before.current < before.total && !storyCompleted;
+      if (completing) {
+        void play('transition');
+        storyCompleted = true;
+        hapticAndSound('signature', 'complete');
+      } else {
+        hapticAndSound('transition');
+      }
+      animateText(['wy-v7-story-title', 'wy-v7-story-speech', 'wy-v7-story-text', 'wy-v7-story-extra']);
+      saveStoryPosition();
+      if (!completing && after.current === 1 && before.current === before.total) {
+        storyCompleted = false;
+      }
+    });
+  }
+  function onRecoveryNavigation() {
+    const before = parseCount('wy-v7-recovery-count');
+    queueMicrotask(() => {
+      const after = parseCount('wy-v7-recovery-count');
+      if (!changedCount(before, after)) return;
+      const completing = after.current === after.total && before.current < before.total && !recoveryCompleted;
+      if (completing) {
+        void play('transition');
+        recoveryCompleted = true;
+        hapticAndSound('signature', 'complete');
+      } else {
+        hapticAndSound('transition');
+      }
+      animateText(['wy-v7-recovery-tag', 'wy-v7-recovery-title', 'wy-v7-recovery-detail']);
+      saveRecoveryPosition();
+      if (!completing && after.current === 1 && before.current === before.total) {
+        recoveryCompleted = false;
+      }
+    });
+  }
+  function installSwitchHook() {
+    wrapGlobal('switchMainScreen', (args, _result, before) => {
+      const next = String(args[0] || '');
+      if (next && next !== before.screen) hapticAndSound('transition');
+      if (next === 'screen-sayno') requestAnimationFrame(restoreStoryPosition);
+      if (next === 'screen-anatomy') requestAnimationFrame(restoreRecoveryPosition);
+    });
+  }
+
+  function organKind(target) {
+    if (!target) return '';
+    const id = target.dataset.wyOrganId || target.dataset.wyOrganPillId || target.dataset.point || '';
+    const label = (target.getAttribute('aria-label') || target.textContent || '').trim();
+    if (id === 'org-3' || id === 'heart' || label.includes('\u0627\u0644\u0642\u0644\u0628')) return 'heart';
+    if (id === 'org-2' || id === 'lungs' || label.includes('\u0627\u0644\u0631\u0626\u062a\u0627\u0646')) return 'lungs';
+    return 'organ';
+  }
+  function pulseHeart(target) {
+    if (target) {
+      target.classList.remove('wy-premium-heart-pulse');
+      void target.offsetWidth;
+      target.classList.add('wy-premium-heart-pulse');
+      window.setTimeout(() => target.classList.remove('wy-premium-heart-pulse'), 1400);
+    }
+    hapticAndSound('heart');
+  }
+  function onDocumentClick(event) {
+    const target = event.target?.closest?.('button,summary,[role="button"]');
+    if (!target || target.id === 'wy-premium-audio-toggle') return;
+
+    if (target.matches('#wy-v7-story-next, #wy-v7-story-prev, #wy-v7-story-steps .wy-v7-step')) {
+      onStoryNavigation(target); return;
+    }
+    if (target.matches('#wy-v7-recovery-next, #wy-v7-recovery-prev, #wy-v7-recovery-phases .wy-v7-step')) {
+      onRecoveryNavigation(); return;
+    }
+    if (target.matches('#wy-v7-chat-scenes .wy-v7-step')) {
+      const before = $('wy-v7-chat-scenes')?.querySelector('.is-active')?.textContent.trim() || '';
+      queueMicrotask(() => {
+        const after = $('wy-v7-chat-scenes')?.querySelector('.is-active')?.textContent.trim() || '';
+        if (before && after && before !== after) { hapticAndSound('transition'); animateText(['wy-v7-chat-bubbles', 'wy-v7-chat-choices']); }
+      });
+      return;
+    }
+    if (target.matches('#wy-v7-chat-choices .wy-v7-choice')) { hapticAndSound('tap', 'neutral'); return; }
+
+    if (target.matches('#wy-v7-recovery-organs button, #anatomyHotspotsContainer .wy-anatomy-hotspot, #anatomyOrgansPillButtons .wy-organ-pill, #wy9-atlas-stage .wy9-hotspot')) {
+      const kind = organKind(target);
+      if (kind === 'heart') pulseHeart(target);
+      else if (kind === 'lungs') void play('breath');
+      else void play('discover');
+      return;
+    }
+
+    if (target.matches('#wy11-show-recovery')) { saveProgress({ recoveryMode: 'recovery' }); hapticAndSound('transition'); return; }
+    if (target.matches('#wy11-show-impact')) { saveProgress({ recoveryMode: 'impact' }); hapticAndSound('transition'); return; }
+    if (target.matches('#wy11-recovery-slider')) return;
+
+    if (target.matches('#wy8-lab-tabs [data-action="lab"]')) {
+      const before = $('wy8-lab-tabs')?.querySelector('[aria-selected="true"]')?.dataset.key || '';
+      queueMicrotask(() => {
+        const after = $('wy8-lab-tabs')?.querySelector('[aria-selected="true"]')?.dataset.key || '';
+        if (before !== after) { hapticAndSound('transition'); animateText(['wy8-lab-stage', 'wy8-lab-controls']); }
+      });
+      return;
+    }
+    if (target.matches('#wy8-lab-controls [data-action="run"]')) {
+      const wasPlaying = $('wy8-lab-stage')?.classList.contains('is-playing') || false;
+      queueMicrotask(() => {
+        const isPlaying = $('wy8-lab-stage')?.classList.contains('is-playing') || false;
+        if (wasPlaying !== isPlaying) {
+          if (isPlaying) hapticAndSound('labStart', 'simulation');
+          else hapticAndSound('complete');
+          animateText(['wy8-lab-controls']);
+        }
+      });
+      return;
+    }
+    if (target.matches('#wy8-lab-controls [data-action="material"], #wy8-lab-controls [data-action="aero"], .wy-v7-fact-button, #mythCardsGrid .wy-pdf-myth-reveal summary, #wy-plant-feedback .wy-pdf-card summary')) {
+      void play('discover'); return;
+    }
+    if (target.matches('#wy14-lab-switch [data-wy14-lab]')) {
+      const before = target.getAttribute('aria-pressed');
+      queueMicrotask(() => { if (target.getAttribute('aria-pressed') !== before) hapticAndSound('transition'); });
+      return;
+    }
+    if (target.matches('#wy14-classic [data-wy14-burn]')) {
+      const wasBurning = target.closest('.wy14-sim')?.classList.contains('is-burning') || false;
+      if (wasBurning) hapticAndSound('complete');
+      else hapticAndSound('labStart', 'simulation');
+      animateText(['wy14-classic']);
+      return;
+    }
+    if (target.matches('#wy14-classic [data-wy14-chem]')) { void play('discover'); return; }
+    if (target.matches('#strawTestStartBtn')) return; // The guarded function wrapper owns this simulation's sound and finish event.
+  }
+  function onSliderInput(event) {
+    if (event.target?.id === 'wy11-recovery-slider' && recoverySliderStart === null) recoverySliderStart = parseCount('wy-v7-recovery-count');
+  }
+  function onSliderChange(event) {
+    if (event.target?.id !== 'wy11-recovery-slider') return;
+    const before = recoverySliderStart;
+    recoverySliderStart = null;
+    queueMicrotask(() => {
+      const after = parseCount('wy-v7-recovery-count');
+      if (!changedCount(before, after)) return;
+      const completing = after.current === after.total && before.current < before.total && !recoveryCompleted;
+      if (completing) {
+        void play('transition');
+        recoveryCompleted = true;
+        hapticAndSound('signature', 'complete');
+      } else {
+        hapticAndSound('transition');
+      }
+      animateText(['wy-v7-recovery-tag', 'wy-v7-recovery-title', 'wy-v7-recovery-detail']);
+      saveRecoveryPosition();
+      if (!completing && after.current === 1 && before.current === before.total) {
+        recoveryCompleted = false;
+      }
+    });
+  }
+
+  function installAudioButton() {
+    const button = $('wy-premium-audio-toggle');
+    if (!button || button.dataset.wyPremiumBound === 'true') return;
+    button.dataset.wyPremiumBound = 'true';
+    button.addEventListener('click', toggleSound);
+    updateAudioButton();
+  }
+  function install() {
+    installAudioButton();
+    installAnswerHooks();
+    installSwitchHook();
+    document.addEventListener('click', onDocumentClick, true);
+    document.addEventListener('input', onSliderInput, true);
+    document.addEventListener('change', onSliderChange, true);
+    window.addEventListener('storage', event => {
+      if (event.key === AUDIO_KEY) { soundEnabled = event.newValue === '1'; updateAudioButton(); }
+    });
+    // Restore only the last public learning position when the visitor reopens that section.
+    // This is local to this browser and never sent to the CMS or Supabase.
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => window.setTimeout(install, 0), { once: true });
+  } else {
+    window.setTimeout(install, 0);
+  }
+})();

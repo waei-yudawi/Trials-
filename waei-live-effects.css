@@ -676,3 +676,15 @@ main [id^=screen-] .text-xs{font-size:calc(.75rem * var(--wy11-font-scale))}main
 .wy-pdf-source-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:9px}
 .wy-pdf-source-link{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;border:1px solid #eadbdd;border-radius:13px;background:#fff;color:#7d2938;font:800 .78rem/1.7 Cairo,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(75,35,45,.04)}
 .wy-pdf-source-link:hover,.wy-pdf-source-link:focus-visible{border-color:#982b2b;background:#fff7f7;outline:2px solid #982b2b22;outline-offset:2px}
+
+/* V23 navigation cleanup: clear separation between main tabs and journey steps. */
+#wy-refusal-v7 .wy-v7-tabs{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+#wy-refusal-v7 .wy-v7-tab{min-width:0;min-height:58px;justify-content:center}
+#wy-refusal-v7 .wy-v7-tab span{line-height:1.4;text-align:center}
+#wy-refusal-v7 .wy-v7-stage-label{font:800 .82rem/1.5 Cairo,sans-serif;color:#526075;margin:3px 0 7px;text-align:right}
+#wy-v7-panel-0 .wy-v7-milestones{display:flex!important;grid-template-columns:none!important;flex-wrap:nowrap!important;gap:7px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:3px 1px 10px;margin:0 0 12px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+#wy-v7-panel-0 .wy-v7-step{display:inline-flex!important;flex:0 0 auto;align-items:center;justify-content:center;gap:8px;min-width:max-content;min-height:42px;padding:8px 12px;border-radius:999px;white-space:nowrap;scroll-snap-align:start;font-size:.78rem}
+#wy-v7-panel-0 .wy-v7-step .wy-v7-step-dot{width:8px;height:8px;flex:0 0 8px;border-radius:50%}
+#wy-v7-panel-0 .wy-v7-content-grid{margin-top:2px}
+#wy-v7-panel-1 .wy-pdf-section:first-of-type{margin-top:12px}
+@media(max-width:520px){#wy-refusal-v7 .wy-v7-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#wy-refusal-v7 .wy-v7-tab{min-height:48px;padding:7px 6px;font-size:.76rem}#wy-refusal-v7 .wy-v7-tab small{display:none}#wy-v7-panel-0 .wy-v7-step{font-size:.72rem;padding:7px 10px}}

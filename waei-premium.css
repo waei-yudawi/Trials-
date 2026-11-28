@@ -1,0 +1,38 @@
+/* WAEI YUDAWI V23.2 - restrained visual and motion layer */
+.wy-premium-header{
+  background:rgba(255,255,255,.91);
+  border-bottom-color:rgba(226,232,240,.78);
+  box-shadow:0 2px 14px rgba(23,41,68,.035);
+  -webkit-backdrop-filter:blur(11px) saturate(112%);
+  backdrop-filter:blur(11px) saturate(112%);
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .wy-premium-header{background:rgba(255,255,255,.97)}
+}
+.wy-premium-audio-toggle{
+  width:36px;height:36px;min-width:36px;display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid rgba(153,27,27,.18);border-radius:11px;background:rgba(255,255,255,.72);
+  color:#991b1b;font-size:14px;line-height:1;flex-shrink:0;
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .18s ease;
+}
+.wy-premium-audio-toggle[aria-pressed="true"]{background:rgba(153,27,27,.075);border-color:rgba(153,27,27,.38);color:#7f1d1d}
+.wy-premium-audio-toggle:active{transform:scale(.96)}
+.wy-premium-audio-toggle:focus-visible{outline:2px solid #991b1b;outline-offset:3px}
+.wy-premium-enter{animation:wy-premium-enter .24s ease-out both}
+@keyframes wy-premium-enter{from{transform:translateY(5px)}to{transform:translateY(0)}}
+.wy-premium-heart-pulse .wy-organ-marker{animation:wy-premium-heart-marker .62s ease-out 2}
+.wy-premium-heart-pulse.wy9-hotspot{animation:wy-premium-heart-hotspot .62s ease-out 2}
+@keyframes wy-premium-heart-marker{
+  0%,100%{transform:scale(1)}35%{transform:scale(1.10)}65%{transform:scale(1.025)}
+}
+@keyframes wy-premium-heart-hotspot{
+  0%,100%{transform:translate(-50%,-50%) scale(1)}35%{transform:translate(-50%,-50%) scale(1.10)}65%{transform:translate(-50%,-50%) scale(1.025)}
+}
+@media(max-width:420px){
+  .wy-premium-audio-toggle{width:33px;height:33px;min-width:33px;border-radius:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .wy-premium-audio-toggle,.wy-premium-enter,.wy-premium-heart-pulse .wy-organ-marker,.wy-premium-heart-pulse.wy9-hotspot{animation:none!important;transition:none!important}
+}
+
+.wy8-no-motion .wy-premium-enter,.wy8-no-motion .wy-premium-heart-pulse .wy-organ-marker,.wy8-no-motion .wy-premium-heart-pulse.wy9-hotspot{animation:none!important}

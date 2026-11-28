@@ -7,7 +7,7 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">  
     <meta http-equiv="Pragma" content="no-cache">  
     <meta http-equiv="Expires" content="0">
-    <meta name="waei-release" content="23.0">
+    <meta name="waei-release" content="23.1">
     <!-- V22: stable shell; cloud-confirmed content only on first visit. No blocking loading screen. -->
     <style id="wy17-first-paint">
       .hidden{display:none!important}
@@ -548,7 +548,8 @@
         @media(max-width:680px){.wy-team-journey{grid-template-columns:1fr;padding:.9rem;gap:.75rem}.wy-team-arrow{transform:rotate(-90deg)}.wy-team-feature-head{padding:1rem}.wy-team-before,.wy-team-after{padding:1.15rem}.wy-team-impact{margin:0 .9rem .9rem}.wy-team-member-picker{width:100%}}
         @media(prefers-reduced-motion:reduce){.wy-team-feature{animation:none}#wy-team-progress-fill,.wy-team-member-tab{transition:none}}
     </style>  
-    <link rel="stylesheet" href="./waei-live-effects.css?v=23.0">
+    <link rel="stylesheet" href="./waei-live-effects.css?v=23.2">
+    <link rel="stylesheet" href="./waei-premium.css?v=23.2">
 </head>  
 <body class="min-h-screen flex flex-col justify-between selection:bg-crimson selection:text-white">  
   
@@ -568,7 +569,7 @@
     </header>  
   
     <!-- HEADER / NAVIGATION (LIGHT CLINICAL THEME) -->  
-    <nav class="sticky top-0 bg-white/95 backdrop-blur-md border-b border-brandGray-200/80 z-40 transition-all">  
+    <nav class="sticky top-0 bg-white/95 backdrop-blur-md border-b border-brandGray-200/80 z-40 transition-all wy-premium-header">  
         <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-3">  
               
             <div class="flex items-center gap-2.5 sm:gap-3.5 flex-1 min-w-0">  
@@ -593,6 +594,7 @@
             </div>  
   
             <div class="flex items-center gap-2 shrink-0">  
+                <button type="button" id="wy-premium-audio-toggle" class="wy-premium-audio-toggle" aria-label="تفعيل الصوت" aria-pressed="false" title="تفعيل الصوت"><i class="fa-solid fa-volume-xmark" aria-hidden="true"></i></button>
                 <button type="button" onclick="scrollToAskForm()" class="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-crimson hover:bg-crimson-dark text-white font-bold text-xs sm:text-sm font-cairo shadow-sm flex items-center gap-1.5 transition whitespace-nowrap">  
                     <i class="fa-solid fa-paper-plane text-[11px]"></i>  
                     <span class="inline">اسأل بسرية</span>  
@@ -1208,14 +1210,15 @@
               <div><span class="wy-v7-kicker">قرارك بيدك</span><h2 id="wy-refusal-heading">كيف تقول «لا»؟</h2><p>قبل أن تجرّب، تعرّف كيف يبدأ الإدمان وكيف تقول «لا».</p></div>
               <span class="wy-v7-heading-badge" aria-hidden="true"><i class="fa-solid fa-shield-heart"></i></span>
             </div>
-            <div class="wy-v7-tabs" role="tablist" aria-label="تجارب الرفض">
-              <button type="button" id="wy-v7-tab-0" class="wy-v7-tab is-active" role="tab" aria-selected="true" aria-controls="wy-v7-panel-0" onclick="waeiV7.tab(0)"><i class="fa-solid fa-book-open"></i><span>رحلة الإدمان</span><small>من التجربة إلى الانسحاب</small></button>
-              <button type="button" id="wy-v7-tab-1" class="wy-v7-tab" role="tab" aria-selected="false" aria-controls="wy-v7-panel-1" onclick="waeiV7.tab(1)"><i class="fa-solid fa-comments"></i><span>قرارك بيدك</span><small>مواقف واقعية</small></button>
-              <button type="button" id="wy-v7-tab-2" class="wy-v7-tab" role="tab" aria-selected="false" aria-controls="wy-v7-panel-2" onclick="waeiV7.tab(2)"><i class="fa-solid fa-user-doctor"></i><span>اسأل فريق وعي يداوي</span><small>اسأل دون حرج</small></button>
+            <div class="wy-v7-tabs" role="tablist" aria-label="أقسام كيف تقول لا">
+              <button type="button" id="wy-v7-tab-0" class="wy-v7-tab is-active" role="tab" aria-selected="true" aria-controls="wy-v7-panel-0" onclick="waeiV7.tab(0)"><i class="fa-solid fa-book-open"></i><span>رحلة الإدمان</span><small>مشاهد متسلسلة</small></button>
+              <button type="button" id="wy-v7-tab-1" class="wy-v7-tab" role="tab" aria-selected="false" aria-controls="wy-v7-panel-1" onclick="waeiV7.tab(1)"><i class="fa-solid fa-lightbulb"></i><span>اكشف الحقيقة</span><small>معتقدات وأسئلة</small></button>
+              <button type="button" id="wy-v7-tab-2" class="wy-v7-tab" role="tab" aria-selected="false" aria-controls="wy-v7-panel-2" onclick="waeiV7.tab(2)"><i class="fa-solid fa-comments"></i><span>قرارك بيدك</span><small>مواقف وبدائل</small></button>
+              <button type="button" id="wy-v7-tab-3" class="wy-v7-tab" role="tab" aria-selected="false" aria-controls="wy-v7-panel-3" onclick="waeiV7.tab(3)"><i class="fa-solid fa-user-doctor"></i><span>اسأل فريق وعي يداوي</span><small>اسأل دون حرج</small></button>
             </div>
             <section id="wy-v7-panel-0" role="tabpanel" aria-labelledby="wy-v7-tab-0" class="wy-v7-panel">
               <div class="wy-v7-panel-top"><div><h3>رحلة الإدمان</h3><p>من التجربة الأولى إلى دورة الإدمان.</p></div><button type="button" class="wy-v7-owner owner-only-btn hidden" onclick="waeiV7.edit('story')"><i class="fa-solid fa-pen"></i> تعديل المشهد</button></div>
-              <div id="wy-v7-story-steps" class="wy-v7-milestones" aria-label="مشاهد رحلة آدم"></div>
+              <div class="wy-v7-stage-label">محطات الرحلة</div><div id="wy-v7-story-steps" class="wy-v7-milestones" aria-label="اختر مشهداً من رحلة آدم"></div>
               <div class="wy-v7-content-grid">
                 <div class="wy-v7-visual" id="wy-v7-story-visual" aria-live="polite"></div>
                 <div class="wy-v7-info">
@@ -1232,6 +1235,12 @@
               </div>
               <div class="wy-v7-bottom"><button type="button" class="wy-v7-button ghost" id="wy-v7-story-prev" onclick="waeiV7.storyMove(-1)"><i class="fa-solid fa-arrow-right"></i> السابق</button><span id="wy-v7-story-count" class="wy-v7-muted">1 / 7</span><button type="button" class="wy-v7-button" id="wy-v7-story-next" onclick="waeiV7.storyMove(1)">المشهد التالي <i class="fa-solid fa-arrow-left"></i></button></div>
             
+<section id="wy-pdf-closing-message" hidden class="wy-pdf-section" aria-label="رسالة ختامية">
+  <div class="wy-pdf-closing"><strong>لا تحتاج أن تثبت نفسك بالتدخين</strong><p>أنت أقوى من السيجارة.</p></div>
+</section>
+</section>
+<section id="wy-v7-panel-1" role="tabpanel" aria-labelledby="wy-v7-tab-1" class="wy-v7-panel" hidden>
+              <div class="wy-v7-panel-top"><div><h3>اكشف الحقيقة</h3><p>تعرّف إلى المعتقدات الشائعة، واكتشف ما تقوله المعلومات العلمية.</p></div></div>
 <section id="subSection-mythBusterSection" class="wy-pdf-section" aria-labelledby="wy-myth-title">
   <div class="wy-pdf-section-head"><span class="wy-pdf-kicker">معتقدات خاطئة عن التدخين: بين الوهم والحقيقة</span><h3 id="wy-myth-title">معتقدات خاطئة عن التدخين: بين الوهم والحقيقة</h3><p>مش كل ما نسمعه عن التدخين صحيح!</p></div>
   <div class="flex items-center justify-between gap-2 mb-3"><span class="text-xs font-bold text-slate-600">اكشف الحقيقة بشأن منتجات التدخين</span><button type="button" onclick="openMythEditModal('products',0)" class="owner-only-btn hidden wy-pdf-admin"><i class="fa-solid fa-pen"></i> تعديل المعتقدات</button></div>
@@ -1245,20 +1254,8 @@
   </div>
   <div id="wy-plant-feedback" class="wy-pdf-feedback" hidden><p id="wy-plant-feedback-text"></p><div class="wy-pdf-facts-head"><strong>اكتشف 3 حقائق</strong><small>اضغط على كل بطاقة لتكتشف المعلومة!</small></div><div class="wy-pdf-grid"><details class="wy-pdf-card"><summary><span class="wy-pdf-number">01</span><span>من نبات طبيعي إلى مواد ضارة</span></summary><p>النبات بحد ذاته شيء طبيعي، لكن عندما نجففه ونحرقه، تتغير مكوناته بفعل الحرارة والاحتراق، وتنتج مواد كيميائية جديدة، بعضها سام وضار بالصحة. يعني المشكلة مش في كون النبات طبيعياً، بل فيما ينتج عن حرقه واستنشاق دخانه! في فرق كبير! شرب الشاي يعني دخول مكوناته إلى المعدة، أما حرق الأعشاب واستنشاق دخانها فيدخل مواد ضارة مباشرة إلى الرئتين.</p></details><details class="wy-pdf-card"><summary><span class="wy-pdf-number">02</span><span>ماذا يحدث عند الخلط والاحتراق؟</span></summary><p>عندما يخلط البعض أوراق النباتات بالتبغ أو النيكوتين أو مواد كيميائية أخرى، تصبح الخلطة مزيجاً من مواد مختلفة. وعند حرق هذا المزيج، تتعرض مكوناته للحرارة وتتفاعل وتتحلل، وقد تنتج مواد جديدة لا تعرف طبيعتها أو تأثيرها على جسمك. بمعنى أبسط: أنت لا تستنشق النبات فقط، بل تستنشق خليطاً من مواد موجودة أصلاً ومواد ناتجة عن احتراقها!</p></details><details class="wy-pdf-card"><summary><span class="wy-pdf-number">03</span><span>ماذا يدخل إلى جسمك؟</span></summary><p>قد يحتوي دخان الاحتراق على أول أكسيد الكربون والقطران والجسيمات الدقيقة ومواد كيميائية ضارة. وإذا أُضيف النيكوتين إلى الخلطة، فقد تتعرض لكمية غير معروفة منه، مما يزيد خطر الإدمان. كل هذا يدخل إلى جسمك مع كل نفس، وقد يضر رئتيك وصحتك.</p></details></div><p class="wy-pdf-closing">النبات طبيعي... لكن الخلط والحرق يغيّران كل شيء! عندما تجفف الأوراق وتخلطها بمواد أخرى ثم تحرقها، لا يمكنك معرفة كل المواد التي تنتج أو تدخل إلى جسمك. لا تخلي كلمة «طبيعي» تخدعك! اختار صحتك... اختار الهواء النقي!</p></div>
 </section>
-<section id="wy-smoking-alternatives" class="wy-pdf-section" aria-labelledby="wy-alternatives-title">
-  <div class="wy-pdf-section-head"><span class="wy-pdf-kicker">جرب معنا:</span><h3 id="wy-alternatives-title">شو ممكن أعمل بدل السيجارة لما أكون مضغوط أو زهقان أو نفسي أغير جوي؟</h3><p>مش لازم تكون السيجارة هي الحل! في أشياء بسيطة ممكن تغير مزاجك وتخليك تحس بشعور حلو.</p></div>
-  <div class="wy-pdf-grid">
-    <details class="wy-pdf-card"><summary><span class="wy-pdf-number">01</span><span>الرياضة والحركة</span></summary><p>جرب تلعب كرة، تركض، تمشي أو تعمل أي نشاط بتحبه. حتى لو كنت متضايق، ممكن تتفاجأ قديش بتتحسن نفسيتك بعد اللعب والحركة!</p></details>
-    <details class="wy-pdf-card"><summary><span class="wy-pdf-number">02</span><span>العلكة</span></summary><p>قاعد، زهقان، ومش عارف شو تعمل؟ جرب تمضغ علكة! اشغل تمك بشي احسن ما تشغل تمك بالسيجارة</p></details>
-    <details class="wy-pdf-card"><summary><span class="wy-pdf-number">03</span><span>اشرب مي</span></summary><p>جيب كاسة مي، واشربها ببطء، رشفة ورا رشفة. خذ وقتك وحاول تركز على الشرب</p></details>
-    <details class="wy-pdf-card wy-pdf-breath"><summary><span class="wy-pdf-number">04</span><span>التنفس العميق</span></summary><p>حاسس حالك معصب أو مضغوط؟ تعال جرب معي.</p><div class="wy-pdf-breath-steps"><div><b>01</b><p>خذ نفسا ببطء من أنفك لمدة 4 ثوان.</p></div><div><b>02</b><p>احبس النفس لمدة ثانيتين.</p></div><div><b>03</b><p>أخرج النفس بهدوء من فمك لمدة 6 ثوان.</p></div></div><p>كررها 5 مرات.</p><small>رح تلاحظ إنك بدأت تهدأ وتسترخي.</small></details>
-  </div>
 </section>
-<section id="wy-pdf-closing-message" class="wy-pdf-section" aria-label="رسالة ختامية">
-  <div class="wy-pdf-closing"><strong>لا تحتاج أن تثبت نفسك بالتدخين</strong><p>أنت أقوى من السيجارة.</p></div>
-</section>
-</section>
-<section id="wy-v7-panel-1" role="tabpanel" aria-labelledby="wy-v7-tab-1" class="wy-v7-panel" hidden>
+<section id="wy-v7-panel-2" role="tabpanel" aria-labelledby="wy-v7-tab-2" class="wy-v7-panel" hidden>
               <div class="wy-v7-panel-top"><div><h3>قرارك بيدك</h3><p>اختر ردّك وشاهد كيف يتغيّر الموقف.</p></div><button type="button" class="wy-v7-owner owner-only-btn hidden" onclick="waeiV7.edit('chat')"><i class="fa-solid fa-pen"></i> تعديل الموقف</button></div>
               <div id="wy-v7-chat-scenes" class="wy-v7-milestones"></div>
               <div class="wy-v7-chat-grid">
@@ -1270,8 +1267,17 @@
                 </div>
               </div>
               <div class="wy-v7-bottom"><p class="wy-v7-muted" id="wy-v7-chat-tip">جرّب أكثر من رد؛ هذه تجربة للتعلّم وليست اختباراً.</p><button type="button" class="wy-v7-button ghost" onclick="waeiV7.chatReset()"><i class="fa-solid fa-arrows-rotate"></i> جرّب ردّاً آخر</button></div>
+<section id="wy-smoking-alternatives" class="wy-pdf-section" aria-labelledby="wy-alternatives-title">
+  <div class="wy-pdf-section-head"><span class="wy-pdf-kicker">جرب معنا:</span><h3 id="wy-alternatives-title">شو ممكن أعمل بدل السيجارة لما أكون مضغوط أو زهقان أو نفسي أغير جوي؟</h3><p>مش لازم تكون السيجارة هي الحل! في أشياء بسيطة ممكن تغير مزاجك وتخليك تحس بشعور حلو.</p></div>
+  <div class="wy-pdf-grid">
+    <details class="wy-pdf-card"><summary><span class="wy-pdf-number">01</span><span>الرياضة والحركة</span></summary><p>جرب تلعب كرة، تركض، تمشي أو تعمل أي نشاط بتحبه. حتى لو كنت متضايق، ممكن تتفاجأ قديش بتتحسن نفسيتك بعد اللعب والحركة!</p></details>
+    <details class="wy-pdf-card"><summary><span class="wy-pdf-number">02</span><span>العلكة</span></summary><p>قاعد، زهقان، ومش عارف شو تعمل؟ جرب تمضغ علكة! اشغل تمك بشي احسن ما تشغل تمك بالسيجارة</p></details>
+    <details class="wy-pdf-card"><summary><span class="wy-pdf-number">03</span><span>اشرب مي</span></summary><p>جيب كاسة مي، واشربها ببطء، رشفة ورا رشفة. خذ وقتك وحاول تركز على الشرب</p></details>
+    <details class="wy-pdf-card wy-pdf-breath"><summary><span class="wy-pdf-number">04</span><span>التنفس العميق</span></summary><p>حاسس حالك معصب أو مضغوط؟ تعال جرب معي.</p><div class="wy-pdf-breath-steps"><div><b>01</b><p>خذ نفسا ببطء من أنفك لمدة 4 ثوان.</p></div><div><b>02</b><p>احبس النفس لمدة ثانيتين.</p></div><div><b>03</b><p>أخرج النفس بهدوء من فمك لمدة 6 ثوان.</p></div></div><p>كررها 5 مرات.</p><small>رح تلاحظ إنك بدأت تهدأ وتسترخي.</small></details>
+  </div>
+</section>
             </section>
-            <section id="wy-v7-panel-2" role="tabpanel" aria-labelledby="wy-v7-tab-2" class="wy-v7-panel" hidden>
+            <section id="wy-v7-panel-3" role="tabpanel" aria-labelledby="wy-v7-tab-3" class="wy-v7-panel" hidden>
               <div class="wy-v7-panel-top"><div><h3>اسأل فريق وعي يداوي</h3><p>إجابات توعوية وأسئلة للحملة.</p></div><button type="button" class="wy-v7-owner owner-only-btn hidden" onclick="waeiV7.doctorAdd()"><i class="fa-solid fa-plus"></i> إضافة سؤال</button></div>
               <div class="wy-v7-doctor-grid">
                 <div class="wy-v7-doctor-booth" id="wy-v7-doctor-visual"></div>
@@ -3487,8 +3493,8 @@
                 pageTitle: 'كيف ترفض ومواقف واقعية',
                 sections: [
                     { id: 'wy-refusal-v7', title: 'رحلة الإدمان وأعراض الانسحاب ومواقف الرفض', type: 'تجارب تفاعلية' },
-                    { id: 'wy-plant-safety', title: 'هل تدخين أوراق النباتات آمن؟', type: 'سؤال وثلاث حقائق' },
                     { id: 'subSection-mythBusterSection', title: 'معتقدات خاطئة وصحيحة عن التدخين', type: 'بطاقات تفاعلية' },
+                    { id: 'wy-plant-safety', title: 'هل تدخين أوراق النباتات آمن؟', type: 'سؤال وثلاث حقائق' },
                     { id: 'wy-smoking-alternatives', title: 'بدائل السيجارة', type: 'بطاقات توعوية' }
                 ]
             }
@@ -8470,7 +8476,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
     </script>
     <!-- Stable non-content effects assets; keep these unchanged during future content edits. -->
-    <script src="./waei-live-effects.js?v=23.0"></script>
+    <script src="./waei-live-effects.js?v=23.2"></script>
 <dialog id="wy14-editor" class="wy14-editor" aria-labelledby="wy14-editor-title"><div id="wy14-editor-content"></div></dialog>
 
 <script>
@@ -8557,5 +8563,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 
+    <script src="./waei-premium.js?v=23.2"></script>
 </body>
 </html>
