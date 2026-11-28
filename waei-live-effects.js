@@ -132,16 +132,6 @@
       if(window.activeLabToxins?.has(key))flyReagent(button,key);
     });
     wrap('resetInteractiveMixerLab',()=>labLabels());
-    wrap('selectScenarioChoice',(s,i)=>{
-      const rows=typeof getLocal==='function'&&typeof KEY_SCENARIOS!=='undefined' ? getLocal(KEY_SCENARIOS,defaultPeerScenarios):[];
-      if(rows?.[s]?.choices?.[i]?.score==='good')burst('check',$('scenarioFeedbackBox'));
-    });
-    wrap('submitClashDecision',i=>{
-      const rows=typeof getLocal==='function'&&typeof KEY_SCENARIOS!=='undefined' ? getLocal(KEY_SCENARIOS,defaultPeerScenarios):[];
-      const idx=typeof clashCurrentIndex!=='undefined'?clashCurrentIndex:0;
-      const choice=rows?.[idx]?.choices?.[i];
-      if(choice&&(choice.score==='good'||choice.deltaPurity===0))burst('check',$('clashArenaPlayBox'));
-    });
     wrap('switchMainScreen',screenId=>{if(screenId==='screen-lab'||screenId==='screen-anatomy')ensureSurfaces();revealScreen(screenId);});
     wrap('switchTeamFieldSubTab',()=>{}); // Keep the original multi-layer visibility/permissions logic.
     document.addEventListener('keydown',event=>{
