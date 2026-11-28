@@ -1,4 +1,4 @@
-/* WAEI YUDAWI V23.2 - additive premium interactions
+/* WAEI YUDAWI V23.3 - additive premium interactions
  * Public-only preferences and effects. No CMS writes, auth changes, Supabase calls,
  * content edits, external audio assets, or changes to administrator permissions.
  */
@@ -8,6 +8,9 @@
   if (window[GUARD]) return;
   window[GUARD] = true;
 
+  const QUIET_GAIN = 0.10;
+  const AUDIBLE = new Set(['correct', 'wrong', 'heart', 'breath', 'complete', 'signature']);
+  const HAPTIC = new Set(['correct', 'wrong', 'heart']);
   const AUDIO_KEY = 'waei_audio_enabled_v1';
   const PROGRESS_KEY = 'waei_progress_v1';
   const $ = id => document.getElementById(id);
@@ -27,6 +30,7 @@
   let clashCompleted = false;
   const lastSoundAt = new Map();
   let lastHapticAt = 0;
+  let audioBusyUntil = 0;
   const reducedMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
 
   function progress() {
@@ -51,7 +55,7 @@
     try {
       audioContext = new AudioCtor();
       masterGain = audioContext.createGain();
-      masterGain.gain.value = soundEnabled ? 0.23 : 0;
+      masterGain.gain.value = soundEnabled ? QUIET_GAIN : 0;
       masterGain.connect(audioContext.destination);
       return audioContext;
     } catch (_) { audioContext = null; masterGain = null; return null; }
@@ -88,25 +92,25 @@
     source.start(start); source.stop(start + duration + 0.02);
   }
   async function play(kind) {
-    if (!soundEnabled || document.visibilityState === 'hidden') return;
+    if (!AUDIBLE.has(kind) || !soundEnabled || document.visibilityState === 'hidden') return;
     const now = (window.performance && performance.now) ? performance.now() : Date.now();
-    const minimumGap = kind === 'transition' || kind === 'tap' ? 120 : 180;
-    if (now - (lastSoundAt.get(kind) || 0) < minimumGap) return;
+    const minimumGap = 500;
+    if (now < audioBusyUntil || (lastSoundAt.has(kind) && now - lastSoundAt.get(kind) < minimumGap)) return;
+    audioBusyUntil = now + ({heart: 1150, breath: 1700, signature: 650, complete: 650}[kind] || 350);
     lastSoundAt.set(kind, now);
     const context = getContext();
     if (!context) return;
     try {
       if (context.state === 'suspended') await context.resume();
       if (context.state !== 'running' || !masterGain || !soundEnabled) return;
-      masterGain.gain.setTargetAtTime(0.23, context.currentTime, 0.018);
+      masterGain.gain.setTargetAtTime(QUIET_GAIN, context.currentTime, 0.018);
       const t = context.currentTime + 0.018;
       switch (kind) {
         case 'correct':
-          [523.25, 659.25, 783.99].forEach((f, i) => tone(f, t + i * 0.085, 0.22, 0.48, 'sine'));
+          [440, 659.25].forEach((f, i) => tone(f, t + i * 0.075, 0.16, 0.35, 'sine'));
           break;
         case 'wrong':
-          tone(311.13, t, 0.19, 0.42, 'sine', 293.66);
-          tone(261.63, t + 0.13, 0.22, 0.36, 'sine', 246.94);
+          tone(260, t, 0.15, 0.27, 'sine', 220);
           break;
         case 'soft':
           tone(440, t, 0.12, 0.24, 'sine', 392);
@@ -130,8 +134,8 @@
           }
           break;
         case 'breath':
-          filteredNoise(t, 0.72, 0.72, 1100, 180);
-          filteredNoise(t + 0.86, 0.78, 0.56, 760, 130);
+          filteredNoise(t, 0.72, 0.45, 850, 180);
+          filteredNoise(t + 0.86, 0.78, 0.35, 650, 130);
           break;
         case 'labStart':
           tone(392, t, 0.17, 0.28, 'sine', 493.88);
@@ -139,7 +143,7 @@
           filteredNoise(t, 0.12, 0.15, 1300, 500);
           break;
         case 'complete':
-          [392, 523.25, 659.25, 783.99].forEach((f, i) => tone(f, t + i * 0.115, 0.26, 0.36, 'sine'));
+          [392, 523.25, 659.25].forEach((f, i) => tone(f, t + i * 0.09, 0.20, 0.30, 'sine'));
           break;
         case 'signature':
           [440, 587.33, 783.99].forEach((f, i) => tone(f, t + i * 0.14, 0.32, 0.34, 'sine'));
@@ -148,7 +152,7 @@
     } catch (_) { /* Audio is an optional enhancement; never interrupt the core interaction. */ }
   }
   function vibrate(kind) {
-    if (document.visibilityState === 'hidden' || typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return false;
+    if (!HAPTIC.has(kind) || document.visibilityState === 'hidden' || typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return false;
     const hapticNow = Date.now();
     if (hapticNow - lastHapticAt < 90) return false;
     lastHapticAt = hapticNow;
@@ -170,7 +174,7 @@
   function toggleSound() {
     soundEnabled = !soundEnabled;
     safeWrite(AUDIO_KEY, soundEnabled ? '1' : '0');
-    if (masterGain && audioContext) masterGain.gain.setTargetAtTime(soundEnabled ? 0.23 : 0, audioContext.currentTime, 0.012);
+    if (masterGain && audioContext) masterGain.gain.setTargetAtTime(soundEnabled ? QUIET_GAIN : 0, audioContext.currentTime, 0.012);
     updateAudioButton();
     if (soundEnabled) void play('tap');
   }
