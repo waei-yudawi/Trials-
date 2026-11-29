@@ -1,9 +1,9 @@
 /* 23.8 — individual, compact subject-specific art; no content or layout reordering. */
 main [id^=screen-]{--wy28-opacity:.28;--wy28-size:94px;--wy28-side:0%;--wy28-touch:.975;--wy28-art:none}
 #screen-home{--wy28-art:url('assets/depth/lungs-3d.webp')}
-#screen-knowledge{--wy28-art:url('assets/depth/book-3d.webp')}
+#screen-knowledge{--wy28-art:url('assets/depth/knowledge-3d.webp')}
 #screen-team-field{--wy28-art:url('assets/depth/team-3d.webp');--wy28-tint:#eaf2f6}
-#screen-anatomy{--wy28-art:url('assets/depth/lungs-3d.webp');--wy28-tint:#f7ecee}
+#screen-anatomy{--wy28-art:url('assets/depth/anatomy-3d.webp');--wy28-tint:#f7ecee}
 #screen-lab{--wy28-art:url('assets/depth/flask-3d.webp');--wy28-tint:#edf3f5}
 #screen-research{--wy28-art:url('assets/depth/microscope-3d.webp');--wy28-tint:#ecf1f5}
 #screen-calc{--wy28-art:url('assets/depth/calculator-3d.webp');--wy28-tint:#edf4ef}
@@ -39,7 +39,7 @@ main [id^=screen-] .wy28-art-anchor:after{content:'';position:absolute;inset:0;b
 #screen-literature #wy-slide-sources{background:linear-gradient(140deg,#f3f5f7,#fff 30%)!important}
 #screen-community #wy-community-hero{background:radial-gradient(ellipse at left,#f8edda,#fff 65%)!important}
 #screen-community #wy-certificates-section{--wy28-local-art:url('assets/depth/award-3d.webp')}
-#screen-community #wy-reviews-section{--wy28-local-art:url('assets/depth/chat-3d.webp')}
+#screen-community #wy-reviews-section{--wy28-local-art:url('assets/depth/award-3d.webp')}
 main [id^=screen-] button:active, main [id^=screen-] [role=button]:active{transform:scale(var(--wy28-touch))!important}
 main [data-wy28-motion=off] *,main [data-wy28-motion=off] *::before,main [data-wy28-motion=off] *::after{animation-duration:.001ms!important;transition-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
 main [data-wy28-art=off] .wy28-art-anchor:after,main [data-wy28-art=off] .wy11-section-head:after,main [data-wy28-art=off] .hero-gradient:before,main [data-wy28-art=off] .hero-gradient:after{opacity:0!important}
@@ -49,3 +49,11 @@ main .wy12-custom-section .wy11-section-head{background:var(--wy11-bg,#fff)!impo
 .wy28-admin h3{font-size:19px;font-weight:900;margin:0}.wy28-admin p{font-size:12px;line-height:1.8;color:#536174;margin:0}.wy28-admin label{display:grid;gap:5px;font-weight:700;font-size:12px}.wy28-admin input:not([type=checkbox]),.wy28-admin select{width:100%;min-width:0;padding:9px;border:1px solid #d8dee4;border-radius:9px;background:#fff;color:#172236}.wy28-admin input[type=range]{padding:4px;accent-color:#982b2b}.wy28-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.wy28-checks{display:flex;flex-wrap:wrap;gap:12px}.wy28-checks label{display:flex;align-items:center;gap:6px}.wy28-actions{display:flex;flex-wrap:wrap;gap:8px}.wy28-actions button{font-size:12px;font-weight:800;padding:10px 13px;border-radius:11px;background:#982b2b;color:#fff;border:1px solid #982b2b}.wy28-actions button.secondary{background:white;color:#982b2b}.wy28-actions button:disabled{opacity:.5}.wy28-preview{position:relative;isolation:isolate;overflow:hidden;min-height:95px;padding:16px;border:1px solid #e9e4e4;background:linear-gradient(135deg,white,#f6f2f3);border-radius:14px;display:flex;align-items:center}.wy28-preview img{position:absolute;z-index:-1;object-fit:contain;max-width:45%;height:100%;top:0}.wy28-preview strong{font-size:18px;font-weight:900;color:#172236}.wy28-shortcuts{display:flex;flex-wrap:wrap;gap:6px}.wy28-shortcuts button{font-size:11px;padding:7px 10px;background:#f4f5f7;border-radius:8px;color:#27364b;border:1px solid #e3e7ea}
 @media(max-width:600px){main [id^=screen-]{--wy28-size:78px}#slimBentoTabsContainer .wy8-nav-icon:has(.wy28-model){width:37px!important;height:37px!important;min-width:37px!important}.wy28-admin{padding:12px}.wy28-fields{gap:9px}.wy28-preview strong{font-size:15px}}
 @media(prefers-reduced-motion:reduce){main [id^=screen-] *{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+
+/* 23.9: integrated volunteer art in the existing confidential contact section. */
+#confidentialAskFormSection.wy28-art-anchor:after{background-image:none}
+#confidentialAskFormSection .wy29-contact-head{display:flex;align-items:center;gap:14px;max-width:none}
+#confidentialAskFormSection .wy29-contact-copy{flex:1;min-width:0}
+#confidentialAskFormSection .wy29-contact-team{width:clamp(88px,24vw,190px);height:auto;flex:none;object-fit:contain;filter:drop-shadow(0 4px 8px #78253412)}
+#screen-home[data-wy28-art=off] .wy29-contact-team{display:none}
+@media(max-width:420px){#confidentialAskFormSection .wy29-contact-head{gap:8px}#confidentialAskFormSection .wy29-contact-team{width:90px}}

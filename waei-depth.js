@@ -1,8 +1,8 @@
 /* 23.8: owner-only individual art controls. Saves use the existing confirmed cloud store. */
 (()=>{'use strict';
 const $=id=>document.getElementById(id), owner=()=>window.currentUserRole==='owner'&&!!window.currentSupabaseUser?.id;
-const sections={'home':['الرئيسية','lungs-3d'],'knowledge':['تعرّف على التدخين','book-3d'],'team-field':['فريقنا والميدان','team-3d'],'lab':['مختبر التدخين','flask-3d'],'anatomy':['تأثير التدخين على جسمك','lungs-3d'],'calc':['احسب تكلفة التدخين','calculator-3d'],'research':['الدراسات والأبحاث','microscope-3d'],'sayno':['كيف تقول «لا»؟','shield-3d'],'literature':['أدبيات','book-3d'],'community':['شكر وتقدير وآراء التجربة','award-3d']};
-const art={'lungs-3d':'الرئتان','book-3d':'كتاب','team-3d':'الفريق','flask-3d':'مختبر','calculator-3d':'آلة حاسبة','microscope-3d':'مجهر','shield-3d':'درع الوقاية','award-3d':'شهادة تقدير','chat-3d':'حوار','video-3d':'فيديو'};
+const sections={'home':['الرئيسية','lungs-3d'],'knowledge':['تعرّف على التدخين','knowledge-3d'],'team-field':['فريقنا والميدان','team-3d'],'lab':['مختبر التدخين','flask-3d'],'anatomy':['تأثير التدخين على جسمك','anatomy-3d'],'calc':['احسب تكلفة التدخين','calculator-3d'],'research':['الدراسات والأبحاث','microscope-3d'],'sayno':['كيف تقول «لا»؟','shield-3d'],'literature':['أدبيات','book-3d'],'community':['شكر وتقدير وآراء التجربة','award-3d']};
+const art={'knowledge-3d':'أنواع التدخين','anatomy-3d':'تأثير التدخين على الجسم','lungs-3d':'الرئتان','book-3d':'كتاب','team-3d':'الفريق','flask-3d':'مختبر','calculator-3d':'آلة حاسبة','microscope-3d':'مجهر','shield-3d':'درع الوقاية','award-3d':'شهادة تقدير','chat-3d':'حوار','video-3d':'فيديو'};
 const safe=v=>{try{const u=new URL(v);return u.protocol==='https:'&&u.href.length<=2200?u.href:''}catch{return ''}};
 const num=(v,min,max,d)=>v===null||v===undefined||v===''||!Number.isFinite(Number(v))?d:Math.max(min,Math.min(max,Number(v)));
 const defaults=k=>({asset:sections[k][1],custom:'',size:94,opacity:28,side:'left',art:true,motion:true,sound:true,touch:97.5});
