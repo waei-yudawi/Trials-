@@ -15,7 +15,7 @@ const headings=[
  ['#timelineHealingWidget > .wy-v7-heading','lungs-3d']
 ];
 function decorateHeadings(){
- for(const [sel,asset] of headings){const el=document.querySelector(sel);if(!el)continue;el.classList.add('wy24-art-heading');if(asset){el.dataset.wy24Local='1';el.style.setProperty('--wy24-local-art',`url('assets/depth/${asset}.webp?v=26.0')`);}}
+ for(const [sel,asset] of headings){const el=document.querySelector(sel);if(!el)continue;el.classList.add('wy24-art-heading');el.removeAttribute('data-wy24-local');el.style.removeProperty('--wy24-local-art');}
 }
 function decorateHeadline(){
  // The cloud CMS can change the headline at any time. Highlight only the exact existing
