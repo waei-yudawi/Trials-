@@ -1,0 +1,4 @@
+Cough: Man coughing.ogg, stilgar, 2008, public domain. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Man_coughing.ogg
+The recording is referenced remotely (MP3 transcode with Ogg fallback); downloading the actual file was unavailable during build. V31 replaces the synthesized breathing noise with a 320 ms quiet original notification tone; lung hotspots are silent, heart and brain effects are lower in volume.
+
+V32: attempted to download the verified recording again; DNS and binary retrieval failed. Existing MP3/Ogg fallback is retained; no synthetic cough added. Browser playback depends on network and audio permission.
