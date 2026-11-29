@@ -121,6 +121,7 @@
   }
   async function play(kind) {
     if (!AUDIBLE.has(kind) || !soundEnabled || document.visibilityState === 'hidden') return;
+    if(kind!=='enable' && document.querySelector('main [id^="screen-"]:not(.hidden)[data-wy28-sound="off"]'))return;
     const now=performance.now();
     if(kind!=='enable' && lastSoundAt.has(kind) && now-lastSoundAt.get(kind)<280)return;
     const important=['correct','wrong','complete','signature','recovery','enable'].includes(kind);
@@ -449,6 +450,8 @@
   function onDocumentClick(event) {
     const target = event.target?.closest?.('button,summary,[role="button"]');
     if (!target || target.id === 'wy-premium-audio-toggle') return;
+    if (target.matches('[data-wy27-type],[data-wy27-index]')) { hapticAndSound('tap','neutral'); return; }
+    if (target.matches('[data-wy27-smoke]')) { if (target.getAttribute('aria-pressed')==='true') stopAudio(); else hapticAndSound('transition','neutral'); return; }
     if (target.matches('#wy-v7-story-visual [onclick*="brainToggle"]')) { void play('brain'); return; }
     if(target.matches('.wy24-flip')) {flipCard(target);return;}
 
