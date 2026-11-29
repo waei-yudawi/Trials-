@@ -72,7 +72,7 @@
 /* Anatomy: small glass labels replace all red circular hotspots. */
 #anatomyHotspotsContainer{z-index:9}
 #anatomyHotspotsContainer .wy-anatomy-hotspot{display:grid;place-items:center;width:39px;height:39px;border-radius:12px;outline:none}
-#anatomyHotspotsContainer .wy-organ-marker{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:rgba(255,255,255,.98);border:2px solid #991b1b;box-shadow:0 3px 9px rgba(50,44,52,.18),inset 0 1px 0 #fff;color:#991b1b;font-size:10px;transition:transform .2s,border-color .2s,box-shadow .2s;pointer-events:none}
+#anatomyHotspotsContainer .wy-organ-marker{display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:rgba(255,255,255,.98);border:1.5px solid #991b1b;box-shadow:0 3px 9px rgba(50,44,52,.18),inset 0 1px 0 #fff;color:#991b1b;font-size:8px;transition:transform .2s,border-color .2s,box-shadow .2s;pointer-events:none}
 #anatomyHotspotsContainer .wy-anatomy-hotspot:hover .wy-organ-marker,#anatomyHotspotsContainer .wy-anatomy-hotspot:focus-visible .wy-organ-marker{transform:scale(1.1);border-color:#7f1d1d;box-shadow:0 4px 13px rgba(153,27,27,.22)}
 #anatomyHotspotsContainer .wy-anatomy-hotspot[aria-pressed="true"] .wy-organ-marker{background:#991b1b;border-color:#991b1b;color:#fff;box-shadow:0 0 0 4px rgba(153,27,27,.16),0 4px 14px rgba(153,27,27,.2)}
 .wy-organ-pill[aria-pressed="true"]{background:#991b1b!important;border-color:#991b1b!important;color:#fff!important}
@@ -306,7 +306,8 @@
 #timelineHealingWidget .wy9-atlas-stage{position:relative;width:min(100%,280px);aspect-ratio:3/4;isolation:isolate;touch-action:pan-y}
 #timelineHealingWidget .wy9-atlas-stage>svg,#timelineHealingWidget .wy9-atlas-stage>img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;border-radius:0;pointer-events:none}
 #timelineHealingWidget .wy9-atlas-stage.is-dragging{touch-action:none}
-#timelineHealingWidget .wy9-hotspot{position:absolute;z-index:2;transform:translate(-50%,-50%);display:grid;place-items:center;width:27px;height:27px;border-radius:50%;border:2px solid #fff;background:#fff;color:var(--wy8-accent);box-shadow:0 0 0 1px #b87f80,0 2px 5px #23304720;font:800 .76rem/1 Cairo,sans-serif;cursor:pointer;touch-action:manipulation}
+#timelineHealingWidget .wy9-hotspot{position:absolute;z-index:2;transform:translate(-50%,-50%);display:grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1px solid #fff;background:#fff;color:var(--wy8-accent);box-shadow:0 0 0 1px #b87f80,0 2px 5px #23304720;font:800 .63rem/1 Cairo,sans-serif;cursor:pointer;touch-action:manipulation}
+#timelineHealingWidget .wy9-hotspot::after{content:"";position:absolute;inset:-8px;border-radius:50%;background:transparent;pointer-events:auto}
 #timelineHealingWidget .wy9-hotspot.is-selected{background:var(--wy8-accent);color:#fff;box-shadow:0 0 0 4px #a12e3225,0 0 0 1px var(--wy8-accent)}
 #timelineHealingWidget .is-dragging .wy9-hotspot{cursor:grab;touch-action:none}
 #timelineHealingWidget .wy9-hotspot:focus-visible{outline:2px solid #111827;outline-offset:3px}
@@ -432,7 +433,7 @@ main [id^="screen-"] .wy-v7-shell,main [id^="screen-"] .wy-lit-shell{border-radi
 #anatomyMainBodyImage{display:block;max-width:100%;height:100%;width:100%;object-fit:contain;pointer-events:none}
 #anatomyHotspotsContainer{position:absolute;inset:0;pointer-events:none}#anatomyHotspotsContainer .wy-anatomy-hotspot{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;touch-action:manipulation}
 #anatomyStageWrapper.wy11-impact-dragging,#anatomyStageWrapper.wy11-impact-dragging .wy-anatomy-hotspot{touch-action:none;cursor:grab}
-#anatomyStageWrapper .wy-anatomy-hotspot .wy-organ-marker{box-shadow:0 0 0 3px #ffffffa0,0 2px 7px #24324424}
+#anatomyStageWrapper .wy-anatomy-hotspot .wy-organ-marker{box-shadow:0 0 0 1px #ffffffa0,0 1px 4px #24324424}
 .wy11-atlas-tools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.wy11-atlas-tools button{font:700 .75rem/1.5 Cairo,sans-serif;padding:7px 10px;border:1px solid #d7a8a8;border-radius:9px;color:#982b2b;background:#fff;cursor:pointer;min-height:34px}
 #wy11-impact-save{background:#982b2b;color:white}.wy11-media-field{display:grid;gap:6px}.wy11-organ-image{display:block;width:100%;max-height:220px;object-fit:contain;border-radius:12px;background:#f5f6f8}
 #organDetailBox{background:#ffffffa8;border:1px solid #e1e4e8;box-shadow:none}
@@ -524,8 +525,8 @@ html[data-wy12-font]:not([data-wy12-font=original]) main [id^=screen-] :is(.font
 main [id^=screen-] .text-xs{font-size:calc(.75rem * var(--wy11-font-scale))}main [id^=screen-] .text-sm{font-size:calc(.875rem * var(--wy11-font-scale))}main [id^=screen-] .text-base{font-size:calc(1rem * var(--wy11-font-scale))}main [id^=screen-] .text-lg{font-size:calc(1.125rem * var(--wy11-font-scale))}main [id^=screen-] .text-xl{font-size:calc(1.25rem * var(--wy11-font-scale))}
 @media(min-width:640px){main [id^=screen-] .sm\:text-xl{font-size:calc(1.25rem * var(--wy11-font-scale))}main [id^=screen-] .sm\:text-2xl{font-size:calc(1.5rem * var(--wy11-font-scale))}}
 #anatomyHotspotsContainer .wy-anatomy-hotspot .wy-organ-marker{color:var(--wy12-point-color,var(--wy11-accent));border-color:var(--wy12-point-color,var(--wy11-accent))}
-#anatomyHotspotsContainer .wy-anatomy-hotspot[aria-pressed=true] .wy-organ-marker{background:var(--wy12-point-color,var(--wy11-accent));color:white;box-shadow:0 0 0 5px color-mix(in srgb,var(--wy12-point-color,var(--wy11-accent)) 22%,transparent),0 4px 14px #24324425}
-#timelineHealingWidget .wy9-hotspot{color:var(--wy12-point-color,var(--wy11-accent))}#timelineHealingWidget .wy9-hotspot.is-selected{background:var(--wy12-point-color,var(--wy11-accent));color:white;box-shadow:0 0 0 5px color-mix(in srgb,var(--wy12-point-color,var(--wy11-accent)) 22%,transparent),0 0 0 1px var(--wy12-point-color,var(--wy11-accent))}
+#anatomyHotspotsContainer .wy-anatomy-hotspot[aria-pressed=true] .wy-organ-marker{background:var(--wy12-point-color,var(--wy11-accent));color:white;box-shadow:0 0 0 3px color-mix(in srgb,var(--wy12-point-color,var(--wy11-accent)) 22%,transparent),0 2px 5px #24324425}
+#timelineHealingWidget .wy9-hotspot{color:var(--wy12-point-color,var(--wy11-accent))}#timelineHealingWidget .wy9-hotspot.is-selected{background:var(--wy12-point-color,var(--wy11-accent));color:white;box-shadow:0 0 0 3px color-mix(in srgb,var(--wy12-point-color,var(--wy11-accent)) 22%,transparent),0 0 0 1px var(--wy12-point-color,var(--wy11-accent))}
 
 /* V14 — scoped additions; retain all V13 component styles and global theme. */
 .wy14-section{--wy14-accent:var(--wy11-accent,#982b2b);--wy14-ink:var(--wy11-ink,#17243c);--wy14-muted:var(--wy11-muted,#687286);--wy14-font:var(--wy11-font,Cairo,sans-serif);background:var(--wy11-glass,#fff);border:1px solid #e5dcdb;border-radius:var(--wy11-radius,19px);padding:clamp(14px,3vw,28px);color:var(--wy14-ink);font-family:var(--wy14-font);box-shadow:0 8px 30px #30212706;min-width:0;text-align:start}
@@ -737,7 +738,7 @@ main [id^=screen-] .text-xs{font-size:calc(.75rem * var(--wy11-font-scale))}main
 .wy24-back{transform:rotateY(180deg);background:linear-gradient(135deg,#f0faf2,#d3eddb);border-color:#80b696;color:#205b37}
 .wy24-title{font-weight:900;font-size:1rem;color:#253244}.wy24-back .wy24-title{color:#1e5635}.wy24-description{font-size:.86rem;font-weight:600}.wy24-label{font-weight:900;font-size:.8rem}.wy24-hint{font-size:.76rem;display:flex;justify-content:space-between;align-items:center;font-weight:700}.wy24-flip:focus-visible{outline:3px solid #40845c;outline-offset:3px;border-radius:12px}
 #wy24-myth-progress{width:100%;padding:8px 2px}.wy24-progress-label{display:flex;justify-content:space-between;font-size:.8rem;color:#285b3d}.wy24-progress-label b{direction:ltr}.wy24-track{height:6px;background:#e0e9e3;border-radius:10px;overflow:hidden;margin-top:7px}.wy24-track span{display:block;height:100%;width:0;background:#40845c;transition:width .3s}.wy24-done{color:#245e3c;font-weight:800;margin:10px 0 0}.wy24-done[hidden]{display:none!important}
-#wy24-particles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:100011;contain:layout style}.wy24-particle{position:absolute;line-height:1;opacity:0;animation:wy24-flight 1.65s cubic-bezier(.13,.65,.3,1) var(--delay) forwards;will-change:transform,opacity;color:#23834b;text-shadow:0 2px 5px #ffffff80}.wy24-confetti{width:10px;height:17px;border-radius:2px;box-shadow:0 1px 3px #0002}@keyframes wy24-flight{0%{opacity:0;transform:translate(-50%,-50%) scale(.45)}13%{opacity:1}72%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--rot)) scale(1.15)}}
+#wy24-particles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:100011;contain:layout style}.wy24-particle{position:absolute;line-height:1;opacity:0;animation:wy24-flight 1.15s cubic-bezier(.13,.65,.3,1) var(--delay) forwards;will-change:transform,opacity;color:#23834b;text-shadow:0 2px 5px #ffffff80}.wy24-confetti{width:10px;height:17px;border-radius:2px;box-shadow:0 1px 3px #0002}@keyframes wy24-flight{0%{opacity:0;transform:translate(-50%,-50%) scale(.45)}13%{opacity:1}72%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--rot)) scale(1.15)}}
 @media(prefers-reduced-motion:reduce){.wy24-inner,.wy24-track span{transition:none}.wy24-particle{display:none!important}}
 
 .wy27-know-icon img{height:42px;width:42px;object-fit:contain;border-radius:8px;mix-blend-mode:normal}
@@ -767,16 +768,16 @@ main .wy12-custom-section .wy11-section-head{background:var(--wy11-bg,#fff)!impo
 @media(prefers-reduced-motion:reduce){main [id^=screen-] *{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
 #screen-home[data-wy28-art=off] .wy29-contact-team{display:none}
 main [id^=screen-]{--wy28-opacity:.28;--wy28-size:94px;--wy28-side:0%;--wy28-touch:.975;--wy28-art:none}
-#screen-home{--wy28-art:url("assets/depth/lungs-3d.webp?v=32.0")}
-#screen-knowledge{--wy28-art:url("assets/depth/knowledge-3d.webp?v=32.0")}
-#screen-team-field{--wy28-art:url("assets/depth/team-3d.webp?v=32.0");--wy28-tint:#eaf2f6}
-#screen-anatomy{--wy28-art:url("assets/depth/anatomy-3d.webp?v=32.0");--wy28-tint:#f7ecee}
-#screen-lab{--wy28-art:url("assets/depth/flask-3d.webp?v=32.0");--wy28-tint:#edf3f5}
-#screen-research{--wy28-art:url("assets/depth/microscope-3d.webp?v=32.0");--wy28-tint:#ecf1f5}
-#screen-calc{--wy28-art:url("assets/depth/calculator-3d.webp?v=32.0");--wy28-tint:#edf4ef}
-#screen-sayno{--wy28-art:url("assets/depth/shield-3d.webp?v=32.0");--wy28-tint:#edf5f0}
-#screen-literature{--wy28-art:url("assets/depth/book-3d.webp?v=32.0");--wy28-tint:#f6f0e9}
-#screen-community{--wy28-art:url("assets/depth/award-3d.webp?v=32.0");--wy28-tint:#f8f1e5}
+#screen-home{--wy28-art:url("assets/depth/lungs-3d.webp?v=34.0")}
+#screen-knowledge{--wy28-art:url("assets/depth/knowledge-3d.webp?v=34.0")}
+#screen-team-field{--wy28-art:url("assets/depth/team-3d.webp?v=34.0");--wy28-tint:#eaf2f6}
+#screen-anatomy{--wy28-art:url("assets/depth/anatomy-3d.webp?v=34.0");--wy28-tint:#f7ecee}
+#screen-lab{--wy28-art:url("assets/depth/flask-3d.webp?v=34.0");--wy28-tint:#edf3f5}
+#screen-research{--wy28-art:url("assets/depth/microscope-3d.webp?v=34.0");--wy28-tint:#ecf1f5}
+#screen-calc{--wy28-art:url("assets/depth/calculator-3d.webp?v=34.0");--wy28-tint:#edf4ef}
+#screen-sayno{--wy28-art:url("assets/depth/shield-3d.webp?v=34.0");--wy28-tint:#edf5f0}
+#screen-literature{--wy28-art:url("assets/depth/book-3d.webp?v=34.0");--wy28-tint:#f6f0e9}
+#screen-community{--wy28-art:url("assets/depth/award-3d.webp?v=34.0");--wy28-tint:#f8f1e5}
 /* WAEI YUDAWI 24.0 — editorial, high-contrast, mobile-first public interface.
    Artwork is transparent, purpose-specific and confined to the heading or tile that owns it. */
 :root{--wy24-ink:#152030;--wy24-body:#3e4a59;--wy24-muted:#566171;--wy24-red:var(--wy11-accent,#982b2b);--wy24-line:#e5e0df;--wy24-paper:#fff;--wy24-soft:#faf7f6;--wy24-gold:#e3bd65;--wy24-title:"Cairo","IBM Plex Sans Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif}
@@ -914,9 +915,9 @@ main>[id^=screen-]{--wy24-art-size:clamp(96px,17vw,175px);--wy28-opacity:.94;--w
 #screen-home .hero-gradient button[onclick*="screen-sayno"]{min-height:48px;padding:13px 21px!important;border-radius:14px!important;font-size:15px!important;background:var(--wy24-red)!important;color:#fff!important;box-shadow:0 6px 20px #8d263222!important}
 .wy25-orbit{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;background:none}
 .wy25-orbit span{position:absolute;display:block;background-repeat:no-repeat;background-position:center;background-size:contain;filter:drop-shadow(0 8px 12px #7b354018);animation:wy25-drift 7s ease-in-out infinite alternate}
-.wy25-orbit-lung{width:clamp(140px,20vw,250px);height:clamp(140px,20vw,250px);left:0;top:3%;background-image:var(--wy28-art,url("assets/depth/hero-lungs.webp?v=32.0"));opacity:var(--wy28-opacity,.94)}
-.wy25-orbit-cig{width:110px;height:100px;right:0;top:1%;background-image:url("assets/depth/cigarette.webp?v=32.0");opacity:.85;transform:rotate(-12deg);animation-delay:-2s!important}
-.wy25-orbit-scope{width:100px;height:115px;right:3%;bottom:0;background-image:url("assets/depth/microscope-3d.webp?v=32.0");opacity:.75;animation-delay:-4s!important;mask-image:linear-gradient(to bottom,#000 0%,#000 85%,transparent 100%)}
+.wy25-orbit-lung{width:clamp(140px,20vw,250px);height:clamp(140px,20vw,250px);left:0;top:3%;background-image:var(--wy28-art,url("assets/depth/hero-lungs.webp?v=34.0"));opacity:var(--wy28-opacity,.94)}
+.wy25-orbit-cig{width:110px;height:100px;right:0;top:1%;background-image:url("assets/depth/cigarette.webp?v=34.0");opacity:.85;transform:rotate(-12deg);animation-delay:-2s!important}
+.wy25-orbit-scope{width:100px;height:115px;right:3%;bottom:0;background-image:url("assets/depth/microscope-3d.webp?v=34.0");opacity:.75;animation-delay:-4s!important;mask-image:linear-gradient(to bottom,#000 0%,#000 85%,transparent 100%)}
 @keyframes wy25-drift{from{translate:0 0}to{translate:0 -6px}}
 #screen-home[data-wy24-side=right] .wy25-orbit-lung{left:auto;right:0}
 #screen-home[data-wy24-side=right] .wy25-orbit-cig{right:auto;left:0}
@@ -943,8 +944,8 @@ main>[id^=screen-]{--wy24-art-size:clamp(96px,17vw,175px);--wy28-opacity:.94;--w
 /* Secondary scenes are intentionally different from the navigation thumbnail. */
 #screen-anatomy #anatomyStageWrapper{background:radial-gradient(ellipse at 50% 40%,#ffffff,#f4f6f8 80%)!important;border-color:#e3e7ec!important}
 #screen-anatomy #organDetailBox{background:#fff!important;border-inline-start:3px solid #ae6570!important}
-#timelineHealingWidget .wy24-art-heading{--wy24-local-art:url("assets/depth/lungs-3d.webp?v=32.0")}
-#subSection-awarenessVideos .wy24-art-heading{--wy24-local-art:url("assets/depth/video-3d.webp?v=32.0")}
+#timelineHealingWidget .wy24-art-heading{--wy24-local-art:url("assets/depth/lungs-3d.webp?v=34.0")}
+#subSection-awarenessVideos .wy24-art-heading{--wy24-local-art:url("assets/depth/video-3d.webp?v=34.0")}
 #screen-team-field .wy24-art-heading{--wy28-tint:#f1eded}
 #confidentialAskFormSection{padding:22px!important;background:#fff!important;border:1px solid var(--wy25-line)!important}
 #confidentialAskFormSection .wy29-contact-head{display:grid!important;grid-template-columns:minmax(0,1fr) 39%;align-items:center;gap:10px;position:relative;isolation:isolate;background:radial-gradient(ellipse at 15% 45%,#f7eae4,transparent 53%);min-height:170px;border:0;padding:5px 0 12px!important}
@@ -1017,10 +1018,10 @@ main>[id^=screen-]:not(#screen-home) .wy11-section-head{min-height:0!important;b
 .wy25-orbit-lung{width:clamp(140px,24vw,310px)!important;height:clamp(140px,24vw,310px)!important;left:0;top:50%;opacity:.15!important}
 .wy25-orbit-cig,.wy25-orbit-scope{display:none!important}.wy25-orbit span{animation:wy25-drift 12s ease-in-out infinite alternate;filter:none!important}
 #slimBentoTabsContainer.wy8-nav{gap:8px!important;margin-top:8px!important}
-#slimBentoTabsContainer.wy8-nav .bento-tab-stripe{background:var(--wy28-white)!important;border:1px solid var(--wy28-line)!important;box-shadow:0 3px 12px #24344409,inset 0 1px #fff!important;border-radius:13px!important;min-height:clamp(78px,7vw,96px)!important;padding:9px 12px 9px 31%!important;align-items:center!important}
-#slimBentoTabsContainer.wy8-nav .wy8-wide{min-height:clamp(74px,6.5vw,90px)!important;padding-left:22%!important}
-#slimBentoTabsContainer.wy8-nav .wy8-nav-icon{width:29%!important;height:92%!important;left:5px!important;bottom:4%!important;overflow:visible!important;background:transparent!important;border:0!important;box-shadow:none!important}
-#slimBentoTabsContainer.wy8-nav .wy8-wide .wy8-nav-icon{width:20%!important}
+#slimBentoTabsContainer.wy8-nav .bento-tab-stripe{background:var(--wy28-white)!important;border:1px solid var(--wy28-line)!important;box-shadow:0 3px 12px #24344409,inset 0 1px #fff!important;border-radius:13px!important;min-height:clamp(78px,7vw,96px)!important;padding:9px 12px 9px 35%!important;align-items:center!important}
+#slimBentoTabsContainer.wy8-nav .wy8-wide{min-height:clamp(74px,6.5vw,90px)!important;padding-left:27%!important}
+#slimBentoTabsContainer.wy8-nav .wy8-nav-icon{width:32%!important;height:100%!important;left:4px!important;bottom:0!important;overflow:visible!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#slimBentoTabsContainer.wy8-nav .wy8-wide .wy8-nav-icon{width:25%!important}
 #slimBentoTabsContainer .wy8-nav-icon img{object-fit:contain!important;object-position:center!important;mask-image:none!important;opacity:1!important}
 #slimBentoTabsContainer.wy8-nav .wy10-card-copy{min-width:0;max-width:100%!important}
 #slimBentoTabsContainer.wy8-nav .wy10-card-copy h3{line-height:1.5!important;font-size:clamp(14px,1.7vw,19px)!important;overflow-wrap:normal!important}
@@ -1132,7 +1133,7 @@ html.wy8-no-motion .wy29-enter,html.wy8-no-motion .wy29-greet,html.wy8-no-motion
 .wy29-brain-scene>img{animation:wy29-brain-glow 2.4s ease-in-out 3}
 @keyframes wy29-neural-pulse{50%{opacity:.65}}@keyframes wy29-brain-glow{50%{filter:brightness(1.045) saturate(1.06)}}
 #wy9-atlas-stage>img.wy29-recovery-default{filter:none;opacity:1;mix-blend-mode:normal}
-#wy9-atlas-stage .wy9-hotspot.is-selected{box-shadow:0 0 0 5px #fff9,0 0 0 9px #982b2b22;transition:box-shadow .35s ease}
+#wy9-atlas-stage .wy9-hotspot.is-selected{box-shadow:0 0 0 2px #fff9,0 0 0 4px #982b2b22;transition:box-shadow .35s ease}
 .wy29-internal-vapor{opacity:0}.heat-run .wy29-internal-vapor{opacity:.8}.heat-run .wy29-internal-vapor circle{animation:wy29-vapor-rise 2.2s calc(var(--i)*.3s) ease-out 3 both}@keyframes wy29-vapor-rise{0%{transform:translateY(0);opacity:0}30%{opacity:.8}100%{transform:translateY(-113px);opacity:0}}
 /* The cigarette filter stays fixed while the tobacco end retracts. */
 #wy14-classic .is-burning .wy281-cig-body{transform-origin:23% 85%;animation:wy29-shorten-actual 12s linear forwards}
@@ -1153,7 +1154,7 @@ main,[id^="screen-"]{min-width:0;max-width:100%}
 #heroHeadline{padding-inline:0!important;min-height:0!important;max-width:100%!important;text-wrap:balance}
 #heroSubtitle{position:relative;z-index:2;max-width:100%!important;color:#344152!important}
 #screen-home .hero-gradient .wy25-orbit{z-index:0;overflow:hidden;pointer-events:none}
-#screen-home .hero-gradient .wy25-orbit-lung{background-image:url("assets/depth/hero-lungs.webp?v=32.0");background-image:var(--wy28-art,url("assets/depth/hero-lungs.webp?v=32.0"));width:clamp(230px,45vw,485px)!important;height:clamp(230px,45vw,485px)!important;left:-3%!important;top:-7%!important;opacity:.14!important;mask-image:radial-gradient(ellipse at 45% 45%,#000 25%,#000b 58%,transparent 88%);animation:wy30-hero-drift 13s ease-in-out infinite alternate!important;filter:none!important}
+#screen-home .hero-gradient .wy25-orbit-lung{background-image:url("assets/depth/hero-lungs.webp?v=34.0");background-image:var(--wy28-art,url("assets/depth/hero-lungs.webp?v=34.0"));width:clamp(230px,45vw,485px)!important;height:clamp(230px,45vw,485px)!important;left:-3%!important;top:-7%!important;opacity:.14!important;mask-image:radial-gradient(ellipse at 45% 45%,#000 25%,#000b 58%,transparent 88%);animation:wy30-hero-drift 13s ease-in-out infinite alternate!important;filter:none!important}
 @keyframes wy30-hero-drift{to{transform:translate(6px,8px) scale(1.025)}}
 #screen-home[data-wy24-side=right] .hero-gradient .wy25-orbit-lung{left:auto!important;right:-3%!important}
 #screen-home .hero-gradient>div:first-child>div:last-child{padding-left:0!important}
@@ -1169,16 +1170,21 @@ main,[id^="screen-"]{min-width:0;max-width:100%}
 #publicFaqCards .waei-flip-card:not(.is-flipped) .waei-flip-back,#publicFaqCards .waei-flip-card.is-flipped .waei-flip-front{pointer-events:none}
 #publicFaqCards .waei-flip-front h4{color:#69222c!important}#publicFaqCards .waei-flip-back p,#publicFaqCards .waei-flip-back p span{color:#244b37!important}#publicFaqCards .waei-flip-back .flip-action-btn{background:#276744!important;color:white!important}
 #publicFaqCards .waei-flip-face :is(.card-float-badge,.card-float-title,.card-float-action){transform:none!important}#publicFaqCards .waei-flip-back>div:first-child{overflow:visible!important}#publicFaqCards .waei-flip-face>div{min-width:0}
-/* Inquiry: the one deliberately crimson glass surface, with high-contrast copy. */
-#screen-home #confidentialAskFormSection{background:radial-gradient(ellipse at 0% 0%,#c25765 0%,transparent 55%),linear-gradient(135deg,#a83244,#711a2b)!important;border:1px solid #b95b67!important;box-shadow:inset 0 1px #ffffff65,0 6px 24px #72192920!important;color:#fff!important}
-#confidentialAskFormSection :is(h3,p),#confidentialAskFormSection #askSectionTitle,#confidentialAskFormSection #askSectionDesc,#confidentialAskFormSection form span,#confidentialAskFormSection form .text-slate-500,#confidentialAskFormSection form i{color:#fff!important}
-#confidentialAskFormSection .wy29-contact-copy>span{background:#ffffff24!important;color:#fff!important;border:1px solid #ffffff50!important}
-#confidentialAskFormSection .wy29-contact-head{background:transparent!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(80px,28%)!important;align-items:end;gap:12px;min-height:0!important}
-#confidentialAskFormSection .wy29-contact-team{display:block!important;position:static!important;max-height:165px!important;width:100%!important;height:auto!important;object-fit:contain;mix-blend-mode:normal!important;z-index:0!important}
+/* V33 inquiry: white glass, a muted crimson accent and an isolated illustration. */
+#screen-home #confidentialAskFormSection{background:radial-gradient(ellipse at 10% 72%,#efdce3 0%,transparent 65%),linear-gradient(145deg,#ffffff 20%,#fdfafb 63%,#f8eef1)!important;border:1px solid #e4cbd1!important;box-shadow:inset 0 1px 0 #fff,0 6px 20px #68232d0d!important;color:#253140!important;isolation:isolate;padding:clamp(16px,2.5vw,30px)!important}
+#confidentialAskFormSection #askSectionTitle{color:#712534!important;font-size:clamp(20px,3.2vw,29px)!important;line-height:1.6!important;position:relative!important;z-index:1;max-width:100%!important}
+#confidentialAskFormSection #askSectionDesc{color:#404b58!important;line-height:1.85!important;position:relative;z-index:1}
+#confidentialAskFormSection .wy29-contact-copy>span{background:#f5e8eb!important;color:#842b3b!important;border:1px solid #e5c9d0!important;box-shadow:none!important}
+#confidentialAskFormSection .wy29-contact-head{background:none!important;display:block!important;position:relative!important;min-height:0!important;padding:0!important;isolation:isolate}
+#confidentialAskFormSection .wy29-contact-copy{position:relative;z-index:1;min-width:0;max-width:100%!important}
+#confidentialAskFormSection .wy29-contact-team{display:block!important;position:relative!important;inset:auto!important;width:min(96%,480px)!important;height:auto!important;max-height:clamp(160px,55vw,280px)!important;object-fit:contain;object-position:center bottom;margin:6px auto -6px!important;opacity:.78!important;mix-blend-mode:normal!important;z-index:0!important;background:none!important;box-shadow:none!important;border:0!important;mask-image:linear-gradient(#000 72%,transparent 100%);-webkit-mask-image:linear-gradient(#000 72%,transparent 100%)}
 #screen-home[data-wy28-art=off] #confidentialAskFormSection .wy29-contact-team{display:none!important}
-#screen-home[data-wy28-art=off] #confidentialAskFormSection .wy29-contact-head{grid-template-columns:1fr!important}
-#confidentialAskFormSection textarea{background:#fff!important;color:#202b37!important;border:1px solid #ffffff90!important;box-shadow:none!important}#confidentialAskFormSection textarea::placeholder{color:#697383!important}
-#confidentialAskFormSection form button[type=submit]{background:#fff!important;color:#842332!important;border:1px solid #fff!important}#confidentialAskFormSection form button[type=submit] span{color:#842332!important}
+#confidentialAskFormSection form span,#confidentialAskFormSection form .text-slate-500{color:#495361!important}
+#confidentialAskFormSection form i{color:#8b3444!important}
+#confidentialAskFormSection textarea{background:#ffffffed!important;color:#202b37!important;border:1px solid #dfcdd2!important;box-shadow:none!important}#confidentialAskFormSection textarea::placeholder{color:#697383!important}
+#confidentialAskFormSection form button[type=submit]{background:linear-gradient(145deg,#a24b59,#822c3e)!important;color:#fff!important;border:1px solid #a75966!important;box-shadow:inset 0 1px #ffffff35!important}#confidentialAskFormSection form button[type=submit] span{color:#fff!important}
+@media(min-width:768px){#confidentialAskFormSection .wy29-contact-head{display:block!important}#confidentialAskFormSection .wy29-contact-team{width:62%!important;max-width:500px!important;max-height:280px!important;margin:8px auto -6px!important}}
+@media(max-width:440px){#confidentialAskFormSection form>div:last-child{flex-wrap:wrap;gap:10px}#confidentialAskFormSection form button[type=submit]{min-height:44px}}
 /* Story art and its label are separate flow items; no absolutely positioned text over images. */
 #wy-v7-story-visual{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-width:0;min-height:0!important;background:linear-gradient(145deg,#fff,#f5f7fa)!important;overflow:hidden!important;padding:12px!important;isolation:isolate}
 #wy-v7-story-visual .wy30-story-label{position:static!important;align-self:flex-start;display:block;max-width:100%;font:700 13px/1.55 Cairo,sans-serif;white-space:normal!important;color:#882735;background:#f7ecee;border-radius:10px;padding:5px 10px;flex-shrink:0;overflow-wrap:anywhere}
@@ -1208,3 +1214,20 @@ html.wy8-no-motion #publicFaqCards .waei-flip-inner{transition:none!important}ht
 #wy32-cutaway-panel{width:100%;margin:12px 0;min-width:0}#wy32-cutaway-panel svg{display:block;width:100%;height:auto;max-width:440px;margin:0 auto}#wy32-cutaway-panel p{color:#485363;line-height:1.65;font-size:12px}#wy32-cutaway-panel[hidden],#wy14-classic .wy27-cig-scene[hidden]{display:none!important}
 
 #wy14-classic .is-burning .wy32-cutaway-toggle{display:none}
+
+/* V33: consistent nav artwork, and restrained motion contained in the existing hero. */
+#slimBentoTabsContainer.wy8-nav .bento-tab-stripe{min-height:clamp(85px,8vw,112px)!important;padding:10px 11px 10px 36%!important}
+#slimBentoTabsContainer.wy8-nav .wy8-wide{min-height:clamp(72px,6.5vw,100px)!important;padding-left:27%!important}
+#slimBentoTabsContainer.wy8-nav .wy8-nav-icon{position:absolute!important;width:32%!important;height:100%!important;max-width:132px!important;left:3px!important;bottom:0!important;display:grid!important;place-items:center!important;background:none!important;border:0!important;box-shadow:none!important}
+#slimBentoTabsContainer.wy8-nav .wy8-wide .wy8-nav-icon{width:25%!important;max-width:165px!important}
+#slimBentoTabsContainer.wy8-nav .wy8-nav-icon img{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;filter:saturate(.72)!important;opacity:1!important;mask-image:none!important;mix-blend-mode:normal!important;background:transparent!important}
+#slimBentoTabsContainer.wy8-nav .wy8-nav-arrow{display:none!important}
+#screen-home .hero-gradient .wy25-orbit::before,#screen-home .hero-gradient .wy25-orbit::after{content:"";position:absolute;border-radius:50%;pointer-events:none;animation:wy33-float 9s ease-in-out infinite alternate;opacity:.66}
+#screen-home .hero-gradient .wy25-orbit::before{width:8px;height:8px;left:14%;top:17%;background:#c198a3;box-shadow:25px 38px 0 -2px #d5bdc4,-23px 72px 0 -2px #d0b4be,50px 112px 0 -3px #c5a4ae}
+#screen-home .hero-gradient .wy25-orbit::after{width:6px;height:6px;left:37%;bottom:16%;background:#c2a1ac;box-shadow:-52px -20px 0 -1px #e1c9d1,22px 18px 0 -2px #c2a1ac;animation-delay:-4s}
+@keyframes wy33-float{from{transform:translate3d(0,0,0)}to{transform:translate3d(8px,-13px,0)}}
+.wy33-interaction-particles{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;border-radius:inherit}
+.wy33-interaction-particles i{position:absolute;left:var(--x);top:var(--y);width:6px;height:6px;border-radius:50%;background:#bd8794;animation:wy33-rise 1.2s ease-out both;animation-delay:var(--d);opacity:0;pointer-events:none}
+@keyframes wy33-rise{0%{transform:translate3d(0,4px,0) scale(.55);opacity:0}25%{opacity:.65}100%{transform:translate3d(var(--dx),-34px,0) scale(.8);opacity:0}}
+@media(prefers-reduced-motion:reduce){#screen-home .hero-gradient .wy25-orbit::before,#screen-home .hero-gradient .wy25-orbit::after,.wy33-interaction-particles i{animation:none!important;opacity:0!important}}
+html.wy8-no-motion #screen-home .hero-gradient .wy25-orbit::before,html.wy8-no-motion #screen-home .hero-gradient .wy25-orbit::after,html.wy8-no-motion .wy33-interaction-particles{display:none!important}
