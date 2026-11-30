@@ -309,7 +309,7 @@
     const visual=$('wy-v7-story-visual'),key=`story-${storyIndex}`;
     if(visual.dataset.wy40Scene!==String(pos)||isOwner()){
       visual.dataset.wy40Scene=String(pos);const custom=isOwner()?mediaImg(key,x.title):'';
-      visual.innerHTML=`<div class="wy40-art" data-stage="${pos}">${custom||`<img src="assets/depth/wy40/journey-${wy40ArtNames[pos]}.webp?v=40.0" alt="${esc(x.title)}" width="512" height="512" decoding="async" draggable="false">`}<div class="wy40-art-fx" aria-hidden="true">${pos<2?'<i></i><i></i><i></i><i></i>':''}</div></div>${ownerMedia(key,'صورة المشهد')}`;
+      visual.innerHTML=`<div class="wy40-art" data-stage="${pos}">${custom||`<img src="assets/depth/wy40/journey-${wy40ArtNames[pos]}.webp?v=40.1" alt="${esc(x.title)}" width="1024" height="1024" decoding="async" draggable="false">`}<div class="wy40-art-fx" aria-hidden="true">${pos<2?'<i></i><i></i><i></i><i></i>':''}</div></div>${ownerMedia(key,'صورة المشهد')}`;
     }
     $('wy-v7-story-steps').innerHTML=ids.map((id,i)=>`<button type="button" class="wy-v7-step wy40-dot ${id===storyIndex?'is-active':''}" aria-pressed="${id===storyIndex}" aria-label="${esc(all[id].label)}" title="${esc(all[id].label)}" onclick="waeiV7.storySet(${id})"><span class="wy40-sr">${esc(all[id].label)}</span></button>`).join('');
     $('wy-v7-story-number').textContent=`المشهد ${pos+1} من ${ids.length}`;$('wy-v7-story-title').textContent=x.title;$('wy-v7-story-text').textContent=x.text;$('wy-v7-story-speech').textContent='';$('wy-v7-story-extra').textContent='';
@@ -767,33 +767,37 @@ window.waeiV8=Object.freeze({refresh,mirror,stopLab,calc,uploadMedia,inlineEdit,
   const motion=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches&&!document.documentElement.classList.contains('wy8-no-motion');
   let selectedKnowledge='',selectedShort='',selectedChemical='',labMode='classic',burning=false;
   function imageMarkup(src,alt,cls=''){src=safeURL(src);return src?`<img class="${cls}" src="${esc(src)}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer">`:'';}
-  function art(type){
-    const base='<circle cx="110" cy="86" r="68" fill="#fff" opacity=".17"/><circle cx="110" cy="86" r="57" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-dasharray="2 6"/>';
-    if(type==='concept')return `<svg viewBox="0 0 220 165" aria-hidden="true">${base}<g transform="rotate(-34 99 78)"><rect x="38" y="67" width="124" height="23" rx="6" fill="#f7f3ed"/><path d="M132 67h30v23h-30z" fill="#c9a680"/><path d="M31 76c-18-19 14-22 0-42" stroke="#f0b5b5" stroke-width="6" fill="none" stroke-linecap="round"/></g><circle cx="142" cy="111" r="29" fill="#fff8ef"/><circle cx="137" cy="106" r="13" fill="none" stroke="#982b2b" stroke-width="5"/><path d="M147 116l15 15" stroke="#982b2b" stroke-width="6" stroke-linecap="round"/></svg>`;
-    if(type==='direct')return `<svg viewBox="0 0 220 165" aria-hidden="true">${base}<g transform="rotate(-12 55 83)"><rect x="45" y="27" width="20" height="110" rx="5" fill="#fff8f0" stroke="#bcb2ad"/><rect x="45" y="105" width="20" height="32" rx="3" fill="#b99572"/></g><rect x="91" y="46" width="34" height="91" rx="10" fill="#475269"/><rect x="99" y="31" width="18" height="23" rx="5" fill="#344257"/><rect x="99" y="81" width="18" height="27" rx="4" fill="#bfc9c8"/><path d="M162 37v76m-15-58h30" stroke="#986e66" stroke-width="5" stroke-linecap="round"/><path d="M162 86c-19 0-30 31-16 47h32c14-16 3-47-16-47" fill="#c9958c" stroke="#986e66" stroke-width="2"/><path d="M162 55c54-9 44 52 26 70" fill="none" stroke="#986e66" stroke-width="4" stroke-linecap="round"/></svg>`;
-    if(type==='passive')return `<svg viewBox="0 0 220 165" aria-hidden="true">${base}<circle cx="143" cy="52" r="24" fill="#cfac97"/><path d="M102 139v-29q0-35 41-35t41 35v29" fill="#a66a6d"/><circle cx="66" cy="69" r="21" fill="#dfbda5"/><path d="M31 139v-23q0-28 35-28t35 28v23" fill="#7e8999"/><path d="M124 64q-30-26-45-8t-42-10" stroke="#85848a" opacity=".45" fill="none" stroke-width="13" stroke-linecap="round"/></svg>`;
-    return '<svg viewBox="0 0 220 165" aria-hidden="true">'+base+'<path d="M60 53q27-14 50 5q23-19 50-5v65q-27-14-50 5q-23-19-50-5z" fill="#fff8ee" stroke="#b68e8e" stroke-width="2"/><path d="M110 58v65M73 70l27 6m20 0 27-6M73 87l27 6m20 0 27-6" stroke="#a66a6d" stroke-width="3" stroke-linecap="round"/></svg>';
-  }
-  let knowledgeType=0;
-  const types27=[['السجائر التقليدية','cigarette','classic',''],['الأرجيلة (الشيشة)','hookah','',''],['السجائر الإلكترونية (الفيب)','vape','vape',''],['خلطات التدخين','herbs','plants','مثل خلطات الأوراق والأعشاب المجففة التي تُحرق ويُستنشق دخانها.']];
-  const pic27=(name,alt='',cls='')=>`<img class="${cls}" src="assets/depth/${name}.webp?v=40.0" alt="${esc(alt)}" loading="lazy">`;
+  const pic27=(name,alt='',cls='')=>`<img class="${cls}" src="assets/depth/${name}.webp?v=40.1" alt="${esc(alt)}" loading="lazy" decoding="async">`;
   function renderKnowledge(d=config()){
     const root=$('wy14-knowledge');if(!root)return;root.hidden=!d.settings.knowledgeVisible;
     const nav=$('wy8-nav-knowledge');if(nav)nav.classList.toggle('wy8-disabled-tab',!d.settings.knowledgeVisible);
     $('wy14-knowledge-title').textContent=d.settings.knowledgeTitle;$('wy14-knowledge-intro').textContent=d.settings.knowledgeIntro;
     const list=rows('knowledge',d).filter(([,v])=>routeAvailable(v.route,d));
-    const direct=list.find(([k])=>k==='direct')?.[1];const chosen=types27[knowledgeType];
     const routeButton=(route,title)=>routeAvailable(route,d)?`<button class="wy27-inline-link" type="button" data-wy14-route="${route}">${esc(title)} <span aria-hidden="true">←</span></button>`:'';
-    const plantButton=visible('screen-sayno')&&visible('wy-plant-safety')?'<button class="wy27-inline-link" type="button" data-wy27-plants>هل تدخين أوراق النباتات آمن؟ ←</button>':'';
-    const typeLink=chosen[2]==='plants'?(routeButton('plant','استكشف مختبر حرق النباتات')||plantButton):chosen[2]?routeButton(chosen[2],'اكتشف مكوّناته في المختبر'):'';
-    const gallery=`<div class="wy27-exhibit" aria-label="أنواع التدخين المباشر"><button type="button" data-wy27-type="-1" aria-label="النوع السابق">‹</button><div class="wy27-object" tabindex="0" aria-label="اسحب للتبديل بين الأنواع">${pic27(chosen[1],chosen[0])}<div><strong>${esc(chosen[0])}</strong>${chosen[3]?`<small>${esc(chosen[3])}</small>`:''}${typeLink}</div></div><button type="button" data-wy27-type="1" aria-label="النوع التالي">›</button></div><div class="wy27-dots">${types27.map((t,i)=>`<button type="button" data-wy27-index="${i}" aria-label="${esc(t[0])}" aria-current="${knowledgeType===i}"></button>`).join('')}</div>`;
-    $('wy14-knowledge-grid').innerHTML=list.filter(([,v])=>!v.route||v.route==='none').map(([k,v])=>{
+    const content=list.filter(([,v])=>!v.route||v.route==='none');
+    const direct=content.find(([k])=>k==='direct')?.[1];
+    const passive=content.find(([k])=>k==='passive')?.[1];
+    const generic=content.filter(([k])=>k!=='direct'&&k!=='passive').map(([k,v])=>{
       let inner=`<p>${esc(v.text||'')}</p>`;
-      if(k==='direct'){const custom=imageMarkup(v.media,v.title,'wy27-custom-art');const text=v.text||'';const original=text===defaults.knowledge.direct.text;inner=`${custom}<p>${esc(original?text.split('\n')[0]:text)}</p>${gallery}`;}
       if(k==='concept')inner=`${imageMarkup(v.media,v.title,'wy27-concept-art')||pic27('lungs','','wy27-concept-art')}<p>${esc(v.text||'')}</p>`;
-      if(k==='passive'){inner=`${imageMarkup(v.media,v.title,'wy27-custom-art')}<p>${esc((v.text||'').split('\n')[0])}</p><div class="wy27-air" aria-label="محاكاة انتقال دخان الآخرين"><div class="wy28-air-stage"><div class="wy27-air-person"><div class="wy28-person-frame">${pic27('passive-person','الشخص المحيط','wy28-person-well')}${pic27('passive-cough','','wy28-person-cough')}</div><span>الشخص المحيط</span></div><div class="wy27-air-particles" aria-hidden="true">${Array.from({length:10},(_,i)=>`<i style="--i:${i};--lane:${i%4}"></i>`).join('')}</div><div class="wy28-air-smoker">${pic27('passive-smoker','الشخص المدخن')}<span>الشخص المدخن</span></div></div><button type="button" class="wy28-air-button" data-wy27-smoke aria-pressed="false"><i class="fa-solid fa-play" aria-hidden="true"></i><span>شاهد انتقال الدخان</span></button><div class="wy28-air-status" role="status" aria-live="polite"></div></div><p class="wy27-warning">${esc((v.text||'').split('\n').slice(1).join('\n'))}</p>`;}
       return `<article class="wy27-knowledge-part wy27-${esc(k)}"><h3>${esc(v.title)}</h3>${inner}</article>`;
     }).join('');
+    const directMarkup=direct?(()=>{
+      const intro=(direct.text||'').split('\n')[0];
+      const tail=(direct.text||'').split('\n').slice(1).join(' ').trim();
+      const custom=imageMarkup(direct.media,direct.title,'wy27-direct-person');
+      const extra=tail&&!/(من أمثلته|أمثلة)/u.test(tail)?`<p class="wy27-type-extra">${esc(tail)}</p>`:'';
+      return `<article class="wy27-type-accordion wy27-type-direct"><button type="button" class="wy27-type-trigger" data-wy27-accordion="direct" aria-expanded="false" aria-controls="wy27-direct-panel"><span class="wy27-type-thumb">${pic27('story-start','شخص يجرب التدخين','wy27-type-thumb-img')}</span><span class="wy27-type-heading"><strong>${esc(direct.title)}</strong><small>${esc(direct.subtitle||'استنشاق الدخان أو الرذاذ بنفسك')}</small></span><span class="wy27-type-plus" aria-hidden="true">+</span></button><div class="wy27-type-panel" id="wy27-direct-panel" hidden><p class="wy27-type-intro">${esc(intro)}</p><div class="wy27-direct-scene" data-wy27-direct-scene><div class="wy27-direct-person-wrap">${custom||pic27('passive-smoker','شخص يستنشق دخان السيجارة','wy27-direct-person')}<img class="wy27-direct-smoke" src="assets/depth/cigarette-smoke.webp?v=40.1" alt="" aria-hidden="true" decoding="async"><span class="wy27-direct-puff wy27-direct-puff-one"></span><span class="wy27-direct-puff wy27-direct-puff-two"></span></div><span class="wy27-direct-caption">شخص يستنشق دخان أحد منتجات التدخين</span></div><button type="button" class="wy27-direct-button" data-wy27-direct-smoke aria-pressed="false"><i class="fa-solid fa-play" aria-hidden="true"></i><span>شاهد حركة الدخان</span></button><div class="wy27-direct-status" role="status" aria-live="polite"></div><div class="wy27-type-examples" aria-label="أمثلة على التدخين المباشر"><span>السجائر التقليدية</span><span>الأرجيلة (الشيشة)</span><span>السجائر الإلكترونية (الفيب)</span><span>خلطات التدخين</span></div>${extra}${routeButton('classic','اكتشف مكوّنات دخان السيجارة')}</div></article>`;
+    })():'';
+    const passiveMarkup=passive?(()=>{
+      const lines=(passive.text||'').split('\n');
+      const intro=lines[0]||'';
+      const warning=lines.slice(1).join(' ').trim();
+      const custom=imageMarkup(passive.media,passive.title,'wy27-type-thumb-img');
+      return `<article class="wy27-type-accordion wy27-type-passive"><button type="button" class="wy27-type-trigger" data-wy27-accordion="passive" aria-expanded="false" aria-controls="wy27-passive-panel"><span class="wy27-type-thumb">${custom||pic27('story-decision','شخص يختار الابتعاد عن التدخين','wy27-type-thumb-img')}</span><span class="wy27-type-heading"><strong>${esc(passive.title)}</strong><small>${esc(passive.subtitle||'التعرّض لدخان الآخرين')}</small></span><span class="wy27-type-plus" aria-hidden="true">+</span></button><div class="wy27-type-panel" id="wy27-passive-panel" hidden><p class="wy27-type-intro">${esc(intro)}</p><div class="wy27-air" aria-label="محاكاة تفاعلية لانتقال دخان الآخرين"><div class="wy28-air-stage"><div class="wy27-air-person"><div class="wy28-person-frame">${pic27('passive-person','آدم قبل التعرض للدخان','wy28-person-well')}${pic27('passive-cough','آدم وهو يسعل بعد التعرض للدخان','wy28-person-cough')}</div><span>الشخص المحيط</span></div><img class="wy28-air-smoke-curl" src="assets/depth/cigarette-smoke.webp?v=40.1" alt="" aria-hidden="true" decoding="async"><div class="wy27-air-particles" aria-hidden="true">${Array.from({length:10},(_,i)=>`<i style="--i:${i};--lane:${i%4}"></i>`).join('')}</div><div class="wy28-air-smoker">${pic27('passive-smoker','الشخص الذي يدخن','wy28-air-smoker-img')}<span>الشخص المدخن</span></div></div><button type="button" class="wy28-air-button" data-wy27-smoke aria-pressed="false"><i class="fa-solid fa-play" aria-hidden="true"></i><span>شاهد انتقال الدخان</span></button><div class="wy28-air-status" role="status" aria-live="polite"></div></div>${warning?`<p class="wy27-warning">${esc(warning)}</p>`:''}</div></article>`;
+    })():'';
+    const stack=directMarkup||passiveMarkup?`<div class="wy27-type-stack" aria-label="اختر نوع التعرض للتدخين">${directMarkup}${passiveMarkup}</div>`:'';
+    $('wy14-knowledge-grid').innerHTML=generic+stack;
     $('wy14-knowledge-detail').hidden=true;
     const l=$('wy14-knowledge-links');const links=list.filter(([k,v])=>v.route&&v.route!=='none');l.hidden=!links.length;l.innerHTML=links.map(([k,v])=>routeButton(v.route,v.title)).join('');
   }
@@ -867,7 +871,36 @@ window.waeiV8=Object.freeze({refresh,mirror,stopLab,calc,uploadMedia,inlineEdit,
   function install(){
     refresh();
     document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-      if(d.wy27Type!==undefined||d.wy27Index!==undefined){knowledgeType=d.wy27Index!==undefined?Number(d.wy27Index):(knowledgeType+Number(d.wy27Type)+4)%4;renderKnowledge();return;}
+      if(d.wy27Accordion!==undefined){
+        const stack=b.closest('.wy27-type-stack');if(!stack)return;
+        const key=d.wy27Accordion,open=b.getAttribute('aria-expanded')!=='true';
+        for(const trigger of stack.querySelectorAll('[data-wy27-accordion]')){
+          const active=open&&trigger===b;trigger.setAttribute('aria-expanded',String(active));
+          const panel=stack.querySelector('#'+trigger.getAttribute('aria-controls'));if(panel)panel.hidden=!active;
+          const plus=trigger.querySelector('.wy27-type-plus');if(plus)plus.textContent=active?'−':'+';
+        }
+        for(const air of stack.querySelectorAll('.wy27-air')){
+          if(key==='passive'&&open&&air.closest('#wy27-passive-panel'))continue;
+          clearTimeout(air.wy28ExposureTimer);air.classList.remove('is-exposed','wy28-reacting');
+          const status=air.querySelector('.wy28-air-status');if(status)status.textContent='';
+          const smoke=air.querySelector('[data-wy27-smoke]');if(smoke){smoke.setAttribute('aria-pressed','false');smoke.querySelector('span').textContent='شاهد انتقال الدخان';smoke.querySelector('i').className='fa-solid fa-play';}
+        }
+        for(const scene of stack.querySelectorAll('[data-wy27-direct-scene]')){
+          if(key==='direct'&&open&&scene.closest('#wy27-direct-panel'))continue;
+          scene.classList.remove('is-smoking');
+          const button=scene.parentElement?.querySelector('[data-wy27-direct-smoke]');if(button){button.setAttribute('aria-pressed','false');button.querySelector('span').textContent='شاهد حركة الدخان';button.querySelector('i').className='fa-solid fa-play';}
+          const status=scene.parentElement?.querySelector('.wy27-direct-status');if(status)status.textContent='';
+        }
+        return;
+      }
+      if(d.wy27DirectSmoke!==undefined){
+        const panel=b.closest('.wy27-type-panel'),scene=panel?.querySelector('[data-wy27-direct-scene]');if(!scene)return;
+        const on=scene.classList.toggle('is-smoking');b.setAttribute('aria-pressed',String(on));
+        b.querySelector('span').textContent=on?'إيقاف حركة الدخان':'شاهد حركة الدخان';
+        b.querySelector('i').className='fa-solid '+(on?'fa-stop':'fa-play');
+        const status=panel.querySelector('.wy27-direct-status');if(status)status.textContent=on?'يتحرك الدخان حول الشخص؛ ومع الاستنشاق تصل مواده إلى الرئتين.':'';
+        return;
+      }
       if(d.wy27Smoke!==undefined){const air=b.closest('.wy27-air');if(!air)return;clearTimeout(air.wy28ExposureTimer);const on=air.classList.toggle('is-exposed');air.classList.remove('wy28-reacting');b.setAttribute('aria-pressed',String(on));b.querySelector('span').textContent=on?'أوقف المشهد وأعد التجربة':'شاهد انتقال الدخان';b.querySelector('i').className='fa-solid '+(on?'fa-stop':'fa-play');const status=air.querySelector('.wy28-air-status');status.textContent=on?'الدخان ينتقل في الهواء المحيط…':'';if(!on)window.waei29Sound?.stop();if(on){const react=()=>{if(!air.isConnected||!air.classList.contains('is-exposed'))return;if(!air.getClientRects().length||air.closest('.hidden,[hidden]'))return;air.classList.add('wy28-reacting');status.textContent='قد يسبب التعرض لدخان الآخرين السعال وتهيّج الجهاز التنفسي.';};if(motion())air.wy28ExposureTimer=setTimeout(react,1700);else react();}return;}
       if(d.wy27Plants!==undefined){window.switchMainScreen?.('screen-sayno');window.waeiV7?.tab(1);requestAnimationFrame(()=> $('wy-plant-safety')?.scrollIntoView({block:'start'}));return;}
       if(d.wy14Knowledge!==undefined){selectedKnowledge=selectedKnowledge===d.wy14Knowledge?'':d.wy14Knowledge;renderKnowledge();document.querySelector('#wy14-knowledge-grid [data-wy14-knowledge="'+CSS.escape(d.wy14Knowledge)+'"]')?.focus({preventScroll:true});return;}
@@ -881,7 +914,6 @@ window.waeiV8=Object.freeze({refresh,mirror,stopLab,calc,uploadMedia,inlineEdit,
       if(!owner())return;
       if(d.wy14Edit!==undefined)editGroup(d.wy14Edit);else if(d.wy14Add!==undefined)editItem(d.wy14Add);else if(d.wy14Item!==undefined)editItem(d.group,d.wy14Item);else if(d.wy14Remove!==undefined&&groups.includes(d.group)&&validKey(d.wy14Remove)&&confirm('إزالة هذا العنصر من العرض؟')){const v=config();if(v[d.group][d.wy14Remove])v[d.group][d.wy14Remove].removed=true;if(await persist(v))editGroup(d.group);}
     });document.addEventListener('submit',submit);
-    let swipe27=null;document.addEventListener('touchstart',e=>{if(e.target.closest('.wy27-object'))swipe27={x:e.touches[0].clientX,y:e.touches[0].clientY};},{passive:true});document.addEventListener('touchend',e=>{if(!swipe27)return;const dx=e.changedTouches[0].clientX-swipe27.x,dy=e.changedTouches[0].clientY-swipe27.y;swipe27=null;if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)){knowledgeType=(knowledgeType+(dx>0?1:3))%4;renderKnowledge();}},{passive:true});
 
     const old=window.applyActiveAdminUI;if(typeof old==='function')window.applyActiveAdminUI=function(...a){const r=old.apply(this,a);if(!owner())close();renderAdmin();return r;};
     const vis=window.applyAllVisibilityStates;if(typeof vis==='function')window.applyAllVisibilityStates=function(...a){const r=vis.apply(this,a);renderKnowledge();setLab(labMode);return r;};
