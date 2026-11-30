@@ -15,7 +15,7 @@
     {image:'plant-emissions',q:'لو كانت الخلطة خالية من النيكوتين، هل يصبح دخانها آمناً؟',options:['لا، فقد يحتوي الدخان على مواد ضارة.','نعم، فالنيكوتين هو الضرر الوحيد.'],correct:0,why:'الضرر لا يقتصر على النيكوتين. قد ينتج عن الاحتراق القطران وأول أكسيد الكربون والجسيمات الدقيقة.'},
     {image:'plant-dried',q:'هل استنشاق دخان الأعشاب يشبه شرب الشاي العشبي؟',options:['نعم، لأن المصدر نبات واحد.','لا، فالشرب يختلف عن الحرق والاستنشاق.'],correct:1,why:'الشاي يصل إلى المعدة، أما الدخان الناتج عن الحرق فيدخل إلى الرئتين.'}
   ];
-  const art=(name,alt)=>`<img class="wy37-plant-art" src="assets/depth/${name}.webp?v=39.0" alt="${alt}" decoding="async" loading="lazy">`;
+  const art=(name,alt)=>`<img class="wy37-plant-art" src="assets/depth/${name}.webp?v=40.0" alt="${alt}" decoding="async" loading="lazy">`;
   let stage=0,visited=new Set([0]),q=0,answer=-1,score=0;
   function lab(){
     const el=$('wy37-lab');if(!el)return;const x=stages[stage];

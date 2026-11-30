@@ -401,7 +401,7 @@ AUDIO_MAP["reveal"]="reveal"; AUDIO_PCM["reveal"]="AAAAAAAAAAAAAAAAAAAAAAAAAAAAA
       } else {
         hapticAndSound('transition');
       }
-      animateText(['wy-v7-story-title', 'wy-v7-story-speech', 'wy-v7-story-text', 'wy-v7-story-extra']);
+      
       saveStoryPosition();
       if (!completing && after.current === 1 && before.current === before.total) {
         storyCompleted = false;
@@ -473,7 +473,7 @@ AUDIO_MAP["reveal"]="reveal"; AUDIO_PCM["reveal"]="AAAAAAAAAAAAAAAAAAAAAAAAAAAAA
       const before = $('wy-v7-chat-scenes')?.querySelector('.is-active')?.textContent.trim() || '';
       queueMicrotask(() => {
         const after = $('wy-v7-chat-scenes')?.querySelector('.is-active')?.textContent.trim() || '';
-        if (before && after && before !== after) { hapticAndSound('transition'); animateText(['wy-v7-chat-bubbles', 'wy-v7-chat-choices']); }
+        if (before && after && before !== after) { hapticAndSound('transition');  }
       });
       return;
     }
