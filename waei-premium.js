@@ -431,7 +431,7 @@ AUDIO_MAP["reveal"]="reveal"; AUDIO_PCM["reveal"]="AAAAAAAAAAAAAAAAAAAAAAAAAAAAA
   function installSwitchHook() {
     wrapGlobal('switchMainScreen', (args, _result, before) => {
       const next = String(args[0] || '');
-      if (next && next !== before.screen) hapticAndSound('transition');
+      if (next && next !== before.screen) { cancelBurst(); stopAudio(); hapticAndSound('transition'); }
       if (next === 'screen-sayno') requestAnimationFrame(restoreStoryPosition);
       if (next === 'screen-anatomy') requestAnimationFrame(restoreRecoveryPosition);
     });

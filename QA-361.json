@@ -1,0 +1,81 @@
+{
+  "mode": "isolated DOM with mocked storage/history",
+  "external_requests": "blocked; no live Supabase",
+  "tests": [
+    {
+      "test": "core functions boot",
+      "status": "PASS",
+      "detail": "isolated DOM with mocked storage/history"
+    },
+    {
+      "test": "atlas: ten organs, legacy copy replaced",
+      "status": "PASS",
+      "detail": "10; يسبّب النيكوتين الاعتماد والإدمان، ويزيد التدخين خطر السكتة الدماغية. تعرّف إلى دورة الإدمان وأعراض الانسحاب في القسم المرتبط."
+    },
+    {
+      "test": "stomach details",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "brain context link",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "nine belief cards",
+      "status": "PASS",
+      "detail": "9"
+    },
+    {
+      "test": "myth flip",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "plant feedback",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "breathing start",
+      "status": "PASS",
+      "detail": "شهيق — الدورة 1 من 5"
+    },
+    {
+      "test": "breathing stop",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "seven verified research cards",
+      "status": "PASS",
+      "detail": "7"
+    },
+    {
+      "test": "calculator 30/365",
+      "status": "PASS",
+      "detail": "1,200 ₪ / 14,600 ₪"
+    },
+    {
+      "test": "FAQ test card",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "FAQ flip and answer expansion",
+      "status": "PASS",
+      "detail": "{'x': 36, 'y': 1996.96875, 'width': 318, 'height': 182.109375} -> {'x': 36, 'y': 1996.96875, 'width': 318, 'height': 498.75}"
+    },
+    {
+      "test": "FAQ search",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "test": "no JS page errors",
+      "status": "PASS",
+      "detail": "[]"
+    }
+  ]
+}

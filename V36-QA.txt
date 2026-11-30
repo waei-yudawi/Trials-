@@ -1,0 +1,3 @@
+PASS: 11 scripts syntax checked; static HTML IDs unique; local src/href assets present; both body images byte-identical to V35.
+PASS: Node migration unit tests (see V36-CHANGELOG.md).
+BLOCKED: runtime browser tests (ERR_BLOCKED_BY_ADMINISTRATOR); live Supabase permissions not verified.
