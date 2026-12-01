@@ -1888,3 +1888,65 @@ html.wy8-no-motion .wy27-types-slide,html.wy8-no-motion .wy27-types-dot,html.wy8
 #screen-literature .wy-lit-shell .wy-lit-head p,#screen-literature .wy-lit-shell .wy-lit-card p{color:#666!important}
 #screen-literature .wy-lit-shell .wy-lit-kicker,#screen-literature .wy-lit-shell .wy-lit-link{color:#991b1b!important}
 #screen-literature .wy-lit-shell .wy-lit-card,#screen-literature .wy-lit-shell .wy-lit-empty{background:linear-gradient(145deg,#fff,#f7f7f7)!important;border-color:#dedede!important;color:#333!important}
+
+
+/* V40.7 corrective pass: restore the full direct-smoking interaction and keep the mobile layout inside the viewport. */
+#wy14-knowledge-links{display:none!important}
+.wy27-direct-scene:not(.wy27-direct-compact){
+  display:grid!important;place-items:center!important;min-height:clamp(285px,72vw,430px)!important;
+  border:0!important;border-radius:0!important;background:radial-gradient(ellipse at 50% 65%,#f0eeee 0%,rgba(248,248,248,.48) 44%,transparent 74%)!important;
+  box-shadow:none!important;overflow:hidden!important;
+}
+.wy27-direct-scene:not(.wy27-direct-compact) .wy27-direct-person-wrap{
+  width:100%!important;height:clamp(270px,68vw,420px)!important;overflow:visible!important;
+}
+.wy27-direct-scene:not(.wy27-direct-compact) .wy27-direct-person{
+  width:min(94%,500px)!important;height:100%!important;object-fit:contain!important;object-position:center bottom!important;
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  filter:drop-shadow(0 9px 12px rgba(0,0,0,.12))!important;
+}
+.wy27-direct-scene:not(.wy27-direct-compact) .wy27-direct-smoke{width:clamp(76px,18vw,150px)!important;height:clamp(112px,25vw,210px)!important;left:calc(50% - 12px)!important;top:4%!important}
+.wy27-direct-scene:not(.wy27-direct-compact) .wy27-direct-puff{width:clamp(32px,8vw,66px)!important;height:clamp(24px,6vw,48px)!important}
+.wy27-direct-caption{color:#666!important;text-shadow:0 1px 4px #fff}
+.wy27-direct-button{min-height:54px!important;font-size:.95rem!important;border-radius:14px!important;box-shadow:inset 0 1px 2px #ffffff55,0 9px 17px -12px #0009!important}
+.wy27-type-thumb,.wy27-type-thumb-img{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
+.wy27-types-gallery{margin-top:16px!important;padding-top:12px!important;border-top:1px solid #e4e4e4!important}
+.wy27-types-stage{height:154px!important;overflow:hidden!important;perspective:1050px!important}
+.wy27-types-slide{width:104px!important;height:136px!important}
+.wy27-types-slide img{width:84px!important;height:96px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;object-fit:contain!important;filter:drop-shadow(0 8px 9px rgba(0,0,0,.17))!important}
+.wy27-types-slide span{font-size:.68rem!important;line-height:1.4!important;color:#555!important}
+.wy27-types-head strong{font-size:.82rem!important}
+.wy27-types-head small{font-size:.68rem!important}
+.wy27-types-count{font-size:.65rem!important}
+/* The reason illustrations float directly on the glass card; there is no separate image tile. */
+.wy40-reasons .wy40-reason-card{background:linear-gradient(145deg,#fff,#f5f5f5 55%,#fff)!important;border:1px solid #dedede!important;box-shadow:inset 0 1px 2px #fff,0 10px 20px -17px #0008!important;overflow:visible!important}
+.wy40-reasons .wy40-reason-card[aria-pressed=true]{background:linear-gradient(145deg,#fff,#f8eded)!important;border:1px solid #991b1b!important;box-shadow:inset 0 1px 2px #fff,0 10px 20px -15px #991b1b55!important}
+.wy40-reasons .wy40-reason-art{height:88px!important;background:transparent!important;border:0!important;border-radius:0!important;overflow:visible!important}
+.wy40-reasons .wy40-reason-art img{width:100%!important;height:100%!important;object-fit:contain!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(0 7px 8px rgba(0,0,0,.15))!important}
+/* Team stories and all 3D galleries must not create horizontal page overflow on phones. */
+#screen-team-field{width:100%;max-width:100%;min-width:0;overflow-x:clip}
+#teamFieldSubTab-storiesSubTab,#teamFieldSubTab-memoriesSubTab,#wy-team-story-stage,.wy-team-story-stack{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+.wy-team-story-stack{position:relative!important;overflow:hidden!important;perspective:950px!important;transform-style:preserve-3d!important;touch-action:pan-y!important}
+.wy-team-story-stack .wy-team-feature{left:50%!important;right:auto!important;width:calc(100% - 8px)!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;margin:0!important}
+.wy-team-feature-head,.wy-team-feature-head>div,.wy-team-journey,.wy-team-before,.wy-team-after,.wy-team-impact{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+.wy-team-feature .wy-team-journey{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr)!important}
+.wy-team-feature .wy-team-text{overflow-wrap:anywhere!important;word-break:normal!important}
+.wy-3d-gallery{width:100%!important;max-width:100%!important;min-width:0!important;overflow:hidden!important;box-sizing:border-box!important}
+.wy-3d-gallery .wy-3d-stage{width:100%!important;max-width:100%!important;overflow:hidden!important;box-sizing:border-box!important;perspective:1050px!important}
+.wy-3d-slide{max-width:calc(100vw - 44px)!important;box-sizing:border-box!important}
+@media(max-width:600px){
+ .wy27-direct-scene:not(.wy27-direct-compact){min-height:300px!important}
+ .wy27-direct-scene:not(.wy27-direct-compact) .wy27-direct-person-wrap{height:290px!important}
+ .wy27-types-stage{height:146px!important}
+ .wy27-types-slide{width:96px!important;height:130px!important}
+ .wy27-types-slide img{width:78px!important;height:90px!important}
+ .wy40-reasons .wy40-reason-art{height:82px!important}
+ .wy-team-feature .wy-team-journey{grid-template-columns:minmax(0,1fr)!important;gap:8px!important;padding:10px!important}
+ .wy-team-feature .wy-team-arrow{transform:rotate(-90deg)!important}
+ .wy-team-feature-head{gap:8px!important;padding:12px!important}
+ .wy-team-feature-head .wy-team-avatar-art{width:48px!important;height:56px!important;flex-basis:48px!important}
+ .wy-team-feature .wy-team-before,.wy-team-feature .wy-team-after{padding:10px!important}
+ .wy-team-feature .wy-team-impact{margin:0 10px 10px!important;padding:10px!important}
+ .wy-3d-gallery .wy-3d-stage{height:245px!important}
+}
+@media(prefers-reduced-motion:reduce){.wy27-types-slide,.wy27-direct-scene .wy27-direct-smoke,.wy27-direct-scene .wy27-direct-puff{animation:none!important;transition:none!important}}
