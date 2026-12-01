@@ -1890,63 +1890,37 @@ html.wy8-no-motion .wy27-types-slide,html.wy8-no-motion .wy27-types-dot,html.wy8
 #screen-literature .wy-lit-shell .wy-lit-card,#screen-literature .wy-lit-shell .wy-lit-empty{background:linear-gradient(145deg,#fff,#f7f7f7)!important;border-color:#dedede!important;color:#333!important}
 
 
-/* V40.7 corrective pass: restore the full direct-smoking interaction and keep the mobile layout inside the viewport. */
+/* V40.8 repair: compact, meaningful reason cards with truly transparent artwork. */
+.wy40-reasons .wy40-reason-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;direction:rtl!important;align-items:stretch!important}
+.wy40-reasons .wy40-reason-card{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;min-width:0!important;min-height:92px!important;height:auto!important;padding:7px 9px!important;border:1px solid #e2d9da!important;border-radius:15px!important;background:linear-gradient(145deg,rgba(255,255,255,.99),rgba(245,245,245,.9))!important;box-shadow:inset 0 1px 2px #fff,0 9px 18px -16px rgba(0,0,0,.42)!important;text-align:right!important;overflow:visible!important}
+.wy40-reasons .wy40-reason-card[aria-pressed=true]{border:1.5px solid #991b1b!important;background:linear-gradient(145deg,#fff,#fbefef)!important;padding:7px 9px!important}
+.wy40-reasons .wy40-reason-art{display:flex!important;align-items:flex-end!important;justify-content:center!important;flex:0 0 62px!important;width:62px!important;height:78px!important;min-width:62px!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;overflow:visible!important}
+.wy40-reasons .wy40-reason-art img{display:block!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:contain!important;object-position:center bottom!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;mix-blend-mode:normal!important;filter:drop-shadow(0 5px 6px rgba(0,0,0,.12))!important}
+.wy40-reasons .wy40-reason-meta{display:flex!important;flex:1 1 auto!important;min-width:0!important;min-height:0!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:3px!important;text-align:right!important}
+.wy40-reasons .wy40-reason-meta small{font:800 .58rem/1 Arial,sans-serif!important;color:#991b1b!important}
+.wy40-reasons .wy40-reason-meta strong{font:800 .76rem/1.5 Cairo,sans-serif!important;color:#293241!important;overflow-wrap:anywhere!important}
+.wy40-reasons .wy40-reason-card[aria-pressed=true] .wy40-reason-meta strong{color:#991b1b!important}
+.wy40-reason-detail{margin-top:10px!important}
+@media(max-width:380px){.wy40-reasons .wy40-reason-grid{grid-template-columns:1fr!important}.wy40-reasons .wy40-reason-card{min-height:84px!important}.wy40-reasons .wy40-reason-art{flex-basis:58px!important;width:58px!important;min-width:58px!important;height:70px!important}.wy40-reasons .wy40-reason-meta strong{font-size:.8rem!important}}
+
+/* V40.8 repair: restore the full-size direct-smoking simulation. */
+.wy27-direct-scene:not(.wy27-direct-compact){display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important;place-items:center!important;min-height:clamp(320px,82vw,430px)!important;padding:8px 10px 14px!important;overflow:hidden!important}
+.wy27-direct-scene:not(.wy27-direct-compact) .wy27-direct-person-wrap{width:100%!important;height:clamp(265px,68vw,350px)!important;min-height:0!important;overflow:visible!important;align-self:center!important}
+.wy27-direct-scene:not(.wy27-direct-compact) .wy27-direct-person{width:min(94%,470px)!important;height:100%!important;object-fit:contain!important;object-position:center bottom!important}
+.wy27-direct-scene:not(.wy27-direct-compact) .wy27-direct-smoke{width:clamp(90px,20vw,155px)!important;height:clamp(130px,29vw,220px)!important;opacity:.2}
+.wy27-direct-scene:not(.wy27-direct-compact) .wy27-direct-copy{width:min(94%,520px)!important;min-width:0!important;align-items:center!important;gap:7px!important;padding:0 4px!important}
+.wy27-direct-scene:not(.wy27-direct-compact) .wy27-direct-copy .wy27-type-intro{width:100%!important;text-align:center!important;font-size:.88rem!important;line-height:1.85!important}
+.wy27-direct-scene:not(.wy27-direct-compact) .wy27-direct-copy .wy27-direct-button{width:100%!important;min-height:48px!important;margin:3px 0 0!important;padding:10px 14px!important;font-size:.88rem!important}
+.wy27-direct-scene:not(.wy27-direct-compact) .wy27-direct-copy .wy27-direct-status{width:100%!important;text-align:center!important;font-size:.76rem!important}
+
+/* V40.8 repair: contain team-story 3D cards within the viewport. */
+#screen-team-field,#teamFieldSubTab-storiesSubTab,.wy-team-hero{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+.wy-team-story-stack{position:relative!important;display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;perspective:850px!important;transform-style:preserve-3d!important;overflow:hidden!important;touch-action:pan-y!important;isolation:isolate!important}
+.wy-team-story-stack .wy-team-feature{position:absolute!important;left:50%!important;right:auto!important;top:0!important;width:calc(100% - 12px)!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;overflow-wrap:anywhere!important;transform-origin:center center!important;backface-visibility:hidden!important}
+.wy-team-feature-head,.wy-team-journey,.wy-team-impact{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+.wy-team-feature-head>div{min-width:0!important;max-width:100%!important;flex-wrap:wrap!important}
+.wy-team-feature-head h4,.wy-team-feature-head p,.wy-team-text,.wy-team-impact p{overflow-wrap:anywhere!important;word-break:normal!important;max-width:100%!important}
+@media(max-width:600px){.wy-team-hero{padding:12px!important}.wy-team-story-stack .wy-team-feature{width:calc(100% - 10px)!important}.wy-team-journey{grid-template-columns:minmax(0,1fr)!important}.wy-team-story-stack .wy-team-feature .wy-team-feature-head{align-items:flex-start!important;flex-wrap:wrap!important}.wy-team-story-stack .wy-team-feature .wy-team-verified-tag{white-space:normal!important}}
 #wy14-knowledge-links{display:none!important}
-.wy27-direct-scene:not(.wy27-direct-compact){
-  display:grid!important;place-items:center!important;min-height:clamp(285px,72vw,430px)!important;
-  border:0!important;border-radius:0!important;background:radial-gradient(ellipse at 50% 65%,#f0eeee 0%,rgba(248,248,248,.48) 44%,transparent 74%)!important;
-  box-shadow:none!important;overflow:hidden!important;
-}
-.wy27-direct-scene:not(.wy27-direct-compact) .wy27-direct-person-wrap{
-  width:100%!important;height:clamp(270px,68vw,420px)!important;overflow:visible!important;
-}
-.wy27-direct-scene:not(.wy27-direct-compact) .wy27-direct-person{
-  width:min(94%,500px)!important;height:100%!important;object-fit:contain!important;object-position:center bottom!important;
-  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
-  filter:drop-shadow(0 9px 12px rgba(0,0,0,.12))!important;
-}
-.wy27-direct-scene:not(.wy27-direct-compact) .wy27-direct-smoke{width:clamp(76px,18vw,150px)!important;height:clamp(112px,25vw,210px)!important;left:calc(50% - 12px)!important;top:4%!important}
-.wy27-direct-scene:not(.wy27-direct-compact) .wy27-direct-puff{width:clamp(32px,8vw,66px)!important;height:clamp(24px,6vw,48px)!important}
-.wy27-direct-caption{color:#666!important;text-shadow:0 1px 4px #fff}
-.wy27-direct-button{min-height:54px!important;font-size:.95rem!important;border-radius:14px!important;box-shadow:inset 0 1px 2px #ffffff55,0 9px 17px -12px #0009!important}
-.wy27-type-thumb,.wy27-type-thumb-img{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
-.wy27-types-gallery{margin-top:16px!important;padding-top:12px!important;border-top:1px solid #e4e4e4!important}
-.wy27-types-stage{height:154px!important;overflow:hidden!important;perspective:1050px!important}
-.wy27-types-slide{width:104px!important;height:136px!important}
-.wy27-types-slide img{width:84px!important;height:96px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;object-fit:contain!important;filter:drop-shadow(0 8px 9px rgba(0,0,0,.17))!important}
-.wy27-types-slide span{font-size:.68rem!important;line-height:1.4!important;color:#555!important}
-.wy27-types-head strong{font-size:.82rem!important}
-.wy27-types-head small{font-size:.68rem!important}
-.wy27-types-count{font-size:.65rem!important}
-/* The reason illustrations float directly on the glass card; there is no separate image tile. */
-.wy40-reasons .wy40-reason-card{background:linear-gradient(145deg,#fff,#f5f5f5 55%,#fff)!important;border:1px solid #dedede!important;box-shadow:inset 0 1px 2px #fff,0 10px 20px -17px #0008!important;overflow:visible!important}
-.wy40-reasons .wy40-reason-card[aria-pressed=true]{background:linear-gradient(145deg,#fff,#f8eded)!important;border:1px solid #991b1b!important;box-shadow:inset 0 1px 2px #fff,0 10px 20px -15px #991b1b55!important}
-.wy40-reasons .wy40-reason-art{height:88px!important;background:transparent!important;border:0!important;border-radius:0!important;overflow:visible!important}
-.wy40-reasons .wy40-reason-art img{width:100%!important;height:100%!important;object-fit:contain!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(0 7px 8px rgba(0,0,0,.15))!important}
-/* Team stories and all 3D galleries must not create horizontal page overflow on phones. */
-#screen-team-field{width:100%;max-width:100%;min-width:0;overflow-x:clip}
-#teamFieldSubTab-storiesSubTab,#teamFieldSubTab-memoriesSubTab,#wy-team-story-stage,.wy-team-story-stack{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
-.wy-team-story-stack{position:relative!important;overflow:hidden!important;perspective:950px!important;transform-style:preserve-3d!important;touch-action:pan-y!important}
-.wy-team-story-stack .wy-team-feature{left:50%!important;right:auto!important;width:calc(100% - 8px)!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;margin:0!important}
-.wy-team-feature-head,.wy-team-feature-head>div,.wy-team-journey,.wy-team-before,.wy-team-after,.wy-team-impact{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
-.wy-team-feature .wy-team-journey{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr)!important}
-.wy-team-feature .wy-team-text{overflow-wrap:anywhere!important;word-break:normal!important}
-.wy-3d-gallery{width:100%!important;max-width:100%!important;min-width:0!important;overflow:hidden!important;box-sizing:border-box!important}
-.wy-3d-gallery .wy-3d-stage{width:100%!important;max-width:100%!important;overflow:hidden!important;box-sizing:border-box!important;perspective:1050px!important}
-.wy-3d-slide{max-width:calc(100vw - 44px)!important;box-sizing:border-box!important}
-@media(max-width:600px){
- .wy27-direct-scene:not(.wy27-direct-compact){min-height:300px!important}
- .wy27-direct-scene:not(.wy27-direct-compact) .wy27-direct-person-wrap{height:290px!important}
- .wy27-types-stage{height:146px!important}
- .wy27-types-slide{width:96px!important;height:130px!important}
- .wy27-types-slide img{width:78px!important;height:90px!important}
- .wy40-reasons .wy40-reason-art{height:82px!important}
- .wy-team-feature .wy-team-journey{grid-template-columns:minmax(0,1fr)!important;gap:8px!important;padding:10px!important}
- .wy-team-feature .wy-team-arrow{transform:rotate(-90deg)!important}
- .wy-team-feature-head{gap:8px!important;padding:12px!important}
- .wy-team-feature-head .wy-team-avatar-art{width:48px!important;height:56px!important;flex-basis:48px!important}
- .wy-team-feature .wy-team-before,.wy-team-feature .wy-team-after{padding:10px!important}
- .wy-team-feature .wy-team-impact{margin:0 10px 10px!important;padding:10px!important}
- .wy-3d-gallery .wy-3d-stage{height:245px!important}
-}
-@media(prefers-reduced-motion:reduce){.wy27-types-slide,.wy27-direct-scene .wy27-direct-smoke,.wy27-direct-scene .wy27-direct-puff{animation:none!important;transition:none!important}}
+/* V40.8: prevent transformed story cards from widening the document on mobile. */
+html,body{max-width:100%;overflow-x:hidden!important}

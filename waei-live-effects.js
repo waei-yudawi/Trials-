@@ -203,10 +203,10 @@
       {q:'ماذا أفعل عندما أشعر برغبة شديدة في التدخين؟',a:'قد تظهر الرغبة ثم تخف. ابتعد عمّا يذكّرك بالتدخين، واشغل نفسك بنشاط تحبّه، واطلب مساعدة مختص صحي إذا احتجت إلى خطة مناسبة لك.',keywords:'نيكوتين,انسحاب,سحبة,اشتياق,اريد,بدي ادخن,فيب'}
     ],
     recovery:[
-      {label:'بداية التوقف',tag:'الخطوة الأولى',message:'قد تظهر عند التوقف عن النيكوتين أعراض مثل العصبية والتوتر والصداع وصعوبة التركيز والرغبة الشديدة في التدخين.',brain:'يحتاج الدماغ إلى التأقلم مع غياب النيكوتين، وقد تظهر أعراض الانسحاب.',heart:'يبدأ الجسم بالتعافي بعد التوقف عن التدخين.',lungs:'قد يتحسن التنفس تدريجياً بعد الإقلاع عن التدخين.'},
-      {label:'مرحلة التأقلم',tag:'التأقلم',message:'قد تكون محاولة التوقف صعبة، ومن المفيد طلب الدعم عند الحاجة.',brain:'قد تظهر العصبية والقلق والصداع وصعوبة التركيز والرغبة الشديدة في التدخين.',heart:'الابتعاد عن التدخين يقلل التعرض للمواد الضارة الموجودة في الدخان.',lungs:'قد يتحسن التنفس تدريجياً مع الابتعاد عن التدخين.'},
-      {label:'مع مرور الوقت',tag:'تحسّن تدريجي',message:'يبدأ الجسم بالتعافي بعد التوقف، وقد تتحسن صحته تدريجياً.',brain:'يواصل الدماغ التأقلم مع غياب النيكوتين.',heart:'تقل مخاطر الإصابة بأمراض القلب مع مرور الوقت بعد الإقلاع.',lungs:'قد يتحسن التنفس تدريجياً، وتقل مخاطر الإصابة بأمراض الرئة.'},
-      {label:'الاستمرار',tag:'قرارك يحميك',message:'الاستمرار بعيداً عن التدخين يمنح الجسم فرصة للتعافي.',brain:'الابتعاد عن النيكوتين يساعد على كسر دورة الاعتماد.',heart:'تقل مخاطر الإصابة بالأمراض مع مرور الوقت.',lungs:'يبدأ الجسم بالتعافي بعد الإقلاع، ويختلف التحسن من شخص لآخر.'}
+      {label:'أول يوم',tag:'البداية',message:'بدأ جسمك يتأقلم مع غياب النيكوتين.',brain:'يبدأ الدماغ بالتأقلم مع غياب النيكوتين.',heart:'بعد الإقلاع عن التدخين، يبدأ نبض القلب بالانخفاض نحو معدله المعتاد خلال وقت قصير.',lungs:'بعد ترك السجائر، يبدأ مستوى أول أكسيد الكربون في الدم بالانخفاض خلال الساعات الأولى.'},
+      {label:'أول أسبوع',tag:'التحدّي',message:'قد تكون الأيام الأولى صعبة، لكن كل يوم له قيمة.',brain:'يستمر الدماغ في التأقلم مع التوقف.',heart:'الابتعاد عن دخان السجائر يقلّل تعرّض القلب والأوعية الدموية للمواد الضارة.',lungs:'بعد الإقلاع قد تتحسّن حاستا الشم والتذوق، وقد تبدأ الرئتان باستعادة قدرتهما على التنظيف.'},
+      {label:'بعد شهر',tag:'التقدّم',message:'يستمر جسمك في التأقلم حتى لو لم تشعر بكل تغيّر.',brain:'مع الوقت يتأقلم الدماغ أكثر مع غياب النيكوتين.',heart:'تتحسّن الدورة الدموية لدى كثير ممن أقلعوا عن التدخين خلال أسابيع إلى أشهر.',lungs:'قد تصبح الحركة والتنفس أسهل تدريجياً خلال أسابيع إلى أشهر بعد الإقلاع عن التدخين.'},
+      {label:'مع الاستمرار',tag:'المستقبل',message:'كل فترة تقضيها دون تدخين تمنح جسمك فرصة أخرى للتعافي.',brain:'يتأقلم الدماغ مع الوقت، ويساعد التعامل مع أسباب الرغبة على الاستمرار في الإقلاع.',heart:'تقلّ مخاطر أمراض القلب المرتبطة بالتدخين مع مرور الوقت.',lungs:'تقل مخاطر أمراض الرئة مع الوقت بعد الإقلاع، ويختلف مقدار التحسّن حسب الضرر السابق.'}
     ],
     media:{}
   };
@@ -268,10 +268,9 @@
     }
     if(Array.isArray(source.recovery)){
       const items=source.recovery.filter(x=>x&&typeof x==='object').slice(0,40);
-      const allowedLabels=new Set(defaultData.recovery.map(x=>String(x.label||'')));
-      const sourceByLabel=new Map(items.filter(x=>allowedLabels.has(String(x.label||''))).map(x=>[String(x.label),x]));
-      // Old day/week/month milestones are not retained because the supplied campaign files do not give recovery dates.
-      base.recovery=defaultData.recovery.map((fallback,i)=>({...fallback,...(sourceByLabel.get(fallback.label)||{}),label:fallback.label,order:i}));
+      const allowedLabels=new Set(['بعد الإقلاع','بداية التعافي','التعافي بعد الإقلاع']);
+      const sourceBased=items.filter(x=>allowedLabels.has(String(x.label||''))).slice(0,1);
+      base.recovery=sourceBased.length?[{...defaultData.recovery[0],...sourceBased[0],order:0}]:structuredClone(defaultData.recovery);
     }
     if(source.recoveryPoints&&typeof source.recoveryPoints==='object'&&!Array.isArray(source.recoveryPoints))for(const [k,v] of Object.entries(source.recoveryPoints).slice(0,40))if((k==='lungs'||/^point_[a-z0-9_]{1,64}$/.test(k))&&pointKey(k)&&v&&typeof v==='object')base.recoveryPoints[k]={...base.recoveryPoints[k],...v};
     if(base.recoveryPoints.lungs)base.recoveryPoints.lungs.label=defaultData.recoveryPoints.lungs.label;
@@ -688,7 +687,7 @@ window.waeiV8=Object.freeze({refresh,mirror,stopLab,calc,uploadMedia,inlineEdit,
   const defaults={
     settings:{knowledgeTitle:'كل شيء يبدأ بالوعي.',knowledgeIntro:'تعرّف على التدخين، واكتشف ما وراء الدخان.',knowledgeLinks:'تابع اكتشافك',shortTitle:'التأثير على المدى القصير',shortNote:'قد تظهر بعض التأثيرات مبكراً، وتزداد أخرى مع استمرار التدخين. ويختلف وقت ظهورها من شخص لآخر.',labTitle:'ماذا يوجد في الدخان؟',labIntro:'اختر تجربة واكتشف المواد التي تدخل جسمك.',classicTitle:'ماذا يوجد في دخان السيجارة؟',classicIntro:'اكتشف ما ينتج عن احتراق السيجارة والمواد الضارة في دخانها.',classicStart:'شاهد الاحتراق',classicStop:'إيقاف العرض',classicNote:'مشهد للتوضيح فقط، وليس تجربة تدخين حقيقية.',statTitle:'ماذا ينتج عن احتراق السيجارة؟',statNumber1:'أكثر من 7,000',statText1:'مادة كيميائية تنتج عن احتراق السيجارة.',statNumber2:'أكثر من 70',statText2:'مادة مسرطنة، أي مادة قد تسبّب السرطان.',endTitle:'كل نفس يحمل أكثر مما تتوقع!',endText:'دخان السيجارة ليس مجرد دخان عادي، بل خليط معقد من آلاف المواد الكيميائية، بعضها سام وبعضها مسرطن. ورئتاك ليستا بحاجة إلى هذا الخليط، بل إلى هواء نقي.',exampleNote:'الأمثلة للتقريب: قد توجد المادة في منتجات أخرى، ولا يعني ذلك أن المنتجات لها التركيب نفسه.',labClassicLabel:'السيجارة التقليدية',labVapeLabel:'السيجارة الإلكترونية',labPlantLabel:'حرق النباتات',plantVisible:true,knowledgeVisible:true,classicVisible:true,shortVisible:true},
     knowledge:{
-      concept:{title:'ما هو التدخين؟',subtitle:'ابدأ من الأساسيات',text:'التدخين هو حرق مادة، غالباً التبغ، واستنشاق دخانها إلى الفم والرئتين. أما السجائر الإلكترونية (الفيب) فتُنتج رذاذاً يُستنشق. وفي الحالتين قد تدخل مواد ضارة إلى جسمك بدلاً من الهواء النقي.',icon:'fa-book-open',art:'concept',route:'none',order:0},
+      concept:{title:'ما هو التدخين؟',subtitle:'ابدأ من الأساسيات',text:'التدخين هو حرق مادة، غالباً التبغ، واستنشاق دخانها إلى الفم والرئتين. أما الفيب فيسخّن سائلاً ليُنتج رذاذاً يُستنشق. وفي الحالتين قد تدخل مواد ضارة إلى جسمك بدلاً من الهواء النقي.',icon:'fa-book-open',art:'concept',route:'none',order:0},
       direct:{title:'التدخين المباشر',subtitle:'استنشاق الدخان أو الرذاذ بنفسك',text:'هو أن تستنشق بنفسك دخان أو رذاذ منتجات التدخين إلى رئتيك.\nمن أمثلته: السجائر التقليدية؛ الأرجيلة (الشيشة)؛ السجائر الإلكترونية (الفيب)؛ خلطات التدخين، مثل الأوراق والأعشاب المجفّفة التي تُحرق ويُستنشق دخانها.',icon:'fa-smoking',art:'direct',route:'none',order:1},
       passive:{title:'التدخين السلبي (غير المباشر)',subtitle:'التعرّض لدخان الآخرين',text:'هو استنشاق دخان أو رذاذ تدخين الأشخاص من حولك، حتى لو لم تكن مدخناً.\nقد يسبّب التعرّض المستمر له أضراراً صحية تشبه أضرار التدخين المباشر.',icon:'fa-people-group',art:'passive',route:'none',order:2},
       materials:{title:'مكوّنات دخان السيجارة',subtitle:'مختبر السيجارة التقليدية',text:'',icon:'fa-flask-vial',route:'classic',order:3},
@@ -710,15 +709,15 @@ window.waeiV8=Object.freeze({refresh,mirror,stopLab,calc,uploadMedia,inlineEdit,
       teeth:{title:'اصفرار الأسنان',text:'قد تصفر الأسنان مع تكرار التعرض لدخان السجائر.',icon:'fa-tooth',order:1},
       skin:{title:'شحوب البشرة',text:'قد يبدو الوجه شاحباً.',icon:'fa-face-meh',order:2},
       mouth:{title:'جفاف الفم',text:'قد تشعر بجفاف الفم مع التدخين.',icon:'fa-droplet',order:3},
-      acne:{title:'حبوب في الوجه',text:'تذكر مادة الحملة ظهور حبوب في الوجه ضمن التأثيرات قصيرة المدى.',icon:'fa-face-frown',order:4},
+      acne:{title:'حبوب في الوجه',text:'تختلف أسباب ظهور الحبوب، ولا يمكن اعتبارها أثراً مؤكداً أو فورياً للتدخين.',icon:'fa-face-frown',order:4},
       heart:{title:'تسارع نبض القلب',text:'قد يسرّع النيكوتين نبض القلب.',icon:'fa-heart-pulse',order:5},
-      breath:{title:'تسارع التنفس والتعب',text:'قد يزيد معدل التنفس، وقد تشعر بالتعب بسرعة.',icon:'fa-lungs',order:6},
+      breath:{title:'تسارع التنفس والتعب',text:'قد تشعر بتعب سريع أو صعوبة في التنفس.',icon:'fa-lungs',order:6},
       study:{title:'تراجع التحصيل الدراسي',text:'قد تؤثر صعوبة التركيز في الدراسة، خاصة عند ظهور أعراض الانسحاب.',icon:'fa-book-open',order:7}
     }
   };
   const groups=['knowledge','chemicals','short'];
   const legacyDefaults=structuredClone(defaults);
-  defaults.knowledge.concept.text="التدخين هو حرق مادة، غالباً التبغ، واستنشاق دخانها إلى الفم والرئتين. أما السجائر الإلكترونية (الفيب) فتُنتج رذاذاً يُستنشق. وفي الحالتين قد تدخل مواد ضارة إلى جسمك بدلاً من الهواء النقي.";
+  defaults.knowledge.concept.text="التدخين هو حرق مادة، غالباً التبغ، واستنشاق دخانها إلى الفم والرئتين. أما الفيب فيسخّن سائلاً ليُنتج رذاذاً يُستنشق. وفي الحالتين قد تدخل مواد ضارة إلى جسمك بدلاً من الهواء النقي.";
   defaults.settings.knowledgeTitle="تعرّف على التدخين"; defaults.settings.knowledgeIntro="أنواع التدخين"; defaults.knowledge.concept.title="التدخين";
   defaults.knowledge.direct.text="هو أن تستنشق بنفسك دخان منتجات التدخين أو رذاذ الفيب إلى رئتيك.\nمن أمثلته: السجائر التقليدية؛ الأرجيلة (الشيشة)؛ السجائر الإلكترونية (الفيب)؛ خلطات التدخين: مثل خلطات الأوراق والأعشاب المجففة التي تُحرق ويُستنشق دخانها.";
   defaults.knowledge.passive.text="هو استنشاق الدخان أو الرذاذ الناتج عن تدخين الأشخاص المحيطين بك، حتى لو لم تكن مدخناً بنفسك.\nقد يسبب التعرّض له أضراراً صحية، ويؤثر في صحة أفراد الأسرة والأصدقاء، وخاصة الأطفال.";
@@ -736,7 +735,7 @@ window.waeiV8=Object.freeze({refresh,mirror,stopLab,calc,uploadMedia,inlineEdit,
   defaults.settings.knowledgeIntro="ما هو التدخين؟ وما الفرق بين التدخين المباشر والسلبي؟";
   defaults.knowledge.addiction.title="رحلة النيكوتين"; defaults.knowledge.addiction.subtitle="كيف يتشكل الإدمان؟";
   defaults.knowledge.withdrawal={title:'تحديات الإقلاع',subtitle:'ماذا يحدث لجسمك عند التوقف؟',text:'',icon:'fa-heart-pulse',route:'withdrawal',order:4.5};
-  defaults.knowledge.concept.text="التدخين هو حرق مادة، غالباً التبغ، واستنشاق دخانها إلى الفم والرئتين. أما السجائر الإلكترونية (الفيب) فتُنتج رذاذاً يُستنشق. في الحالتين قد تدخل مواد ضارة إلى الجسم بدلاً من الهواء النقي.";
+  defaults.knowledge.concept.text="التدخين هو حرق مادة، غالباً التبغ، واستنشاق دخانها إلى الفم والرئتين. أما الفيب فيسخّن سائلاً ويُنتج رذاذاً يُستنشق. في الحالتين قد تدخل مواد ضارة إلى الجسم بدلاً من الهواء النقي.";
   defaults.knowledge.passive.text="هو استنشاق الدخان أو الرذاذ الناتج عن تدخين الأشخاص المحيطين بك، حتى لو لم تكن مدخناً بنفسك.\nقد يسبب التعرض المستمر أضراراً صحية مشابهة لبعض أضرار التدخين المباشر، ويؤثر في صحة الأسرة والأصدقاء.";
   defaults.settings.shortNote="قد تظهر الرائحة وجفاف الفم وتسارع النبض مبكراً، بينما قد تتراكم آثار أخرى مع تكرار التدخين؛ وتختلف من شخص لآخر.";
   defaults.short.acne.title="حبوب الوجه";
@@ -786,7 +785,7 @@ window.waeiV8=Object.freeze({refresh,mirror,stopLab,calc,uploadMedia,inlineEdit,
     {asset:'herbs',label:'&#1582;&#1604;&#1591;&#1575;&#1578; &#1575;&#1604;&#1578;&#1583;&#1582;&#1610;&#1606;'}
   ];
   function directTypesMarkup(){
-    const slides=directTypeSlides.map((item,i)=>`<button type="button" class="wy27-types-slide" data-wy27-type-slide="${i}" aria-pressed="${i===0?'true':'false'}"><img src="assets/depth/${item.asset}.webp?v=40.7" alt="${item.label}" loading="lazy" decoding="async" draggable="false"><span>${item.label}</span></button>`).join('');
+    const slides=directTypeSlides.map((item,i)=>`<button type="button" class="wy27-types-slide" data-wy27-type-slide="${i}" aria-pressed="${i===0?'true':'false'}"><img src="assets/depth/${item.asset}.webp?v=40.6" alt="${item.label}" loading="lazy" decoding="async" draggable="false"><span>${item.label}</span></button>`).join('');
     const dots=directTypeSlides.map((item,i)=>`<button type="button" class="wy27-types-dot ${i===0?'is-active':''}" data-wy27-types-dot="${i}" aria-label="&#1575;&#1604;&#1606;&#1608;&#1593; ${i+1}" aria-current="${i===0?'true':'false'}"></button>`).join('');
     return `<section class="wy27-types-gallery" data-wy27-types-gallery aria-label="&#1571;&#1605;&#1579;&#1604;&#1577; &#1593;&#1604;&#1609; &#1575;&#1604;&#1578;&#1583;&#1582;&#1610;&#1606; &#1575;&#1604;&#1605;&#1576;&#1575;&#1588;&#1585;"><div class="wy27-types-head"><strong>&#1571;&#1605;&#1579;&#1604;&#1577; &#1593;&#1604;&#1609; &#1575;&#1604;&#1578;&#1583;&#1582;&#1610;&#1606; &#1575;&#1604;&#1605;&#1576;&#1575;&#1588;&#1585;</strong><small>&#1575;&#1587;&#1581;&#1576; &#1604;&#1575;&#1587;&#1578;&#1593;&#1585;&#1575;&#1590; &#1575;&#1604;&#1571;&#1606;&#1608;&#1575;&#1593;</small></div><div class="wy27-types-stage" data-wy27-types-stage>${slides}</div><div class="wy27-types-controls"><button type="button" data-wy27-types-step="-1" aria-label="&#1575;&#1604;&#1606;&#1608;&#1593; &#1575;&#1604;&#1587;&#1575;&#1576;&#1602;">&#8250;</button><div class="wy27-types-dots">${dots}</div><button type="button" data-wy27-types-step="1" aria-label="&#1575;&#1604;&#1606;&#1608;&#1593; &#1575;&#1604;&#1578;&#1575;&#1604;&#1610;">&#8249;</button></div><span class="wy27-types-count" data-wy27-types-count>1 / 4</span></section>`;
   }
@@ -844,7 +843,7 @@ window.waeiV8=Object.freeze({refresh,mirror,stopLab,calc,uploadMedia,inlineEdit,
       const tail=(direct.text||'').split('\n').slice(1).join(' ').trim();
       const custom=imageMarkup(direct.media,direct.title,'wy27-direct-person');
       const extra=tail&&!/(من أمثلته|أمثلة)/u.test(tail)?`<p class="wy27-type-extra">${esc(tail)}</p>`:'';
-      return `<article class="wy27-type-accordion wy27-type-direct"><button type="button" class="wy27-type-trigger" data-wy27-accordion="direct" aria-expanded="false" aria-controls="wy27-direct-panel"><span class="wy27-type-thumb">${pic27('story-start','شخص يجرب التدخين','wy27-type-thumb-img')}</span><span class="wy27-type-heading"><strong>${esc(direct.title)}</strong><small>${esc(direct.subtitle||'استنشاق الدخان أو الرذاذ بنفسك')}</small></span><span class="wy27-type-plus" aria-hidden="true">+</span></button><div class="wy27-type-panel" id="wy27-direct-panel" hidden><p class="wy27-type-intro">${esc(intro)}</p><div class="wy27-direct-scene" data-wy27-direct-scene><div class="wy27-direct-person-wrap">${custom||pic27('passive-smoker','شخص يستنشق دخان السيجارة','wy27-direct-person')}<img class="wy27-direct-smoke" src="assets/depth/cigarette-smoke.webp?v=40.7" alt="" aria-hidden="true" decoding="async"><span class="wy27-direct-puff wy27-direct-puff-one"></span><span class="wy27-direct-puff wy27-direct-puff-two"></span></div><span class="wy27-direct-caption">شخص يستنشق دخان أحد منتجات التدخين</span></div><button type="button" class="wy27-direct-button" data-wy27-direct-smoke aria-pressed="false"><i class="fa-solid fa-play" aria-hidden="true"></i><span>شاهد حركة الدخان</span></button><div class="wy27-direct-status" role="status" aria-live="polite"></div>${directTypesMarkup()}${extra}${routeButton('classic','اكتشف مكوّنات دخان السيجارة')}</div></article>`;
+      return `<article class="wy27-type-accordion wy27-type-direct"><button type="button" class="wy27-type-trigger" data-wy27-accordion="direct" aria-expanded="false" aria-controls="wy27-direct-panel"><span class="wy27-type-thumb">${pic27('story-start','شخص يجرب التدخين','wy27-type-thumb-img')}</span><span class="wy27-type-heading"><strong>${esc(direct.title)}</strong><small>${esc(direct.subtitle||'استنشاق الدخان أو الرذاذ بنفسك')}</small></span><span class="wy27-type-plus" aria-hidden="true">+</span></button><div class="wy27-type-panel" id="wy27-direct-panel" hidden><div class="wy27-direct-scene" data-wy27-direct-scene><div class="wy27-direct-person-wrap">${custom||pic27('passive-smoker','شخص يستنشق دخان السيجارة','wy27-direct-person')}<img class="wy27-direct-smoke" src="assets/depth/cigarette-smoke.webp?v=40.6" alt="" aria-hidden="true" decoding="async"><span class="wy27-direct-puff wy27-direct-puff-one"></span><span class="wy27-direct-puff wy27-direct-puff-two"></span></div><div class="wy27-direct-copy"><p class="wy27-type-intro">${esc(intro)}</p><button type="button" class="wy27-direct-button" data-wy27-direct-smoke aria-pressed="false"><i class="fa-solid fa-play" aria-hidden="true"></i><span>&#1588;&#1575;&#1607;&#1583; &#1581;&#1585;&#1603;&#1577; &#1575;&#1604;&#1583;&#1582;&#1575;&#1606;</span></button><div class="wy27-direct-status" role="status" aria-live="polite"></div></div></div>${directTypesMarkup()}${extra}${routeButton('classic','اكتشف مكوّنات دخان السيجارة')}</div></article>`;
     })():'';
     const passiveMarkup=passive?(()=>{
       const lines=(passive.text||'').split('\n');
@@ -857,8 +856,6 @@ window.waeiV8=Object.freeze({refresh,mirror,stopLab,calc,uploadMedia,inlineEdit,
     $('wy14-knowledge-grid').innerHTML=generic+stack;
     bindDirectTypesCarousel(root);
     $('wy14-knowledge-detail').hidden=true;
-    // Keep the six related destinations in the main navigation; do not repeat them
-    // as a second row of buttons above the teen-reasons section.
     const l=$('wy14-knowledge-links');if(l){l.hidden=true;l.replaceChildren();}
   }
   function renderShort(d=config()){
