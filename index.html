@@ -7,7 +7,7 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">  
     <meta http-equiv="Pragma" content="no-cache">  
     <meta http-equiv="Expires" content="0">
-    <meta name="waei-release" content="40.6">
+    <meta name="waei-release" content="40.9">
     <!-- V22: stable shell; cloud-confirmed content only on first visit. No blocking loading screen. -->
     <style id="wy17-first-paint">
       .hidden{display:none!important}
@@ -548,7 +548,7 @@
         @media(max-width:680px){.wy-team-journey{grid-template-columns:1fr;padding:.9rem;gap:.75rem}.wy-team-arrow{transform:rotate(-90deg)}.wy-team-feature-head{padding:1rem}.wy-team-before,.wy-team-after{padding:1.15rem}.wy-team-impact{margin:0 .9rem .9rem}.wy-team-member-picker{width:100%}}
         @media(prefers-reduced-motion:reduce){.wy-team-feature{animation:none}#wy-team-progress-fill,.wy-team-member-tab{transition:none}}
     </style>
-    <link rel="stylesheet" href="./waei-interface.css?v=40.8">
+    <link rel="stylesheet" href="./waei-interface.css?v=40.9">
 </head>  
 <body class="min-h-screen flex flex-col justify-between selection:bg-crimson selection:text-white">  
   
@@ -640,7 +640,7 @@
                 <button type="button" onclick="switchMainScreen('screen-research')" class="w-full text-right p-2.5 rounded-xl text-slate-800 hover:bg-brandGray-100 flex items-center gap-2.5 font-bold transition"><i class="fa-solid fa-book-medical text-crimson w-5 text-center"></i> الدراسات والأبحاث</button>
                 <button type="button" onclick="switchMainScreen('screen-sayno')" class="w-full text-right p-2.5 rounded-xl text-slate-800 hover:bg-brandGray-100 flex items-center gap-2.5 font-bold transition"><i class="fa-solid fa-hand text-crimson w-5 text-center"></i> كيف تقول «لا»؟</button>
                 <button type="button" onclick="switchMainScreen('screen-literature')" class="w-full text-right p-2.5 rounded-xl text-slate-800 hover:bg-brandGray-100 flex items-center gap-2.5 font-bold transition"><i class="fa-solid fa-book-open-reader text-crimson w-5 text-center"></i> أدبيات</button>
-                <button type="button" onclick="switchMainScreen('screen-community')" class="w-full text-right p-2.5 rounded-xl text-slate-800 hover:bg-brandGray-100 flex items-center gap-2.5 font-bold transition"><i class="fa-solid fa-award text-crimson w-5 text-center"></i><span class="wy-nav-label">شكر وتقدير وآراء أعضاء الفريق</span></button>
+                <button type="button" onclick="switchMainScreen('screen-community')" class="w-full text-right p-2.5 rounded-xl text-slate-800 hover:bg-brandGray-100 flex items-center gap-2.5 font-bold transition"><i class="fa-solid fa-award text-crimson w-5 text-center"></i><span class="wy-nav-label">شكر وتقدير وآراء الطلاب والمدارس</span></button>
             </div>  
         </div>  
         <div class="pt-4 border-t border-brandGray-200 text-center text-xs text-brandGray-500 font-cairo">  
@@ -688,7 +688,7 @@
 <div id="wy8-nav-calc" aria-labelledby="wy8-nav-title-calc" aria-describedby="wy10-nav-subtitle-calc" onclick="switchMainScreen('screen-calc')" class="bento-tab-stripe " role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"><span class="wy8-nav-icon" data-wy8-icon="nav-calc"><img class="wy8-icon-img wy28-model" src="assets/depth/nav/calculator-3d.webp?v=40.0" alt="" decoding="async" loading="lazy"></span><div class="wy10-card-copy"><h3 id="wy8-nav-title-calc" data-wy8-text="nav.calc.title">احسب تكلفة التدخين</h3><p id="wy10-nav-subtitle-calc" class="wy10-card-subtitle" data-wy8-text="nav.calc.subtitle">ما تنفقه وما يمكنك توفيره</p></div><i class="fa-solid fa-chevron-left wy8-nav-arrow" aria-hidden="true"></i></div>
 <div id="wy8-nav-research" aria-labelledby="wy8-nav-title-research" aria-describedby="wy10-nav-subtitle-research" onclick="switchMainScreen('screen-research')" class="bento-tab-stripe " role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"><span class="wy8-nav-icon" data-wy8-icon="nav-research"><img class="wy8-icon-img wy28-model" src="assets/depth/nav/research.webp?v=40.0" alt="" decoding="async" loading="lazy"></span><div class="wy10-card-copy"><h3 id="wy8-nav-title-research" data-wy8-text="nav.research.title">الدراسات والأبحاث</h3><p id="wy10-nav-subtitle-research" class="wy10-card-subtitle" data-wy8-text="nav.research.subtitle">الأدلة العلمية وكيف يؤثر التدخين في عمل الجينات</p></div><i class="fa-solid fa-chevron-left wy8-nav-arrow" aria-hidden="true"></i></div>
 <div id="wy8-nav-literature" aria-labelledby="wy8-nav-title-literature" aria-describedby="wy10-nav-subtitle-literature" onclick="switchMainScreen('screen-literature')" class="bento-tab-stripe " role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"><span class="wy8-nav-icon" data-wy8-icon="nav-literature"><img class="wy8-icon-img wy28-model" src="assets/depth/nav/book-3d.webp?v=40.0" alt="" decoding="async" loading="lazy"></span><div class="wy10-card-copy"><h3 id="wy8-nav-title-literature" data-wy8-text="nav.literature.title">أدبيات</h3><p id="wy10-nav-subtitle-literature" class="wy10-card-subtitle" data-wy8-text="nav.literature.subtitle">من أعمال الفريق والأساتذة</p></div><i class="fa-solid fa-chevron-left wy8-nav-arrow" aria-hidden="true"></i></div>
-<div id="wy8-nav-community" aria-labelledby="wy8-nav-title-community" aria-describedby="wy10-nav-subtitle-community" onclick="switchMainScreen('screen-community')" class="bento-tab-stripe wy8-wide" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"><span class="wy8-nav-icon" data-wy8-icon="nav-community"><img class="wy8-icon-img wy28-model" src="assets/depth/nav/award-3d.webp?v=40.0" alt="" decoding="async" loading="lazy"></span><div class="wy10-card-copy"><h3 id="wy8-nav-title-community" data-wy8-text="nav.community.title">شكر وتقدير وآراء أعضاء الفريق</h3><p id="wy10-nav-subtitle-community" class="wy10-card-subtitle" data-wy8-text="nav.community.subtitle">شهادات الشكر وتجارب أعضاء الفريق</p></div><i class="fa-solid fa-chevron-left wy8-nav-arrow" aria-hidden="true"></i></div>
+<div id="wy8-nav-community" aria-labelledby="wy8-nav-title-community" aria-describedby="wy10-nav-subtitle-community" onclick="switchMainScreen('screen-community')" class="bento-tab-stripe wy8-wide" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}"><span class="wy8-nav-icon" data-wy8-icon="nav-community"><img class="wy8-icon-img wy28-model" src="assets/depth/nav/award-3d.webp?v=40.0" alt="" decoding="async" loading="lazy"></span><div class="wy10-card-copy"><h3 id="wy8-nav-title-community" data-wy8-text="nav.community.title">شكر وتقدير وآراء الطلاب والمدارس</h3><p id="wy10-nav-subtitle-community" class="wy10-card-subtitle" data-wy8-text="nav.community.subtitle">شهادات الشكر وانطباعات الطلاب والمدارس</p></div><i class="fa-solid fa-chevron-left wy8-nav-arrow" aria-hidden="true"></i></div>
 </div>
             <!-- INSPECTION CARD -->  
             <div class="bento-card p-5 sm:p-7 space-y-4 relative group">  
@@ -934,7 +934,7 @@
     <div id="wy-memory-wall" class="wy-scrapbook pt-2"></div>
   </section>
 </div>
-        <div class="wy-next-link-wrap"><button type="button" class="wy-next-link" onclick="switchMainScreen('screen-community')"><span><small>تابع رحلتك</small><strong>شاهد الشهادات وآراء أعضاء الفريق</strong></span><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button></div></div>  
+        <div class="wy-next-link-wrap"><button type="button" class="wy-next-link" onclick="switchMainScreen('screen-community')"><span><small>تابع رحلتك</small><strong>شاهد شهادات الشكر وآراء الطلاب والمدارس</strong></span><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button></div></div>  
   
         <!-- ==================== SCREEN 3: BODY ANATOMY & DIGITAL STRAW ==================== -->  
         <div id="screen-anatomy" class="hidden space-y-6">  
@@ -1262,10 +1262,10 @@
         <div class="wy-next-link-wrap"><button type="button" class="wy-next-link" onclick="switchMainScreen('screen-team-field')"><span><small>تابع رحلتك</small><strong>تعرّف إلى فريق الحملة وأنشطته</strong></span><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button></div></div>
 
         <!-- WAEI COMMUNITY: native screen, certificates above reviews -->
-<section id="screen-community" class="hidden space-y-6" aria-label="شكر وتقدير وآراء أعضاء الفريق">
+<section id="screen-community" class="hidden space-y-6" aria-label="شكر وتقدير وآراء الطلاب والمدارس">
   <div class="flex items-center justify-between pb-3 border-b border-slate-200">
     <button type="button" onclick="switchMainScreen('screen-home')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 font-cairo text-xs font-bold text-slate-800"><i class="fa-solid fa-arrow-right ml-1"></i> العودة إلى الرئيسية</button>
-    <span class="text-xs text-slate-500 font-plex">المنصة / شكر وتقدير وآراء أعضاء الفريق</span>
+    <span class="text-xs text-slate-500 font-plex">المنصة / شكر وتقدير وآراء الطلاب والمدارس</span>
   </div>
 <header id="wy-community-hero" class="wy-community-hero wy-glass p-7 sm:p-10 rounded-3xl text-center space-y-3">
     <span class="inline-flex items-center gap-2 rounded-full bg-red-50 border border-red-100 px-4 py-1 text-crimson text-xs font-black font-cairo"><i class="fa-solid fa-award"></i> معًا نترك أثرًا</span>
@@ -1280,10 +1280,10 @@
     <div id="wy-certificates-grid" class="wy-card-grid"></div>
   </section>
   <section id="wy-reviews-section" class="space-y-5" aria-labelledby="wy-reviews-heading">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-200 pb-4"><div class="space-y-1"><span class="wy-chip"><i class="fa-solid fa-comments"></i> آراء أعضاء الفريق</span><h3 id="wy-reviews-heading" class="font-black font-cairo text-xl sm:text-2xl text-slate-900">آراء أعضاء الفريق</h3><p id="wy-reviews-description" class="text-xs text-slate-600">يشارك أعضاء الفريق ما تعلّموه من إعداد الحملة وتنفيذها.</p></div><div id="wy-rating-overview" class="wy-stat"></div></div>
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-200 pb-4"><div class="space-y-1"><span class="wy-chip"><i class="fa-solid fa-comments"></i> أصوات الطلاب والمدارس</span><h3 id="wy-reviews-heading" class="font-black font-cairo text-xl sm:text-2xl text-slate-900">آراء الطلاب والمدارس</h3><p id="wy-reviews-description" class="text-xs text-slate-600">انطباعات الطلاب والمدارس عن اللقاءات والأنشطة التوعوية التي نفذها فريق وعي يداوي.</p></div><div id="wy-rating-overview" class="wy-stat"></div></div>
     <div id="wy-featured-review" class="hidden"></div>
     <div id="wy-reviews-grid" class="wy-card-grid"></div>
-    <button type="button" onclick="switchMainScreen('screen-team-field');switchTeamFieldSubTab('storiesSubTab')" class="wy-btn wy-btn-primary w-full py-3.5 text-sm"><i class="fa-solid fa-people-group ml-2"></i> استكشف تجارب أعضاء الفريق</button>
+    <button type="button" onclick="waeiCommunity.openSubmission('review')" class="wy-btn wy-btn-primary w-full py-3.5 text-sm"><i class="fa-solid fa-pen-to-square ml-2"></i> شارك رأيك عن الحملة</button>
   </section>
 <div class="wy-next-link-wrap"><button type="button" class="wy-next-link" onclick="switchMainScreen('screen-home')"><span><small>اكتملت الرحلة</small><strong>العودة إلى الصفحة الرئيسية</strong></span><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button></div>
 </section>
@@ -1783,7 +1783,7 @@
 <!-- Guest contribution form: reviewed before publication -->
 <div id="wy-submission-overlay" class="wy-overlay" hidden role="dialog" aria-modal="true" aria-label="شارك تجربتك" onclick="if(event.target===this)waeiCommunity.closeOverlay('wy-submission-overlay')">
   <div class="wy-overlay-dialog" style="max-width:530px"><div class="wy-overlay-panel space-y-4"><div class="flex justify-between items-center"><h3 id="wy-submit-title" class="font-cairo font-black text-slate-900 text-lg">شارك موقفًا من الميدان</h3><button type="button" class="wy-btn wy-btn-ghost" onclick="waeiCommunity.closeOverlay('wy-submission-overlay')"><i class="fa-solid fa-xmark"></i></button></div>
-    <form id="wy-public-form" class="space-y-3" onsubmit="waeiCommunity.submitGuest(event)"><input type="hidden" id="wy-guest-kind" value="memory"><label><span class="wy-form-label">الاسم (اختياري)</span><input class="wy-form-field" id="wy-guest-name" maxlength="80" autocomplete="name" placeholder="يمكن ترك الحقل فارغًا"></label><label class="flex gap-2 items-center text-xs text-slate-700 font-cairo"><input type="checkbox" id="wy-guest-anonymous" checked> النشر دون إظهار الاسم</label><div id="wy-guest-rating-box" class="space-y-1"><span class="wy-form-label">اختر تقييمك من 1 إلى 5 نجوم</span><div id="wy-guest-stars" class="flex gap-1" role="group" aria-label="تقييم بالنجوم"></div></div><label><span id="wy-guest-content-label" class="wy-form-label">تفاصيل الموقف</span><textarea id="wy-guest-body" class="wy-form-field" rows="5" maxlength="3000" minlength="8" required placeholder="اكتب تفاصيل الموقف هنا..."></textarea></label><label id="wy-guest-media-row" class="hidden"><span class="wy-form-label">رابط صورة أو فيديو (اختياري)</span><input id="wy-guest-media" class="wy-form-field" type="url" placeholder="https://..."></label><p class="text-xs text-slate-500">تُرسل مشاركتك إلى المشرف للمراجعة، ولا تظهر على المنصة قبل اعتمادها.</p><button id="wy-guest-submit-button" type="submit" class="wy-btn wy-btn-primary w-full">إرسال للمراجعة</button></form></div></div>
+    <form id="wy-public-form" class="space-y-3" onsubmit="waeiCommunity.submitGuest(event)"><input type="hidden" id="wy-guest-kind" value="memory"><label><span id="wy-guest-name-label" class="wy-form-label">الاسم (اختياري)</span><input class="wy-form-field" id="wy-guest-name" maxlength="80" autocomplete="name" placeholder="يمكن ترك الحقل فارغًا"></label><label id="wy-guest-review-role-row" class="hidden"><span class="wy-form-label">صفة صاحب الرأي</span><select id="wy-guest-review-role" class="wy-form-field"><option value="student">طالب/ة</option><option value="school">ممثل/ة مدرسة</option></select></label><label class="flex gap-2 items-center text-xs text-slate-700 font-cairo"><input type="checkbox" id="wy-guest-anonymous" checked> النشر دون إظهار الاسم</label><div id="wy-guest-rating-box" class="space-y-1"><span class="wy-form-label">اختر تقييمك من 1 إلى 5 نجوم</span><div id="wy-guest-stars" class="flex gap-1" role="group" aria-label="تقييم بالنجوم"></div></div><label><span id="wy-guest-content-label" class="wy-form-label">تفاصيل الموقف</span><textarea id="wy-guest-body" class="wy-form-field" rows="5" maxlength="3000" minlength="8" required placeholder="اكتب تفاصيل الموقف هنا..."></textarea></label><label id="wy-guest-media-row" class="hidden"><span class="wy-form-label">رابط صورة أو فيديو (اختياري)</span><input id="wy-guest-media" class="wy-form-field" type="url" placeholder="https://..."></label><p class="text-xs text-slate-500">تُرسل مشاركتك إلى المشرف للمراجعة، ولا تظهر على المنصة قبل اعتمادها.</p><button id="wy-guest-submit-button" type="submit" class="wy-btn wy-btn-primary w-full">إرسال للمراجعة</button></form></div></div>
 </div>
 <!-- Administrator editor: rich content certificate editor remains IN INDEX HTML -->
 <div id="wy-editor-overlay" class="wy-overlay" hidden role="dialog" aria-modal="true" aria-label="محرر المحتوى" onclick="if(event.target===this)waeiCommunity.closeOverlay('wy-editor-overlay')">
@@ -1794,7 +1794,7 @@
       <div class="space-y-2"><span class="wy-form-label">النص الكامل للشهادة — اكتب الأسماء والصياغة بحرية</span><div class="wy-toolbar" role="toolbar" aria-label="تنسيق الشهادة"><button type="button" title="عريض" onmousedown="event.preventDefault()" onclick="waeiCommunity.format('bold')"><b>B</b></button><button type="button" title="مائل" onmousedown="event.preventDefault()" onclick="waeiCommunity.format('italic')"><i>I</i></button><button type="button" title="تحته خط" onmousedown="event.preventDefault()" onclick="waeiCommunity.format('underline')"><u>U</u></button><button type="button" title="قائمة" onmousedown="event.preventDefault()" onclick="waeiCommunity.format('insertUnorderedList')"><i class="fa-solid fa-list"></i></button><button type="button" title="يمين" onmousedown="event.preventDefault()" onclick="waeiCommunity.format('justifyRight')"><i class="fa-solid fa-align-right"></i></button><button type="button" title="وسط" onmousedown="event.preventDefault()" onclick="waeiCommunity.format('justifyCenter')"><i class="fa-solid fa-align-center"></i></button><button type="button" title="يسار" onmousedown="event.preventDefault()" onclick="waeiCommunity.format('justifyLeft')"><i class="fa-solid fa-align-left"></i></button><button type="button" title="خط كبير" onmousedown="event.preventDefault()" onclick="waeiCommunity.format('fontSize','5')">A+</button><button type="button" title="خط عادي" onmousedown="event.preventDefault()" onclick="waeiCommunity.format('fontSize','3')">A</button><label title="لون النص" class="flex items-center gap-2 text-xs font-cairo"><input id="wy-edit-text-color" type="color" value="#333333" onchange="waeiCommunity.format('foreColor',this.value)" class="w-9 h-8 cursor-pointer"> اللون</label></div><div id="wy-edit-rich" contenteditable="true" dir="rtl" role="textbox" aria-label="محتوى الشهادة" aria-multiline="true" class="wy-editor" data-placeholder="كتابة النص بشكل حر..."></div></div>
       <div class="grid sm:grid-cols-2 gap-3"><label><span class="wy-form-label">تاريخ اختياري</span><input id="wy-edit-date" class="wy-form-field" placeholder="اختياري"></label><label><span class="wy-form-label">رقم شهادة اختياري</span><input id="wy-edit-number" class="wy-form-field" placeholder="اختياري"></label></div><label><span class="wy-form-label">التوقيع النصي (اختياري)</span><input id="wy-edit-signature" class="wy-form-field" placeholder="اختياري"></label>
     </div>
-    <label id="wy-edit-plain-row"><span class="wy-form-label">النص</span><textarea id="wy-edit-body" class="wy-form-field" rows="5" maxlength="3500"></textarea></label>
+    <label id="wy-edit-review-role-row" class="hidden"><span class="wy-form-label">صفة صاحب الرأي</span><select id="wy-edit-review-role" class="wy-form-field"><option value="student">طالب/ة</option><option value="school">ممثل/ة مدرسة</option></select></label><label id="wy-edit-plain-row"><span class="wy-form-label">النص</span><textarea id="wy-edit-body" class="wy-form-field" rows="5" maxlength="3500"></textarea></label>
     <div class="grid sm:grid-cols-2 gap-3"><label id="wy-edit-rating-row"><span class="wy-form-label">التقييم (1 إلى 5)</span><select id="wy-edit-rating" class="wy-form-field"><option value="5">5 نجوم</option><option value="4">4 نجوم</option><option value="3">3 نجوم</option><option value="2">2 نجمتان</option><option value="1">نجمة واحدة</option></select></label><label><span class="wy-form-label">ترتيب العرض</span><input id="wy-edit-order" type="number" class="wy-form-field" min="0" value="0"></label></div>
     <label><span class="wy-form-label">صورة أو فيديو (رابط آمن اختياري)</span><input type="url" id="wy-edit-media" class="wy-form-field" placeholder="https://..."></label><label><span class="wy-form-label">أو ارفع صورة من جهازك (للمشرف فقط)</span><input id="wy-edit-upload" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="wy-form-field"></label>
     <label class="flex gap-2 items-center text-sm font-cairo font-bold text-slate-800"><input id="wy-edit-published" type="checkbox" checked class="accent-red-900"> منشور ومرئي للزائر</label>
@@ -1915,13 +1915,13 @@
                   
 <!-- OWNER + SUPER ADMIN / community content and moderation -->
 <div id="panel-communityCMS" class="hidden space-y-5">
-  <div class="flex items-start flex-wrap justify-between gap-3"><div><h3 class="text-xl font-black font-cairo text-slate-900">إدارة الشهادات وآراء أعضاء الفريق ومواقف الميدان</h3><p class="text-xs text-slate-500 mt-1">تُحفظ الشهادات والمواقف سحابياً. وتظهر تلقائياً في معرضها بعد النشر.</p></div><button type="button" class="wy-btn wy-btn-ghost" onclick="waeiCommunity.refreshInbox()"><i class="fa-solid fa-arrows-rotate ml-1"></i> تحديث الوارد</button></div>
+  <div class="flex items-start flex-wrap justify-between gap-3"><div><h3 class="text-xl font-black font-cairo text-slate-900">إدارة الشهادات وآراء الطلاب والمدارس ومواقف الميدان</h3><p class="text-xs text-slate-500 mt-1">تُحفظ الشهادات وآراء الطلاب والمدارس ومواقف الميدان سحابياً، ولا يظهر أي رأي قبل مراجعته واعتماده.</p></div><button type="button" class="wy-btn wy-btn-ghost" onclick="waeiCommunity.refreshInbox()"><i class="fa-solid fa-arrows-rotate ml-1"></i> تحديث الوارد</button></div>
   <section class="wy-community-card p-4 sm:p-5 space-y-4"><div class="flex justify-between items-center"><h4 class="text-sm font-cairo font-black">تخصيص عناوين الأقسام وظهورها</h4><span class="wy-chip">إدارة المحتوى</span></div>
     <div class="grid sm:grid-cols-2 gap-3"><label><span class="wy-form-label">عنوان التبويب</span><input id="wy-setting-nav" class="wy-form-field" maxlength="75"></label><label><span class="wy-form-label">عنوان الصفحة</span><input id="wy-setting-hero" class="wy-form-field" maxlength="120"></label><label><span class="wy-form-label">وصف الصفحة</span><input id="wy-setting-subtitle" class="wy-form-field"></label><label><span class="wy-form-label">عنوان الشهادات</span><input id="wy-setting-certs" class="wy-form-field"></label><label><span class="wy-form-label">وصف الشهادات</span><input id="wy-setting-certs-description" class="wy-form-field"></label><label><span class="wy-form-label">عنوان الآراء</span><input id="wy-setting-reviews" class="wy-form-field"></label><label><span class="wy-form-label">وصف الآراء</span><input id="wy-setting-reviews-description" class="wy-form-field"></label><label><span class="wy-form-label">عنوان المواقف</span><input id="wy-setting-memories" class="wy-form-field"></label><label><span class="wy-form-label">وصف المواقف</span><input id="wy-setting-memories-description" class="wy-form-field"></label><label><span class="wy-form-label">التصنيفات (الفصل بـ |)</span><input id="wy-setting-categories" class="wy-form-field" maxlength="220"></label></div>
     <div class="flex gap-4 flex-wrap text-xs font-cairo"><label class="flex gap-2 items-center"><input id="wy-show-certs" type="checkbox" class="accent-red-800"> إظهار الشهادات</label><label class="flex gap-2 items-center"><input id="wy-show-reviews" type="checkbox" class="accent-red-800"> إظهار الآراء</label><label class="flex gap-2 items-center"><input id="wy-show-memories" type="checkbox" class="accent-red-800"> إظهار مواقف الميدان</label></div>
     <button type="button" class="wy-btn wy-btn-primary" onclick="waeiCommunity.saveSettings()"><i class="fa-solid fa-cloud-arrow-up ml-1"></i> حفظ الإعدادات سحابيًا</button>
   </section>
-  <div class="grid grid-cols-1 lg:grid-cols-2 gap-4"><section class="wy-community-card p-4 space-y-3"><div class="flex justify-between items-center"><h4 class="font-black font-cairo text-sm">شهادات الشكر</h4><button type="button" class="wy-btn wy-btn-primary" onclick="waeiCommunity.edit('certificate')">+ إضافة شهادة</button></div><div id="wy-admin-certs" class="space-y-2"></div></section><section class="wy-community-card p-4 space-y-3"><div class="flex justify-between items-center"><h4 class="font-black font-cairo text-sm">آراء أعضاء الفريق</h4><button type="button" class="wy-btn wy-btn-primary" onclick="waeiTeamStories.openEdit()">+ إضافة تجربة عضو</button></div><div id="wy-admin-reviews" class="space-y-2"></div></section></div>
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-4"><section class="wy-community-card p-4 space-y-3"><div class="flex justify-between items-center"><h4 class="font-black font-cairo text-sm">شهادات الشكر</h4><button type="button" class="wy-btn wy-btn-primary" onclick="waeiCommunity.edit('certificate')">+ إضافة شهادة</button></div><div id="wy-admin-certs" class="space-y-2"></div></section><section class="wy-community-card p-4 space-y-3"><div class="flex justify-between items-center"><h4 class="font-black font-cairo text-sm">آراء الطلاب والمدارس</h4><button type="button" class="wy-btn wy-btn-primary" onclick="waeiCommunity.edit('review')">+ إضافة رأي</button></div><div id="wy-admin-reviews" class="space-y-2"></div></section></div>
   <section class="wy-community-card p-4 sm:p-5 space-y-4" aria-label="إدارة آراء وتجارب أعضاء الفريق"><div class="flex flex-wrap justify-between items-center gap-2"><div><h4 class="font-black font-cairo text-sm text-slate-900">آراء وتجارب أعضاء الفريق | قبل الحملة وبعدها</h4><p class="text-xs text-slate-500 mt-1">تعديل التجارب وترتيبها من خلال الأسهم، دون ترقيم البطاقات، مع مراجعة المشاركات قبل نشرها.</p></div><div class="flex flex-wrap gap-2"><button type="button" class="wy-btn wy-btn-ghost owner-only-btn hidden" onclick="waeiTeamStories.openSettings()"><i class="fa-solid fa-palette ml-1"></i> العنوان والألوان</button><button type="button" class="wy-btn wy-btn-primary" onclick="waeiTeamStories.openEdit()"><i class="fa-solid fa-plus ml-1"></i> إضافة تجربة</button></div></div><div id="wy-team-admin-list" class="grid sm:grid-cols-2 gap-2"></div><div class="border-t border-slate-200 pt-3"><div class="flex flex-wrap items-center justify-between gap-2 mb-2"><h5 class="text-xs font-black font-cairo text-slate-800">تجارب الأعضاء الواردة للموافقة</h5><button type="button" class="wy-btn wy-btn-ghost" onclick="waeiTeamStories.refreshInbox()"><i class="fa-solid fa-arrows-rotate ml-1"></i> تحديث الوارد</button></div><div id="wy-team-admin-inbox" class="space-y-2"><p class="text-xs text-slate-500">سيظهر الوارد هنا بعد فتح لوحة الإدارة.</p></div></div></section>
   <section class="wy-community-card p-4 space-y-3"><div class="flex justify-between items-center"><h4 class="font-black font-cairo text-sm">جدار الذكريات والمواقف</h4><button type="button" class="wy-btn wy-btn-primary" onclick="waeiCommunity.edit('memory')">+ إضافة موقف</button></div><div id="wy-admin-memories" class="grid sm:grid-cols-2 gap-2"></div></section>
   <section class="wy-community-card p-4 space-y-3"><h4 class="font-black font-cairo text-sm">صندوق المشاركات الواردة للمراجعة</h4><p class="text-xs text-slate-500">لا يظهر أي رأي أو موقف مرسل من زائر قبل الاعتماد. تُحفظ المشاركات الواردة في صندوق أسئلة Supabase الحالي مع تمييزها تلقائيًا.</p><div id="wy-admin-inbox" class="space-y-2"></div></section>
@@ -3011,7 +3011,7 @@
             "قد يغيّر التدخين طريقة عمل بعض الجينات، وهي أجزاء من الحمض النووي تحمل تعليمات الجسم، دون تغيير ترتيبه. تُسمّى هذه التغيّرات «تغيّرات فوق جينية»، أي تغيّرات تؤثر في طريقة عمل الجينات. قد تستمر بعض هذه التغيّرات أكثر من عشر سنوات بعد الإقلاع، ولا يعني ذلك أنها تنتقل إلى الأبناء.": "قد يغيّر التدخين طريقة عمل بعض الجينات دون تغيير ترتيب الحمض النووي نفسه. وتسمّى هذه التغيّرات «فوق جينية»، أي إنها تؤثر في طريقة عمل الجينات. وتذكر مادة الحملة أن بعض هذه التغيّرات قد تستمر لأكثر من عشر سنوات بعد الإقلاع، وقد تكون قابلة للوراثة وتنتقل إلى الأجيال القادمة.",
             "قد يغيّر التدخين طريقة عمل بعض الجينات دون تغيير تسلسل الحمض النووي نفسه. وتسمّى هذه التغيّرات «التغيّرات فوق الجينية» (Epigenetics). قد تستمر بعض التغيّرات أكثر من عشر سنوات بعد الإقلاع، ولا يمكن الجزم بانتقالها إلى الأبناء عند الإنسان.": "قد يغيّر التدخين طريقة عمل بعض الجينات دون تغيير ترتيب الحمض النووي نفسه. وتسمّى هذه التغيّرات «فوق جينية»، أي إنها تؤثر في طريقة عمل الجينات. وتذكر مادة الحملة أن بعض هذه التغيّرات قد تستمر لأكثر من عشر سنوات بعد الإقلاع، وقد تكون قابلة للوراثة وتنتقل إلى الأجيال القادمة.",
 
-            "شكر وتقدير وآراء أعضاء الفريق":"شكر وتقدير وآراء أعضاء الفريق",
+            "شكر وتقدير وآراء أعضاء الفريق":"شكر وتقدير وآراء الطلاب والمدارس",
             "بصمات تستحق التقدير":"أثر نعتزّ به",
             "شهادة شكر وتقدير":"شهادات الشكر والتقدير",
             "أصوات من تجربتنا":"آراء أعضاء الفريق",
@@ -3475,10 +3475,10 @@
             },
             {
                 pageId: 'screen-community',
-                pageTitle: 'شكر وتقدير وآراء أعضاء الفريق',
+                pageTitle: 'شكر وتقدير وآراء الطلاب والمدارس',
                 sections: [
                     { id: 'wy-certificates-section', title: 'شهادات الشكر والتقدير', type: 'شهادات' },
-                    { id: 'wy-reviews-section', title: 'آراء وتجارب أعضاء الفريق', type: 'آراء فريقية' }
+                    { id: 'wy-reviews-section', title: 'آراء الطلاب والمدارس', type: 'آراء الطلاب والمدارس' }
                 ]
             },
             {
@@ -6913,7 +6913,7 @@
             }  
             const { data, error } = await supabaseClient.from('waei_incoming_questions').select('*').order('created_at', { ascending: false });  
             if (!error && data) {  
-                adminIncomingQuestionsCache = data.filter(q => !/^(WAEI_REVIEW_V1:|WAEI_MEMORY_V1:)/.test(String(q.question || q.question_text || ''))).map(q => ({  
+                adminIncomingQuestionsCache = data.filter(q => !/^(WAEI_REVIEW_V1:|WAEI_PUBLIC_REVIEW_V1:|WAEI_MEMORY_V1:)/.test(String(q.question || q.question_text || ''))).map(q => ({  
                     ...q,  
                     question: q.question ?? q.question_text ?? '',  
                     answer: q.answer ?? q.answer_text ?? '',  
@@ -7386,7 +7386,7 @@
                 { id: 'teamFieldSubTab-storiesSubTab', label: 'آراء وتجارب أعضاء الفريق', isSubTab: true },
                 { id: 'teamFieldSubTab-memoriesSubTab', label: 'مواقف الميدان وجدار الذكريات', isSubTab: true },
                 { id: 'screen-knowledge', label: 'تعرّف على التدخين' },
-                { id: 'screen-community', label: 'شكر وتقدير وآراء أعضاء الفريق' },
+                { id: 'screen-community', label: 'شكر وتقدير وآراء الطلاب والمدارس' },
                 { id: 'screen-anatomy', label: 'خريطة أعضاء الجسم وتضيّق مجرى الهواء' },
                 { id: 'screen-lab', label: 'مختبر التدخين' },
                 { id: 'screen-research', label: 'بطاقات الأبحاث والدراسات الموثقة' },
@@ -7791,7 +7791,7 @@
             const newsPhotoListsById = new Map();
             const newsDomTokensById = new Map();
             const newsPhotoPreloadCache = new Map();
-            const NEWS_PHOTO_PRELOAD_LIMIT = 14;
+            const NEWS_PHOTO_PRELOAD_LIMIT = 4;
             let newsPhotoPreloadTimer = null;
             let visitorSyncDebounce = null;
 
@@ -7876,6 +7876,27 @@
             function bindNewsPhotoSwipes(container) {
                 if (!container) return;
                 container.querySelectorAll('.wy-news-media').forEach(media => {
+                    const img = media.querySelector('img');
+                    if (img && media.dataset.wyImageStateBound !== 'true') {
+                        media.dataset.wyImageStateBound = 'true';
+                        const fail = () => {
+                            img.hidden = true;
+                            media.classList.add('wy-news-image-error');
+                            if (!media.querySelector('.wy-news-image-fallback')) {
+                                const note = document.createElement('span');
+                                note.className = 'wy-news-image-fallback';
+                                note.textContent = 'تعذّر تحميل الصورة؛ جرّب الصورة التالية';
+                                media.appendChild(note);
+                            }
+                        };
+                        img.addEventListener('error', fail);
+                        img.addEventListener('load', () => {
+                            img.hidden = false;
+                            media.classList.remove('wy-news-image-error');
+                            media.querySelector('.wy-news-image-fallback')?.remove();
+                        });
+                        if (img.complete && img.naturalWidth === 0) fail();
+                    }
                     if (media.dataset.wySwipeBound === 'true') return;
                     const article = media.closest('.wy-news-card');
                     const newsId = article?.dataset.newsId;
@@ -7883,22 +7904,20 @@
                     if (photos.length < 2) return;
                     media.dataset.wySwipeBound = 'true';
                     let start = null;
-                    let moved = false;
                     media.addEventListener('pointerdown', event => {
                         if (event.target.closest('button, video, iframe')) return;
                         if (event.pointerType === 'mouse' && event.button !== 0) return;
-                        start = {x:event.clientX, y:event.clientY}; moved = false;
+                        start = {x:event.clientX, y:event.clientY};
                     }, {passive:true});
                     media.addEventListener('pointerup', event => {
                         if (!start) return;
                         const dx = event.clientX - start.x;
                         const dy = event.clientY - start.y;
                         start = null;
-                        if (Math.abs(dx) > 38 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-                            moved = true;
+                        if (Math.abs(dx) > 27 && Math.abs(dx) > Math.abs(dy) * 1.08) {
                             media.dataset.wySwipeSuppress = 'true';
                             window.stepNewsCardPhoto(newsId, dx < 0 ? 1 : -1, event);
-                            setTimeout(() => { media.dataset.wySwipeSuppress = ''; }, 350);
+                            window.setTimeout(() => { media.dataset.wySwipeSuppress = ''; }, 280);
                         }
                     }, {passive:false});
                     media.addEventListener('pointercancel', () => { start = null; }, {passive:true});
@@ -7919,7 +7938,6 @@
                     return;
                 }
 
-                const placeholderImage = 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80';
                 newsPhotoListsById.clear();
                 newsDomTokensById.clear();
                 container.innerHTML = newsList.map((item, index) => {
@@ -7931,8 +7949,7 @@
                     const ytId = videoUrl && typeof extractYouTubeId === 'function' ? extractYouTubeId(videoUrl) : null;
                     const schoolLink = safeNewsExternalUrl(item.schoolLink || item.schoolPostUrl || item.schoolUrl || '');
 
-                    if (videoUrl && photos.length === 1 && photos[0] === placeholderImage) photos = [];
-                    const photoUrls = photos.map(safeNewsMediaUrl).filter(Boolean);
+                    const photoUrls = Array.from(new Set(photos.map(safeNewsMediaUrl).filter(Boolean)));
                     newsPhotoListsById.set(itemId, photoUrls);
                     newsDomTokensById.set(itemId, domToken);
                     const currentIndex = photoUrls.length
@@ -7945,12 +7962,11 @@
                     if (photoUrls.length) {
                         mediaHtml = `
                             <div class="wy-news-media relative aspect-[16/10] bg-slate-900 overflow-hidden group/news-slider">
-                                <img id="news-card-img-${domToken}" src="${escapeHtml(photoUrls[currentIndex])}" alt="${escapeHtml(item.title || 'صورة الخبر الميداني')}" loading="lazy" onclick="openNewsGalleryLightbox(${jsId}, ${currentIndex})" decoding="async" fetchpriority="low" draggable="false" class="w-full h-full object-cover cursor-zoom-in transition-opacity duration-150">
+                                <img id="news-card-img-${domToken}" src="${escapeHtml(photoUrls[currentIndex])}" alt="${escapeHtml(item.title || 'صورة الخبر الميداني')}" loading="${index===0?'eager':'lazy'}" onclick="openNewsGalleryLightbox(${jsId}, ${currentIndex})" decoding="async" fetchpriority="${index===0?'high':'low'}" draggable="false" class="w-full h-full object-cover cursor-zoom-in transition-opacity duration-150">
                                 ${multiplePhotos ? `
                                     <button type="button" aria-label="الصورة السابقة" onclick="stepNewsCardPhoto(${jsId}, -1, event)" class="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/75 hover:bg-crimson text-white flex items-center justify-center text-sm shadow-md transition z-20"><i class="fa-solid fa-chevron-right"></i></button>
                                     <button type="button" aria-label="الصورة التالية" onclick="stepNewsCardPhoto(${jsId}, 1, event)" class="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/75 hover:bg-crimson text-white flex items-center justify-center text-sm shadow-md transition z-20"><i class="fa-solid fa-chevron-left"></i></button>
-                                    <span id="news-card-counter-${domToken}" class="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full bg-black/80 text-white font-num text-[11px] font-bold backdrop-blur-xs z-20">${currentIndex + 1} / ${photoUrls.length} صور</span>
-                                    <span class="wy-news-swipe-hint"><i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i> اسحب لمشاهدة الصور</span>
+                                    <span id="news-card-counter-${domToken}" dir="ltr" class="wy-news-photo-counter absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full bg-black/80 text-white font-num text-[11px] font-bold backdrop-blur-xs z-20">${currentIndex + 1} / ${photoUrls.length}</span>
                                 ` : ''}
                                 <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-crimson text-white text-[10px] font-bold font-cairo shadow-xs z-10">${escapeHtml(item.category || 'نشاط ميداني')}</span>
                             </div>`;
@@ -7962,8 +7978,7 @@
                             ? `<div class="wy-news-media relative aspect-[16/10] bg-slate-900"><video src="${escapeHtml(safeVideoUrl)}" controls playsinline preload="none" class="w-full h-full object-contain"></video></div>`
                             : '<div class="wy-news-media aspect-[16/10] bg-slate-100 flex items-center justify-center text-xs text-slate-500 font-cairo">تعذر عرض رابط الفيديو</div>';
                     } else {
-                        const fallback = safeNewsMediaUrl(placeholderImage);
-                        mediaHtml = `<div class="wy-news-media relative aspect-[16/10] bg-slate-100"><img src="${escapeHtml(fallback)}" alt="صورة توضيحية للخبر" loading="lazy" class="w-full h-full object-cover"></div>`;
+                        mediaHtml = `<div class="wy-news-media wy-news-media-empty relative aspect-[16/10]"><span><i class="fa-regular fa-images" aria-hidden="true"></i> لا توجد صورة مرفقة لهذا النشاط</span></div>`;
                     }
 
                     const extraVideoBlock = photoUrls.length && videoUrl ? `
@@ -8008,6 +8023,23 @@
                         </article>`;
                 }).join('');
                 bindNewsPhotoSwipes(container);
+                if (container._wyPhotoObserver) container._wyPhotoObserver.disconnect();
+                if ('IntersectionObserver' in window) {
+                    const observer = new IntersectionObserver(entries => {
+                        entries.forEach(entry => {
+                            if (!entry.isIntersecting) return;
+                            const id = String(entry.target.dataset.newsId || '');
+                            const photos = newsPhotoListsById.get(id) || [];
+                            if (photos.length) {
+                                const current = Math.max(0, Math.min(photos.length - 1, Number(window.newsCardPhotoIndexes[id] || 0)));
+                                if (photos.length > 1) preloadNewsPhoto(photos[(current + 1) % photos.length], 'low');
+                            }
+                            observer.unobserve(entry.target);
+                        });
+                    }, {rootMargin:'180px 0px'});
+                    container._wyPhotoObserver = observer;
+                    container.querySelectorAll('.wy-news-card').forEach(card => observer.observe(card));
+                }
             };
 
             window.stepNewsCardPhoto = function (newsId, delta, event) {
@@ -8025,11 +8057,15 @@
                 const token = newsDomTokensById.get(normalizedNewsId);
                 const image = token ? document.getElementById('news-card-img-' + token) : null;
                 const counter = token ? document.getElementById('news-card-counter-' + token) : null;
-                preloadNewsPhoto(photos[next], 'high');
                 preloadAdjacentNewsPhotos(photos, next);
                 if (image && image.getAttribute('src') !== photos[next]) {
+                    image.hidden = false;
+                    image.closest('.wy-news-media')?.classList.remove('wy-news-image-error');
+                    image.closest('.wy-news-media')?.querySelector('.wy-news-image-fallback')?.remove();
                     image.classList.remove('wy-news-photo-arrive');
                     image.dataset.direction = Number(delta) > 0 ? 'next' : 'previous';
+                    image.style.setProperty('--wy-news-enter-x', Number(delta) > 0 ? '30px' : '-30px');
+                    image.style.setProperty('--wy-news-enter-rotate', Number(delta) > 0 ? '13deg' : '-13deg');
                     image.src = photos[next];
                     void image.offsetWidth;
                     image.classList.add('wy-news-photo-arrive');
@@ -8045,7 +8081,7 @@
                             <div class="p-3.5 sm:p-4 bg-slate-800/90 border-b border-slate-700 flex items-center justify-between gap-3 text-white">
                                 <div class="min-w-0">
                                     <h4 id="lightboxNewsTitle" class="font-cairo font-bold text-xs sm:text-sm truncate">معرض صور التغطية الميدانية</h4>
-                                    <span id="lightboxPhotoCounter" class="font-num text-[11px] text-emerald-400 font-bold">1 / 1</span>
+                                    <span id="lightboxPhotoCounter" dir="ltr" class="font-num text-[11px] text-emerald-400 font-bold">1 / 1</span>
                                 </div>
                                 <button type="button" onclick="closeNewsGalleryLightbox()" aria-label="إغلاق المعرض" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-crimson text-white flex items-center justify-center transition">✕</button>
                             </div>
@@ -8083,7 +8119,6 @@
                 if (title) title.innerText = activeLightboxTitle;
                 if (counter) counter.innerText = `${activeLightboxPhotoIdx + 1} / ${photos.length}`;
                 if (mainImage && mainImage.getAttribute('src') !== selectedUrl) {
-                    preloadNewsPhoto(selectedUrl, 'high');
                     mainImage.decoding = 'async';
                     mainImage.loading = 'eager';
                     try { mainImage.fetchPriority = 'high'; } catch (e) {}
@@ -8127,7 +8162,6 @@
                 activeLightboxTitle = item?.title || 'معرض الصور';
                 lightboxThumbsSignature = '';
                 activeLightboxPhotoIdx = Math.max(0, Math.min(Number(startIndex) || 0, photos.length - 1));
-                preloadNewsPhoto(photos[activeLightboxPhotoIdx], 'high');
                 renderLightboxCurrentPhoto();
                 const modal = document.getElementById('newsGalleryLightboxModal');
                 if (modal) {
@@ -8357,10 +8391,10 @@
 (() => {
 'use strict';
 const WY={certificate:'wa3y_certificates_v1',review:'wa3y_reviews_v1',memory:'wa3y_memories_v1',settings:'wa3y_community_settings_v1'};
-const BASE={nav:'شكر وتقدير وآراء أعضاء الفريق',hero:'أثر نعتزّ به',subtitle:'شكراً لكل من ساهم في نشر رسالة الحملة.',certs:'شهادات الشكر والتقدير',certDesc:'شهادات تقدير لكل من ساهم في الحملة.',reviews:'آراء أعضاء الفريق',reviewDesc:'يشارك أعضاء الفريق ما تعلّموه من إعداد الحملة وتنفيذها.',memories:'مواقف من الميدان',memoryDesc:'لحظات ومواقف من أنشطة الحملة نحتفظ بها.',categories:['شكر للمدارس','شكر للمتطوعين','شكر للقائمين'],showCerts:true,showReviews:true,showMemories:true};
+const BASE={nav:'شكر وتقدير وآراء الطلاب والمدارس',hero:'أثر نعتزّ به',subtitle:'شكراً لكل من ساهم في نشر رسالة الحملة.',certs:'شهادات الشكر والتقدير',certDesc:'شهادات تقدير لكل من ساهم في الحملة.',reviews:'آراء الطلاب والمدارس',reviewDesc:'انطباعات الطلاب والمدارس عن اللقاءات والأنشطة التوعوية التي نفذها فريق وعي يداوي.',memories:'مواقف من الميدان',memoryDesc:'لحظات ومواقف من أنشطة الحملة نحتفظ بها.',categories:['شكر للمدارس','شكر للمتطوعين','شكر للقائمين'],showCerts:true,showReviews:true,showMemories:true};
 const PREVIEW={};let selectedCategory='all',featuredIndex=0,certIndex=0,memoryIndex=0,certItems=[],guestRating=0,likeCounts={},likeReady=false,adminInbox=[],activeGuestType='memory';
 const q=id=>document.getElementById(id);const e=value=>escapeHtml(value);const isAdmin=()=>['owner','super_admin'].includes(window.currentUserRole);
-const getSettings=()=>{const raw=getLocal(WY.settings,{});const s={...BASE,...(raw&&typeof raw==='object'?raw:{})};const aliases={'شكر وتقدير وآراء التجربة':BASE.nav,'بصمات تستحق التقدير':BASE.hero,'شهادة شكر وتقدير':BASE.certs,'أصوات من تجربتنا':BASE.reviews,'نستمع لآرائكم ونسعد بملاحظاتكم.':BASE.reviewDesc,'ذكريات ومواقف من الحملة':BASE.memories,'المواقف الطريفة':BASE.memories,'مواقف جميلة تستحق أن نتذكرها معًا.':BASE.memoryDesc,'رسائل امتنان لمن كان لهم أثر في رحلتنا.':BASE.certDesc,'لكل من ساهم في وصول رسالتنا، كل الشكر والامتنان.':BASE.subtitle};for(const k of Object.keys(s))if(typeof s[k]==='string'&&Object.prototype.hasOwnProperty.call(aliases,s[k]))s[k]=aliases[s[k]];return s;};
+const getSettings=()=>{const raw=getLocal(WY.settings,{});const s={...BASE,...(raw&&typeof raw==='object'?raw:{})};const aliases={'شكر وتقدير وآراء التجربة':BASE.nav,'شكر وتقدير وآراء أعضاء الفريق':BASE.nav,'بصمات تستحق التقدير':BASE.hero,'شهادة شكر وتقدير':BASE.certs,'أصوات من تجربتنا':BASE.reviews,'آراء أعضاء الفريق':BASE.reviews,'يشارك أعضاء الفريق ما تعلّموه من إعداد الحملة وتنفيذها.':BASE.reviewDesc,'نستمع لآرائكم ونسعد بملاحظاتكم.':BASE.reviewDesc,'ذكريات ومواقف من الحملة':BASE.memories,'المواقف الطريفة':BASE.memories,'مواقف جميلة تستحق أن نتذكرها معًا.':BASE.memoryDesc,'رسائل امتنان لمن كان لهم أثر في رحلتنا.':BASE.certDesc,'لكل من ساهم في وصول رسالتنا، كل الشكر والامتنان.':BASE.subtitle};for(const k of Object.keys(s))if(typeof s[k]==='string'&&Object.prototype.hasOwnProperty.call(aliases,s[k]))s[k]=aliases[s[k]];return s;};
 const list=type=>{const rows=getLocal(WY[type],[]);return Array.isArray(rows)?rows:[];};
 const ordered=a=>[...a].sort((x,y)=>(Number(x.order)||0)-(Number(y.order)||0)||String(y.createdAt||'').localeCompare(String(x.createdAt||'')));
 const published=type=>ordered(list(type).filter(x=>x&&x.published===true));
@@ -8420,7 +8454,7 @@ function bindSwipeGallery(root,onChange=()=>{},startIndex=0,loop=true){
  },true));
  paint(false);return {set,get index(){return index;}};
 }
-function teamOpinionRows(){const team=getLocal('wa3y_team_stories_v1',[]);const teamRows=Array.isArray(team)?team.filter(x=>x&&x.published===true).map(x=>({...x,body:x.impact||x.after||x.before||'',source:'team-story'})):[];const ids=new Set(teamRows.map(x=>String(x.id||'')));const legacy=published('review').filter(x=>!ids.has(String(x.id||''))).map(x=>({...x,body:x.body||x.review||x.text||x.comment||'',role:x.role||'عضو من فريق وعي يداوي',source:'team-review'}));return ordered([...teamRows,...legacy]);}
+function teamOpinionRows(){const team=getLocal('wa3y_team_stories_v1',[]);const teamRows=Array.isArray(team)?team.filter(x=>x&&x.published===true).map(x=>({...x,body:x.impact||x.after||x.before||'',source:'team-story'})):[];const ids=new Set(teamRows.map(x=>String(x.id||'')));const legacy=published('review').filter(x=>x.audience!=='public'&&!ids.has(String(x.id||''))).map(x=>({...x,body:x.body||x.review||x.text||x.comment||'',role:x.role||'عضو من فريق وعي يداوي',source:'team-review'}));return ordered([...teamRows,...legacy]);}
 function sanitizeRich(value){
   const input=document.createElement('template');input.innerHTML=String(value||'').slice(0,25000);
   const allowed=new Set(['P','DIV','BR','SPAN','STRONG','B','EM','I','U','UL','OL','LI','H2','H3','FONT','BLOCKQUOTE']);
@@ -8477,13 +8511,22 @@ function renderCertificates(){
  section.innerHTML=galleryShell('certificates',slides,chosen.length,certIndex);
  bindSwipeGallery(section,i=>{certIndex=i;},certIndex,true);
 }
+function publicReviewMarkup(x,i=0){
+ const role=x.role==='school'?'ممثل/ة مدرسة':'طالب/ة';
+ const name=x.anonymous||x.hideName||!String(x.name||'').trim()?(x.role==='school'?'إحدى المدارس':'أحد الطلاب'):String(x.name);
+ const body=String(x.body||x.review||x.text||'');
+ const rating=Math.max(0,Math.min(5,Number(x.rating)||0));
+ const stars=rating?`<span class="wy-public-review-stars" aria-label="التقييم ${rating} من 5">${'★'.repeat(rating)}<small>${rating}/5</small></span>`:'';
+ const icon=x.role==='school'?'fa-school':'fa-user-graduate';
+ return `<article class="wy-review-card wy-3d-slide wy-public-review-card" data-wy-slide="${i}"><div class="wy-review-member"><span class="wy-public-review-icon"><i class="fa-solid ${icon}" aria-hidden="true"></i></span><div class="min-w-0"><strong>${e(name)}</strong><small>${role}</small></div>${stars}</div><div class="wy-review-quote-mark" aria-hidden="true">“</div><p class="wy-review-quote">${e(body)}</p><div class="wy-review-foot">${likeButton('review',x)}</div></article>`;
+}
 function renderReviews(){
- const rows=teamOpinionRows(),grid=q('wy-reviews-grid'),summary=q('wy-rating-overview'),feature=q('wy-featured-review');if(!grid||!summary||!feature)return;
- const demo={id:'team-opinion-preview',demo:true,name:'عضو من فريق وعي يداوي',role:'نموذج توضيحي مؤقت',before:'كنت أعرف أن التدخين يضر بالصحة، لكنني لم أكن أعرف أن النيكوتين يصل إلى الدماغ خلال نحو 10 ثوانٍ.',after:'بعد إعداد الحملة، أصبحت أشرح أن النيكوتين مادة تسبب الإدمان، وأنه يصل إلى الدماغ بسرعة.',impact:'أدركت أن تبسيط المعلومة العلمية يساعد المراهق على فهم أثر التدخين واتخاذ قرار واعٍ.',body:'أدركت أن تبسيط المعلومة العلمية يساعد المراهق على فهم أثر التدخين واتخاذ قرار واعٍ.'};
- const display=rows.length?rows:[demo];featuredIndex=Math.max(0,Math.min(display.length-1,featuredIndex));
- summary.innerHTML=rows.length?`<span class="wy-review-summary-count">${rows.length} آراء منشورة لأعضاء الفريق</span>`:'<span class="wy-review-summary-count">معاينة مؤقتة لرأي عضو في الفريق</span>';
- feature.classList.remove('hidden');grid.innerHTML='';grid.classList.add('hidden');
- const slides=display.map((x,i)=>reviewMarkup(x,i)).join('');feature.innerHTML=galleryShell('team-opinions',slides,display.length,featuredIndex);
+ const rows=published('review').filter(x=>x.audience==='public'),grid=q('wy-reviews-grid'),summary=q('wy-rating-overview'),feature=q('wy-featured-review');if(!grid||!summary||!feature)return;
+ featuredIndex=Math.max(0,Math.min(Math.max(0,rows.length-1),featuredIndex));
+ summary.innerHTML=`<span class="wy-review-summary-count">${rows.length} آراء منشورة من الطلاب والمدارس</span>`;
+ feature.classList.remove('hidden');grid.classList.add('hidden');
+ if(!rows.length){feature.innerHTML=blank('ستظهر هنا آراء الطلاب والمدارس بعد مراجعتها واعتمادها.');return;}
+ const slides=rows.map((x,i)=>publicReviewMarkup(x,i)).join('');feature.innerHTML=galleryShell('public-reviews',slides,rows.length,featuredIndex);
  bindSwipeGallery(feature,i=>{featuredIndex=i;},featuredIndex,true);
 }
 function renderMemories(){
@@ -8505,7 +8548,7 @@ function renderAll(){const settings=getSettings();putText('wy-community-heading'
  renderCertificates();renderReviews();renderMemories();renderAdmin();refreshLikeDisplay();}
 function refreshLikeDisplay(){document.querySelectorAll('[data-wy-like-kind][data-wy-like-id]').forEach(el=>{const k=el.dataset.wyLikeKind+':'+el.dataset.wyLikeId;const span=el.querySelector('[data-wy-like-count]');if(span)span.textContent=String(Number(likeCounts[k]||0));});}
 async function fetchLikeCounts(){if(!supabaseClient)return;const {data,error}=await supabaseClient.from('waei_community_like_counts').select('kind,item_id,likes');if(error){likeReady=false;return;}likeReady=true;likeCounts={};for(const row of data||[])likeCounts[row.kind+':'+row.item_id]=row.likes;refreshLikeDisplay();}
-async function like(kind,id){if(!['memory','review'].includes(kind))return;const teamSource=getLocal('wa3y_team_stories_v1',[]);const source=kind==='review'?[...(Array.isArray(teamSource)?teamSource:[]),...list('review')]:list(kind);const target=(Array.isArray(source)?source:[]).find(x=>x.id===id&&x.published===true);if(!target)return;
+async function like(kind,id){if(!['memory','review'].includes(kind))return;const source=list(kind);const target=(Array.isArray(source)?source:[]).find(x=>x.id===id&&x.published===true&&(kind!=='review'||x.audience==='public'));if(!target)return;
  const key='waei_like_'+kind+'_'+id;if(localStorage.getItem(key)){showToast('سبق أن سجلت إعجابك بهذه المشاركة');return;}
  if(!supabaseClient){showToast('الإعجابات تحتاج اتصالًا بالخادم','error');return;}
  let visitor=localStorage.getItem('waei_visitor_reaction_id');if(!/^[0-9a-f-]{36}$/i.test(visitor||'')){visitor=mkId();localStorage.setItem('waei_visitor_reaction_id',visitor);}
@@ -8518,11 +8561,11 @@ function setupSettingInputs(){const s=getSettings();for(const [suffix,key] of Ob
 async function saveSettings(){if(!isAdmin())return showToast('تحتاج صلاحية الإدارة','error');const categories=txt('wy-setting-categories').split('|').map(x=>x.trim()).filter(Boolean).slice(0,12);
  const s={nav:txt('wy-setting-nav')||BASE.nav,hero:txt('wy-setting-hero')||BASE.hero,subtitle:txt('wy-setting-subtitle'),certs:txt('wy-setting-certs')||BASE.certs,certDesc:txt('wy-setting-certs-description'),reviews:txt('wy-setting-reviews')||BASE.reviews,reviewDesc:txt('wy-setting-reviews-description'),memories:txt('wy-setting-memories')||BASE.memories,memoryDesc:txt('wy-setting-memories-description'),categories,showCerts:q('wy-show-certs').checked,showReviews:q('wy-show-reviews').checked,showMemories:q('wy-show-memories').checked};
  if(await saveLocalConfirmed(WY.settings,s)){renderAll();showToast('تم حفظ إعدادات الأقسام سحابيًا ✓')}else showToast('فشل الحفظ السحابي، لم تعتمد التغييرات','error');}
-function typeLabel(type){return {certificate:'شهادة',review:'رأي عضو من الفريق',memory:'موقف من الميدان'}[type]||'';}
-function renderAdminList(type,slot){const root=q(slot);if(!root)return;const rows=ordered(list(type));root.innerHTML=rows.length?rows.map(x=>`<div class="bg-slate-50 border border-slate-200 p-3 rounded-xl space-y-2"><div class="flex items-center justify-between gap-2"><div><div class="text-sm font-black font-cairo text-slate-900">${e(x.title||typeLabel(type))}</div><div class="text-[10px] text-slate-500">${x.published?'منشور':'مخفي / مسودة'} • ترتيب ${Number(x.order||0)}</div></div><span class="wy-chip">${typeLabel(type)}</span></div><div class="flex flex-wrap gap-2"><button type="button" class="wy-btn wy-btn-ghost" onclick="waeiCommunity.edit('${type}','${shortId(x.id)}')">تعديل</button><button type="button" class="wy-btn wy-btn-ghost" onclick="waeiCommunity.visibility('${type}','${shortId(x.id)}')">${x.published?'إخفاء':'نشر'}</button><button type="button" class="wy-btn wy-btn-danger" onclick="waeiCommunity.remove('${type}','${shortId(x.id)}')">حذف</button></div></div>`).join(''):'<p class="text-xs text-slate-500 py-3">لا توجد سجلات حقيقية.</p>'}
-function renderAdmin(){if(!isAdmin())return;renderAdminList('certificate','wy-admin-certs');renderAdminList('memory','wy-admin-memories');const reviews=q('wy-admin-reviews');if(reviews)reviews.innerHTML='<div class="wy-admin-sync-note"><p>تظهر الآراء المعتمدة القديمة وتجارب أعضاء الفريق الجديدة هنا. تضاف التجارب الجديدة من نموذج تجارب الفريق، ثم تظهر تلقائياً في المعرض وقسم الفريق.</p><button type="button" class="wy-btn wy-btn-ghost" onclick="waeiTeamStories.openEdit()">إضافة تجربة عضو من الفريق</button></div>';}
+function typeLabel(type){return {certificate:'شهادة',review:'رأي طالب/مدرسة',memory:'موقف من الميدان'}[type]||'';}
+function renderAdminList(type,slot){const root=q(slot);if(!root)return;const source=list(type),rows=ordered(type==='review'?source.filter(x=>x.audience==='public'):source);root.innerHTML=rows.length?rows.map(x=>`<div class="bg-slate-50 border border-slate-200 p-3 rounded-xl space-y-2"><div class="flex items-center justify-between gap-2"><div><div class="text-sm font-black font-cairo text-slate-900">${e(x.title||typeLabel(type))}</div><div class="text-[10px] text-slate-500">${x.published?'منشور':'مخفي / مسودة'} • ترتيب ${Number(x.order||0)}</div></div><span class="wy-chip">${typeLabel(type)}</span></div><div class="flex flex-wrap gap-2"><button type="button" class="wy-btn wy-btn-ghost" onclick="waeiCommunity.edit('${type}','${shortId(x.id)}')">تعديل</button><button type="button" class="wy-btn wy-btn-ghost" onclick="waeiCommunity.visibility('${type}','${shortId(x.id)}')">${x.published?'إخفاء':'نشر'}</button><button type="button" class="wy-btn wy-btn-danger" onclick="waeiCommunity.remove('${type}','${shortId(x.id)}')">حذف</button></div></div>`).join(''):'<p class="text-xs text-slate-500 py-3">لا توجد سجلات حقيقية.</p>'}
+function renderAdmin(){if(!isAdmin())return;renderAdminList('certificate','wy-admin-certs');renderAdminList('review','wy-admin-reviews');renderAdminList('memory','wy-admin-memories');}
 async function store(type,rows){if(!isAdmin()){showToast('هذا الإجراء للمشرفين فقط','error');return false;}if(!WY[type])return false;
- const success=await saveLocalConfirmed(WY[type],rows);if(success){renderAll();showToast('تم الحفظ والتأكيد من Supabase ✓')}else showToast('تعذر تأكيد حفظ البيانات سحابيًا','error');return success;}
+ const success=await saveLocalConfirmed(WY[type],rows);if(success){renderAll();if(type==='review')window.waeiTeamStories?.renderAdmin?.();showToast('تم الحفظ والتأكيد من Supabase ✓')}else showToast('تعذر تأكيد حفظ البيانات سحابيًا','error');return success;}
 async function visibility(type,id){const rows=list(type),index=rows.findIndex(x=>x.id===id);if(index<0)return;rows[index]={...rows[index],published:!rows[index].published};await store(type,rows);}
 async function remove(type,id){if(!confirm('تأكيد حذف هذا العنصر؟ لا يمكن التراجع عن الحذف.'))return;await store(type,list(type).filter(x=>x.id!==id));}
 function openOverlay(id){const el=q(id);if(!el)return;el.hidden=false;document.body.style.overflow='hidden';const focus=el.querySelector('button,input,[contenteditable]');focus?.focus();}
@@ -8531,48 +8574,71 @@ function category(c){selectedCategory=c;renderCertificates();}
 function openCertificate(id){certItems=selectedCategory==='all'?published('certificate'):published('certificate').filter(x=>x.category===selectedCategory);certIndex=Math.max(0,certItems.findIndex(x=>x.id===id));paintCert();openOverlay('wy-certificate-overlay');}
 function paintCert(){if(!certItems.length)return;const x=certItems[certIndex];q('wy-certificate-full').innerHTML=certMarkup(x,true);putText('wy-cert-position',`${certIndex+1} / ${certItems.length}`);window.waeiV12?.certZoom(100);}
 function stepCertificate(delta){if(!certItems.length)return;certIndex=(certIndex+delta+certItems.length)%certItems.length;paintCert();}
-function feature(delta){const rows=teamOpinionRows();if(!rows.length)return;featuredIndex=(featuredIndex+delta+rows.length)%rows.length;renderReviews();}
+function feature(delta){const rows=published('review').filter(x=>x.audience==='public');if(!rows.length)return;featuredIndex=(featuredIndex+delta+rows.length)%rows.length;renderReviews();}
 function surprise(){const rows=published('memory');if(!rows.length){memoryIndex=0;renderMemories();q('wy-memory-wall')?.scrollIntoView({behavior:'smooth',block:'center'});showToast('هذه معاينة مؤقتة لطريقة عرض المواقف.');return;}memoryIndex=Math.floor(Math.random()*rows.length);renderMemories();q('wy-memory-wall')?.scrollIntoView({behavior:'smooth',block:'center'});const card=q('wy-memory-wall')?.querySelector('[data-wy-slide="'+memoryIndex+'"]');card?.classList.add('wy-memory-highlight');setTimeout(()=>card?.classList.remove('wy-memory-highlight'),900);}
 function expandMemory(id){const x=list('memory').find(x=>x.id===id);const body=q('wy-note-body-'+id);if(x&&body)body.textContent=x.body||'';}
 function chooseRating(r){guestRating=r;q('wy-guest-stars').querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('selected',i<r);b.setAttribute('aria-pressed',String(i+1===r));});window.waeiEffects?.stars(q('wy-guest-stars').children[r-1]);}
 function renderStars(){const box=q('wy-guest-stars');if(!box)return;box.innerHTML=[1,2,3,4,5].map(n=>`<button type="button" class="wy-star-select" onclick="waeiCommunity.rate(${n})" title="${n} نجوم" aria-label="تقييم ${n}" aria-pressed="false">★</button>`).join('');}
-function openSubmission(type){if(type==='review'){showToast('آراء هذا القسم مخصصة لأعضاء الفريق، وتُضاف من خلال نموذج تجارب الفريق.');return;}if(type!=='memory')return;activeGuestType='memory';q('wy-public-form').reset();putText('wy-submit-title','شارك موقفًا من الميدان');putText('wy-guest-content-label','تفاصيل الموقف');q('wy-guest-kind').value='memory';toggle('wy-guest-rating-box',false);toggle('wy-guest-media-row',true);openOverlay('wy-submission-overlay');}
-async function submitGuest(event){event.preventDefault();const type=activeGuestType,name=txt('wy-guest-name').slice(0,80),anonymous=q('wy-guest-anonymous').checked||!name,body=txt('wy-guest-body').slice(0,3000);const media=type==='memory'?validUrl(txt('wy-guest-media')):'';
- if(body.length<8)return showToast('يرجى كتابة موقف واضح من 8 أحرف على الأقل','error');if(type!=='memory')return showToast('تُضاف آراء أعضاء الفريق من نموذج التجارب المعتمد.','error');
+function openSubmission(type){
+ if(!['memory','review'].includes(type))return;
+ activeGuestType=type;q('wy-public-form').reset();guestRating=0;renderStars();
+ const isReview=type==='review';
+ putText('wy-submit-title',isReview?'شارك رأيك عن الحملة':'شارك موقفًا من الميدان');
+ putText('wy-guest-name-label',isReview?'اسم الطالب/ة أو المدرسة (اختياري)':'الاسم (اختياري)');
+ putText('wy-guest-content-label',isReview?'رأيك في الحملة':'تفاصيل الموقف');
+ q('wy-guest-body').placeholder=isReview?'ما رأيك في اللقاء أو النشاط التوعوي؟':'اكتب تفاصيل الموقف هنا...';
+ q('wy-guest-kind').value=type;
+ toggle('wy-guest-review-role-row',isReview);toggle('wy-guest-rating-box',isReview);toggle('wy-guest-media-row',!isReview);
+ q('wy-guest-review-role').value='student';
+ q('wy-guest-anonymous').checked=true;
+ openOverlay('wy-submission-overlay');
+}
+async function submitGuest(event){
+ event.preventDefault();const type=activeGuestType,name=txt('wy-guest-name').slice(0,80),anonymous=q('wy-guest-anonymous').checked||!name,body=txt('wy-guest-body').slice(0,3000);
+ const media=type==='memory'?validUrl(txt('wy-guest-media')):'';
+ if(body.length<8)return showToast(type==='review'?'يرجى كتابة رأي واضح من 8 أحرف على الأقل':'يرجى كتابة موقف واضح من 8 أحرف على الأقل','error');
+ if(type==='review'&&(!Number(guestRating)||guestRating<1||guestRating>5))return showToast('اختَر تقييمك من نجمة إلى خمس نجوم.','error');
  if(type==='memory'&&txt('wy-guest-media')&&!media)return showToast('استخدمي رابط صورة أو فيديو صحيحًا يبدأ بـ https://','error');
  if(!supabaseClient)return showToast('تعذر الاتصال بالخادم، لم يتم إرسال المشاركة','error');
- const payload={v:1,type:'memory',name,anonymous,body,media,createdAt:new Date().toISOString()};const prefix='WAEI_MEMORY_V1:';
+ const payload=type==='review'?{v:1,type:'public_review',name,anonymous,role:q('wy-guest-review-role').value==='school'?'school':'student',rating:guestRating,body,createdAt:new Date().toISOString()}:{v:1,type:'memory',name,anonymous,body,media,createdAt:new Date().toISOString()};
+ const prefix=type==='review'?'WAEI_PUBLIC_REVIEW_V1:':'WAEI_MEMORY_V1:';
  const button=q('wy-guest-submit-button');button.disabled=true;button.textContent='جارٍ إرسال المشاركة...';
- try{const {error}=await supabaseClient.from('waei_incoming_questions').insert({question:prefix+JSON.stringify(payload),category:'استفسار عام',status:'pending',answer:null,show_questioner_name:false});if(error)throw error;closeOverlay('wy-submission-overlay');showToast('وصلت مشاركتك بنجاح، وستظهر بعد المراجعة ✓');}catch(err){showToast('تعذر إرسال المشاركة: '+(err.message||'خطأ بالخادم'),'error')}finally{button.disabled=false;button.textContent='إرسال للمراجعة';}}
-function parseIncoming(row){const data=String(row.question||row.question_text||'');const type=data.startsWith('WAEI_REVIEW_V1:')?'review':data.startsWith('WAEI_MEMORY_V1:')?'memory':null;if(!type)return null;try{const p=JSON.parse(data.slice(type==='review'?15:15));if(!p||p.type!==type)return null;return {...p,id:row.id,status:row.status??(row.is_published?'published':'pending')};}catch{return null;}}
+ try{const {error}=await supabaseClient.from('waei_incoming_questions').insert({question:prefix+JSON.stringify(payload),category:'استفسار عام',status:'pending',answer:null,show_questioner_name:false});if(error)throw error;closeOverlay('wy-submission-overlay');q('wy-public-form').reset();showToast('وصلت مشاركتك بنجاح، وستظهر بعد المراجعة والاعتماد ✓');}
+ catch(err){showToast('تعذر إرسال المشاركة: '+(err.message||'خطأ بالخادم'),'error')}
+ finally{button.disabled=false;button.textContent='إرسال للمراجعة';}
+}
+function parseIncoming(row){const data=String(row.question||row.question_text||'');const entries=[['WAEI_PUBLIC_REVIEW_V1:','review','public_review'],['WAEI_REVIEW_V1:','review','review'],['WAEI_MEMORY_V1:','memory','memory']];const match=entries.find(([prefix])=>data.startsWith(prefix));if(!match)return null;try{const p=JSON.parse(data.slice(match[0].length));if(!p||p.type!==match[2])return null;return {...p,type:match[1],id:row.id,status:row.status??(row.is_published?'published':'pending')};}catch{return null;}}
 async function refreshInbox(){if(!isAdmin()||!supabaseClient){if(q('wy-admin-inbox'))q('wy-admin-inbox').textContent='الرجاء تسجيل الدخول بحساب إداري.';return;}
  const box=q('wy-admin-inbox');if(box)box.innerHTML='<p class="text-xs text-slate-500">جارٍ جلب المشاركات...</p>';
  const {data,error}=await supabaseClient.from('waei_incoming_questions').select('*').order('created_at',{ascending:false});if(error){if(box)box.textContent='فشل قراءة الوارد: '+error.message;return;}
- adminInbox=(data||[]).map(parseIncoming).filter(Boolean).filter(x=>x.status==='pending'&&x.type==='memory');renderInbox();}
-function renderInbox(){const box=q('wy-admin-inbox');if(!box)return;box.innerHTML=adminInbox.length?adminInbox.map(x=>`<article class="rounded-xl border border-slate-200 p-4 bg-slate-50 space-y-2"><div class="flex justify-between items-center"><strong class="font-cairo text-xs">${x.type==='review'?'رأي جديد':'موقف جديد'}</strong><span class="wy-chip">بانتظار الاعتماد</span></div><div class="text-xs text-slate-700">${x.anonymous?'دون اسم':e(x.name||'دون اسم')}${x.type==='review'?' • '+Number(x.rating||0)+' / 5 نجوم':''}</div><p class="whitespace-pre-wrap break-words text-xs leading-6 text-slate-800">${e(x.body||'')}</p>${x.media?`<span class="text-xs text-slate-500 break-all">رابط الوسائط: ${e(x.media)}</span>`:''}<div class="flex gap-2 flex-wrap"><button type="button" class="wy-btn wy-btn-primary" onclick="waeiCommunity.approve('${shortId(x.id)}')">اعتماد ونشر</button><button type="button" class="wy-btn wy-btn-ghost" onclick="waeiCommunity.reject('${shortId(x.id)}')">رفض المشاركة</button></div></article>`).join(''):'<p class="text-xs text-slate-500 py-3">لا توجد مشاركات جديدة تنتظر الاعتماد.</p>';}
+ adminInbox=(data||[]).map(parseIncoming).filter(Boolean).filter(x=>x.status==='pending'&&['memory','review'].includes(x.type));renderInbox();}
+function renderInbox(){const box=q('wy-admin-inbox');if(!box)return;box.innerHTML=adminInbox.length?adminInbox.map(x=>`<article class="rounded-xl border border-slate-200 p-4 bg-slate-50 space-y-2"><div class="flex justify-between items-center"><strong class="font-cairo text-xs">${x.type==='review'?'رأي طالب/مدرسة جديد':'موقف جديد من الميدان'}</strong><span class="wy-chip">بانتظار الاعتماد</span></div><div class="text-xs text-slate-700">${x.anonymous?'دون اسم':e(x.name||'دون اسم')}${x.type==='review'?' • '+(x.role==='school'?'ممثل/ة مدرسة':'طالب/ة')+' • '+Number(x.rating||0)+' / 5 نجوم':''}</div><p class="whitespace-pre-wrap break-words text-xs leading-6 text-slate-800">${e(x.body||'')}</p>${x.media?`<span class="text-xs text-slate-500 break-all">رابط الوسائط: ${e(x.media)}</span>`:''}<div class="flex gap-2 flex-wrap"><button type="button" class="wy-btn wy-btn-primary" onclick="waeiCommunity.approve('${shortId(x.id)}')">اعتماد ونشر</button><button type="button" class="wy-btn wy-btn-ghost" onclick="waeiCommunity.reject('${shortId(x.id)}')">رفض المشاركة</button></div></article>`).join(''):'<p class="text-xs text-slate-500 py-3">لا توجد مشاركات جديدة تنتظر المراجعة.</p>';}
 async function markInbox(id,status){const now=new Date().toISOString();let result=await supabaseClient.from('waei_incoming_questions').update({status,updated_at:now}).eq('id',id);if(result.error)result=await supabaseClient.from('waei_incoming_questions').update({is_published:status==='published'}).eq('id',id);return !result.error;}
-async function approve(id){if(!isAdmin())return;const x=adminInbox.find(x=>String(x.id)===id);if(!x)return;const type=x.type;if(type==='review')return showToast('لا تُنشر آراء الزوار في قسم آراء أعضاء الفريق. أضيفي الرأي من تجارب أعضاء الفريق بعد التحقق من صاحبه.','error');
- const rows=list(type),itemId='community-'+shortId(id);if(!rows.find(r=>r.id===itemId)){
-   const entry={id:itemId,title:type==='review'?(x.anonymous?'رأي أحد المشاركين':x.name||'رأي أحد المشاركين'):'ذكرى من الميدان',name:x.name||'',anonymous:x.anonymous!==false,body:x.body||'',rating:Math.max(1,Math.min(5,Number(x.rating)||5)),media:validUrl(x.media),order:rows.length+1,published:true,createdAt:new Date().toISOString()};
-   if(!await store(type,[entry,...rows]))return;
+async function approve(id){
+ if(!isAdmin())return;const x=adminInbox.find(x=>String(x.id)===id);if(!x)return;
+ const type=x.type,rows=list(type),itemId='community-'+shortId(id);
+ if(!rows.some(r=>String(r.id)===itemId)){
+  const entry=type==='review'?{id:itemId,title:x.name||'رأي من الميدان',name:x.name||'',role:x.role==='school'?'school':'student',audience:'public',anonymous:x.anonymous!==false,body:x.body||'',rating:Math.max(1,Math.min(5,Number(x.rating)||5)),order:rows.length+1,published:true,createdAt:x.createdAt||new Date().toISOString()}:{id:itemId,title:'موقف من الميدان',name:x.name||'',anonymous:x.anonymous!==false,body:x.body||'',media:validUrl(x.media),order:rows.length+1,published:true,createdAt:x.createdAt||new Date().toISOString()};
+  if(!await store(type,[entry,...rows]))return;
  }
- const ok=await markInbox(id,'published');if(ok){adminInbox=adminInbox.filter(x=>String(x.id)!==id);renderInbox();showToast('تم اعتماد المشاركة ونشرها ✓')}else showToast('تم نشر المشاركة لكن تعذر تحديث حالة الوارد؛ راجعي صندوق المراجعة','error');}
+ const ok=await markInbox(id,'published');if(ok){adminInbox=adminInbox.filter(x=>String(x.id)!==id);renderInbox();showToast(type==='review'?'تم اعتماد رأي الطالب/المدرسة ونشره ✓':'تم اعتماد الموقف ونشره ✓')}else showToast('تم حفظ المشاركة لكن تعذر تحديث حالة الوارد؛ راجعي صندوق المراجعة','error');
+}
 async function reject(id){if(!isAdmin())return;if(!confirm('رفض هذه المشاركة وإخفاؤها من صندوق المراجعة؟'))return;const ok=await markInbox(id,'hidden');if(ok){adminInbox=adminInbox.filter(x=>String(x.id)!==id);renderInbox();showToast('تم رفض المشاركة')}else showToast('لم يؤكد الخادم تغيير حالة المشاركة','error');}
 function edit(type,id=''){if(!isAdmin())return;const record=list(type).find(x=>x.id===id)||{};
  q('wy-editor-kind').value=type;q('wy-editor-id').value=record.id||'';
  putText('wy-editor-title',(record.id?'تعديل ':'إضافة ')+typeLabel(type));
- q('wy-edit-title').value=record.title||'';q('wy-edit-heading').value=record.heading||'شهادة شكر وتقدير';q('wy-edit-rich').innerHTML=sanitizeRich(record.rich||'');q('wy-edit-body').value=record.body||'';
+ q('wy-edit-title').value=type==='review'?(record.name||record.title||''):(record.title||'');q('wy-edit-heading').value=record.heading||'شهادة شكر وتقدير';q('wy-edit-review-role').value=record.role==='school'?'school':'student';q('wy-edit-rich').innerHTML=sanitizeRich(record.rich||'');q('wy-edit-body').value=record.body||'';
  q('wy-edit-order').value=record.order??(list(type).length+1);q('wy-edit-published').checked=record.published===true;
  q('wy-edit-date').value=record.date||'';q('wy-edit-number').value=record.number||'';q('wy-edit-signature').value=record.signature||'';
  q('wy-edit-cert-mode').value=record.mode==='image'?'image':'electronic';q('wy-edit-template').value=record.template||'formal';q('wy-edit-accent').value=(record.accent==='gray'||record.accent==='slate'||record.accent==='navy')?'gray':'crimson';q('wy-edit-rating').value=record.rating||5;
  q('wy-edit-media').value=record.media||'';q('wy-edit-upload').value='';q('wy-editor-preview').classList.add('hidden');
  const cats=getSettings().categories||[];q('wy-edit-category').innerHTML=[...new Set([record.category,...cats].filter(Boolean))].map(c=>`<option value="${e(c)}">${e(c)}</option>`).join('');if(record.category)q('wy-edit-category').value=record.category;
- toggle('wy-cert-fields',type==='certificate');toggle('wy-edit-plain-row',type!=='certificate');toggle('wy-edit-rating-row',type==='review');toggle('wy-editor-category-row',type==='certificate');
+ toggle('wy-cert-fields',type==='certificate');toggle('wy-edit-plain-row',type!=='certificate');toggle('wy-edit-rating-row',type==='review');toggle('wy-edit-review-role-row',type==='review');toggle('wy-editor-category-row',type==='certificate');
  openOverlay('wy-editor-overlay');}
 function format(cmd,value){q('wy-edit-rich').focus();document.execCommand(cmd,false,value||null);}
 function captureEditor(){const type=txt('wy-editor-kind'),id=txt('wy-editor-id'),title=txt('wy-edit-title');const row={id:id||mkId(),title,order:Math.max(0,Number(q('wy-edit-order').value)||0),published:q('wy-edit-published').checked,media:validUrl(txt('wy-edit-media')),createdAt:new Date().toISOString()};
  if(type==='certificate')Object.assign(row,{mode:q('wy-edit-cert-mode').value==='image'?'image':'electronic',heading:txt('wy-edit-heading'),rich:sanitizeRich(q('wy-edit-rich').innerHTML),category:q('wy-edit-category').value||'',template:q('wy-edit-template').value,accent:q('wy-edit-accent').value,date:txt('wy-edit-date'),number:txt('wy-edit-number'),signature:txt('wy-edit-signature')});
- else Object.assign(row,{body:txt('wy-edit-body'),name:type==='review'?title:'فريق وعي يداوي',anonymous:type==='review'&&!title,rating:type==='review'?Number(q('wy-edit-rating').value):null});
+ else Object.assign(row,{body:txt('wy-edit-body'),name:type==='review'?title:'فريق وعي يداوي',role:type==='review'?(id&&list('review').find(x=>x.id===id)?.audience!=='public'?(list('review').find(x=>x.id===id)?.role||'عضو من فريق وعي يداوي'):(q('wy-edit-review-role').value==='school'?'school':'student')):undefined,audience:type==='review'?(id?(list('review').find(x=>x.id===id)?.audience==='public'?'public':'team'):'public'):undefined,anonymous:type==='review'&&!title,rating:type==='review'?Number(q('wy-edit-rating').value):null});
  return {type,row};}
 function previewEditor(){const {type,row}=captureEditor();const box=q('wy-editor-preview');if(type!=='certificate'){box.innerHTML='<p class="text-xs text-slate-500">المعاينة الحية للشهادات؛ الآراء والمواقف تظهران مباشرة بعد الحفظ.</p>';}else{box.innerHTML=certMarkup(row,true)}box.classList.remove('hidden');box.scrollIntoView({block:'nearest',behavior:'smooth'});}
 async function saveEditor(){if(!isAdmin())return;const {type,row}=captureEditor();if(!WY[type])return;if(!row.title){showToast('اكتبي عنوانًا للبطاقة','error');return;}
@@ -8613,7 +8679,7 @@ const ordered=arr=>[...arr].sort((a,b)=>(Number(a.order)||999)-(Number(b.order)|
 const published=()=>{
  const teamRows=ordered(all().filter(row=>row.published===true));
  const legacy=getLocal(REVIEWS_KEY,[]);
- const legacyRows=Array.isArray(legacy)?legacy.filter(row=>row&&row.published===true).map(row=>({...row,impact:cleanText(row.impact||row.body||row.review||row.text||row.comment,420),source:'team-review'})):[];
+ const legacyRows=Array.isArray(legacy)?legacy.filter(row=>row&&row.published===true&&row.audience!=='public').map(row=>({...row,impact:cleanText(row.impact||row.body||row.review||row.text||row.comment,420),source:'team-review'})):[];
  const ids=new Set(teamRows.map(row=>String(row.id||'')));
  return ordered([...teamRows,...legacyRows.filter(row=>!ids.has(String(row.id||'')))]);
 };
@@ -8635,9 +8701,14 @@ function render(){
  if(!root||!nav)return;
  renderSettings();
  const rows=published();
- const demoRows=[{id:'team-opinion-preview',demo:true,name:'عضو من فريق وعي يداوي',role:'نموذج توضيحي مؤقت',before:'كنت أعرف أن التدخين يضر بالصحة، لكنني لم أكن أعرف أن النيكوتين يصل إلى الدماغ خلال نحو 10 ثوانٍ.',after:'بعد إعداد الحملة، أصبحت أشرح أن النيكوتين مادة تسبب الإدمان، وأنه يصل إلى الدماغ بسرعة.',impact:'أدركت أن تبسيط المعلومة العلمية يساعد المراهق على فهم أثر التدخين واتخاذ قرار واعٍ.'}];
- const displayRows=rows.length?rows:demoRows;
- if(count){count.hidden=false;count.textContent=rows.length?'تجارب منشورة: '+rows.length:'نموذج توضيحي مؤقت';}
+ if(!rows.length){
+  if(count){count.hidden=false;count.textContent='لا توجد تجارب منشورة بعد';}
+  root.classList.remove('wy-team-story-stack');root.style.height='auto';root.style.width='100%';root.style.maxWidth='100%';
+  root.innerHTML='<div class="wy-community-card p-6 text-center text-xs font-cairo text-slate-500"><i class="fa-regular fa-comments text-2xl text-slate-300 block mb-2"></i>ستظهر هنا تجارب أعضاء الفريق الحقيقية بعد مراجعتها واعتمادها.</div>';
+  nav.classList.add('hidden');$('wy-team-story-dots').innerHTML='';$('wy-team-progress-fill').style.width='0%';return;
+ }
+ const displayRows=rows;
+ if(count){count.hidden=false;count.textContent='تجارب منشورة: '+rows.length;}
  active=(active+displayRows.length)%displayRows.length;
  root.classList.add('wy-team-story-stack');
  root.innerHTML=displayRows.map((x,i)=>{
@@ -8645,7 +8716,7 @@ function render(){
   const letter=String(name).slice(0,1)||'و';const color=palette(x.accent);
   const journey=(x.before||x.after)?`<div class="wy-team-journey"><section class="wy-team-before"><div class="wy-team-stage-tag"><span class="wy-team-stage-icon" aria-hidden="true"><i class="fa-solid fa-seedling"></i></span><span><strong class="block font-cairo text-sm">قبل الحملة</strong><small class="font-plex">البداية والتوقعات</small></span></div><p class="wy-team-text">${esc(x.before||'')}</p></section><div class="wy-team-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-left"></i></div><section class="wy-team-after"><div class="wy-team-stage-tag"><span class="wy-team-stage-icon" aria-hidden="true"><i class="fa-solid fa-hand-holding-heart"></i></span><span><strong class="block font-cairo text-sm">بعد الحملة</strong><small class="font-plex">ما تعلّمته من التجربة</small></span></div><p class="wy-team-text">${esc(x.after||'')}</p></section></div>`:'';
   const reflection=x.impact||x.body||x.review||'';
-  return `<article class="wy-team-feature ${demo?'wy-team-demo':''}" data-accent="${color}" data-wy-team-slide="${i}" aria-label="تجربة ${esc(name)}"><div class="wy-team-feature-head"><div class="flex items-center gap-3 min-w-0"><img class="wy-team-avatar-art" src="assets/depth/team-3d.webp?v=40.2" alt="" loading="lazy"><div class="min-w-0"><h4 class="font-cairo font-black text-slate-900 text-lg sm:text-xl break-words">${esc(name)}</h4><p class="text-xs text-slate-500 font-plex mt-1 break-words">${esc(x.role||'عضو في فريق الحملة')}</p></div></div><span class="wy-team-verified-tag"><i class="fa-regular fa-comment-dots ml-1"></i>${demo?'نموذج توضيحي مؤقت':'رأي من تجربة الفريق'}</span></div>${journey}${reflection?`<div class="wy-team-impact"><i class="fa-solid fa-quote-right" aria-hidden="true"></i><div><span class="block text-[11px] font-black font-cairo text-crimson mb-1">${x.source==='team-review'?'رأي عضو الفريق':'أثر التجربة'}</span><p class="text-sm sm:text-base text-slate-700 leading-8 whitespace-pre-wrap break-words">${esc(reflection)}</p></div></div>`:''}${demo?'<p class="wy-team-demo-note">هذا مثال لتوضيح التصميم، وليس رأياً حقيقياً من عضو محدد.</p>':''}</article>`;
+  return `<article class="wy-team-feature ${demo?'wy-team-demo':''}" data-accent="${color}" data-wy-team-slide="${i}" aria-label="تجربة ${esc(name)}"><div class="wy-team-feature-head"><div class="flex items-center gap-3 min-w-0"><span class="wy-team-avatar-icon" aria-hidden="true"><i class="fa-solid fa-user-doctor"></i></span><div class="min-w-0"><h4 class="font-cairo font-black text-slate-900 text-lg sm:text-xl break-words">${esc(name)}</h4><p class="text-xs text-slate-500 font-plex mt-1 break-words">${esc(x.role||'عضو في فريق الحملة')}</p></div></div><span class="wy-team-verified-tag"><i class="fa-regular fa-comment-dots ml-1"></i>${demo?'نموذج توضيحي مؤقت':'رأي من تجربة الفريق'}</span></div>${journey}${reflection?`<div class="wy-team-impact"><i class="fa-solid fa-quote-right" aria-hidden="true"></i><div><span class="block text-[11px] font-black font-cairo text-crimson mb-1">${x.source==='team-review'?'رأي عضو الفريق':'أثر التجربة'}</span><p class="text-sm sm:text-base text-slate-700 leading-8 whitespace-pre-wrap break-words">${esc(reflection)}</p></div></div>`:''}${demo?'<p class="wy-team-demo-note">هذا مثال لتوضيح التصميم، وليس رأياً حقيقياً من عضو محدد.</p>':''}</article>`;
  }).join('');
  const cards=[...root.querySelectorAll('[data-wy-team-slide]')];
  const maxHeight=Math.max(300,...cards.map(card=>card.offsetHeight||0));root.style.height=maxHeight+'px';root.style.width='100%';root.style.maxWidth='100%';root.style.boxSizing='border-box';root.style.overflow='hidden';
@@ -8727,8 +8798,11 @@ async function reject(id){if(!staff())return;const x=inbox.find(item=>safeId(ite
  if(await mark(x.id,'hidden')){inbox=inbox.filter(item=>item.id!==x.id);renderInbox();showToast('تم رفض التجربة');}
  else showToast('تعذر حفظ قرار الرفض على الخادم','error');
 }
-function renderAdmin(){if(!staff())return;const box=$('wy-team-admin-list');if(!box)return;const rows=ordered(all());
- box.innerHTML=rows.length?rows.map((x,i)=>`<article class="wy-team-admin-item" data-accent="${palette(x.accent)}"><div class="flex items-center justify-between gap-3"><div><h5 class="font-cairo font-black text-slate-900 text-sm">${esc(x.name||'تجربة فريق')}</h5><p class="text-xs text-slate-500">${esc(x.role||'عضو فريق')} • ${x.published?'منشورة':'مخفية'}</p></div><i class="fa-regular fa-message text-crimson" aria-hidden="true"></i></div><p class="text-xs text-slate-600 break-words line-clamp-2">${esc(x.after)}</p><div class="flex flex-wrap gap-1.5"><button type="button" class="wy-btn wy-btn-ghost" onclick="waeiTeamStories.openEdit('${safeId(x.id)}')">تعديل</button><button type="button" class="wy-btn wy-btn-ghost" onclick="waeiTeamStories.togglePublish('${safeId(x.id)}')">${x.published?'إخفاء':'نشر'}</button><button type="button" class="wy-btn wy-btn-ghost" ${i===0?'disabled aria-disabled="true"':''} onclick="waeiTeamStories.move('${safeId(x.id)}',-1)" aria-label="نقل تجربة ${esc(x.name)} للأعلى"><i class="fa-solid fa-arrow-up"></i> للأعلى</button><button type="button" class="wy-btn wy-btn-ghost" ${i===rows.length-1?'disabled aria-disabled="true"':''} onclick="waeiTeamStories.move('${safeId(x.id)}',1)" aria-label="نقل تجربة ${esc(x.name)} للأسفل"><i class="fa-solid fa-arrow-down"></i> للأسفل</button><button type="button" class="wy-btn wy-btn-danger" onclick="waeiTeamStories.remove('${safeId(x.id)}')">حذف</button></div></article>`).join(''):'<p class="text-xs text-slate-500 py-3">لا توجد تجارب محفوظة حتى الآن.</p>';
+function renderAdmin(){if(!staff())return;const box=$('wy-team-admin-list');if(!box)return;
+ const teamRows=all().map(x=>({...x,_legacyTeam:false}));
+ const legacy=getLocal(REVIEWS_KEY,[]),legacyRows=Array.isArray(legacy)?legacy.filter(x=>x&&x.audience!=='public'&&!teamRows.some(t=>String(t.id)===String(x.id))).map(x=>({...x,_legacyTeam:true,after:x.impact||x.body||x.review||x.text||x.comment||''})):[];
+ const rows=ordered([...teamRows,...legacyRows]);
+ box.innerHTML=rows.length?rows.map((x,i)=>x._legacyTeam?`<article class="wy-team-admin-item"><div class="flex items-center justify-between gap-3"><div><h5 class="font-cairo font-black text-slate-900 text-sm">${esc(x.name||x.title||'عضو من الفريق')}</h5><p class="text-xs text-slate-500">رأي قديم محفوظ • ${x.published?'منشور':'مخفي'}</p></div><i class="fa-regular fa-message text-crimson" aria-hidden="true"></i></div><p class="text-xs text-slate-600 break-words line-clamp-2">${esc(x.after)}</p><div class="flex flex-wrap gap-1.5"><button type="button" class="wy-btn wy-btn-ghost" onclick="waeiCommunity.edit('review','${safeId(x.id)}')">تعديل</button><button type="button" class="wy-btn wy-btn-ghost" onclick="waeiCommunity.visibility('review','${safeId(x.id)}')">${x.published?'إخفاء':'نشر'}</button><button type="button" class="wy-btn wy-btn-danger" onclick="waeiCommunity.remove('review','${safeId(x.id)}')">حذف</button></div></article>`:`<article class="wy-team-admin-item" data-accent="${palette(x.accent)}"><div class="flex items-center justify-between gap-3"><div><h5 class="font-cairo font-black text-slate-900 text-sm">${esc(x.name||'تجربة فريق')}</h5><p class="text-xs text-slate-500">${esc(x.role||'عضو فريق')} • ${x.published?'منشورة':'مخفية'}</p></div><i class="fa-regular fa-message text-crimson" aria-hidden="true"></i></div><p class="text-xs text-slate-600 break-words line-clamp-2">${esc(x.after)}</p><div class="flex flex-wrap gap-1.5"><button type="button" class="wy-btn wy-btn-ghost" onclick="waeiTeamStories.openEdit('${safeId(x.id)}')">تعديل</button><button type="button" class="wy-btn wy-btn-ghost" onclick="waeiTeamStories.togglePublish('${safeId(x.id)}')">${x.published?'إخفاء':'نشر'}</button><button type="button" class="wy-btn wy-btn-ghost" ${i===0?'disabled aria-disabled="true"':''} onclick="waeiTeamStories.move('${safeId(x.id)}',-1)" aria-label="نقل تجربة ${esc(x.name)} للأعلى"><i class="fa-solid fa-arrow-up"></i> للأعلى</button><button type="button" class="wy-btn wy-btn-ghost" ${i===rows.length-1?'disabled aria-disabled="true"':''} onclick="waeiTeamStories.move('${safeId(x.id)}',1)" aria-label="نقل تجربة ${esc(x.name)} للأسفل"><i class="fa-solid fa-arrow-down"></i> للأسفل</button><button type="button" class="wy-btn wy-btn-danger" onclick="waeiTeamStories.remove('${safeId(x.id)}')">حذف</button></div></article>`).join(''):'<p class="text-xs text-slate-500 py-3">لا توجد تجارب محفوظة حتى الآن.</p>';
 }
 async function move(id,delta){if(!staff())return;
  const rows=ordered(all()),from=rows.findIndex(x=>safeId(x.id)===id),to=from+(Number(delta)||0);
@@ -8785,7 +8859,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
     </script>
     <!-- Stable non-content effects assets; keep these unchanged during future content edits. -->
-    <script src="./waei-live-effects.js?v=40.8"></script>
+    <script src="./waei-live-effects.js?v=40.9"></script>
 <dialog id="wy14-editor" class="wy14-editor" aria-labelledby="wy14-editor-title"><div id="wy14-editor-content"></div></dialog>
 
 <script>
@@ -8879,7 +8953,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script src="./waei-v36.js?v=40.0"></script>
 <script src="./waei-v37.js?v=40.0"></script>
 <script src="./waei-v38.js?v=40.0"></script>
-<script src="./waei-v40.js?v=40.8"></script>
+<script src="./waei-v40.js?v=40.9"></script>
 
 
 </body>
