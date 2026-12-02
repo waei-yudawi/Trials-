@@ -7,7 +7,7 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">  
     <meta http-equiv="Pragma" content="no-cache">  
     <meta http-equiv="Expires" content="0">
-    <meta name="waei-release" content="40.9">
+    <meta name="waei-release" content="40.11">
     <!-- V22: stable shell; cloud-confirmed content only on first visit. No blocking loading screen. -->
     <style id="wy17-first-paint">
       .hidden{display:none!important}
@@ -548,7 +548,7 @@
         @media(max-width:680px){.wy-team-journey{grid-template-columns:1fr;padding:.9rem;gap:.75rem}.wy-team-arrow{transform:rotate(-90deg)}.wy-team-feature-head{padding:1rem}.wy-team-before,.wy-team-after{padding:1.15rem}.wy-team-impact{margin:0 .9rem .9rem}.wy-team-member-picker{width:100%}}
         @media(prefers-reduced-motion:reduce){.wy-team-feature{animation:none}#wy-team-progress-fill,.wy-team-member-tab{transition:none}}
     </style>
-    <link rel="stylesheet" href="./waei-interface.css?v=40.9">
+    <link rel="stylesheet" href="./waei-interface.css?v=40.11">
 </head>  
 <body class="min-h-screen flex flex-col justify-between selection:bg-crimson selection:text-white">  
   
@@ -8392,7 +8392,7 @@
 'use strict';
 const WY={certificate:'wa3y_certificates_v1',review:'wa3y_reviews_v1',memory:'wa3y_memories_v1',settings:'wa3y_community_settings_v1'};
 const BASE={nav:'شكر وتقدير وآراء الطلاب والمدارس',hero:'أثر نعتزّ به',subtitle:'شكراً لكل من ساهم في نشر رسالة الحملة.',certs:'شهادات الشكر والتقدير',certDesc:'شهادات تقدير لكل من ساهم في الحملة.',reviews:'آراء الطلاب والمدارس',reviewDesc:'انطباعات الطلاب والمدارس عن اللقاءات والأنشطة التوعوية التي نفذها فريق وعي يداوي.',memories:'مواقف من الميدان',memoryDesc:'لحظات ومواقف من أنشطة الحملة نحتفظ بها.',categories:['شكر للمدارس','شكر للمتطوعين','شكر للقائمين'],showCerts:true,showReviews:true,showMemories:true};
-const PREVIEW={};let selectedCategory='all',featuredIndex=0,certIndex=0,memoryIndex=0,certItems=[],guestRating=0,likeCounts={},likeReady=false,adminInbox=[],activeGuestType='memory';
+const PREVIEW={certificate:{id:'demo-certificate',title:'شهادة شكر افتراضية',heading:'شهادة شكر وتقدير — نموذج افتراضي',rich:'<p>تتقدم حملة وعي يداوي بالشكر والتقدير إلى فريق النشاط المدرسي على مساهمته في نشر الوعي بأضرار التدخين.</p><p>نموذج للمعاينة فقط، وليس شهادة صادرة فعلياً.</p>',template:'modern'},review:{id:'demo-review',demo:true,audience:'public',role:'student',name:'طالب افتراضي — نموذج للمعاينة',body:'ساعدتني رحلة النيكوتين على فهم سبب صعوبة الإقلاع، وتعلمت كيف أرفض السيجارة عندما يعرضها عليّ صديق.',rating:5}};let selectedCategory='all',featuredIndex=0,certIndex=0,memoryIndex=0,certItems=[],guestRating=0,likeCounts={},likeReady=false,adminInbox=[],activeGuestType='memory';
 const q=id=>document.getElementById(id);const e=value=>escapeHtml(value);const isAdmin=()=>['owner','super_admin'].includes(window.currentUserRole);
 const getSettings=()=>{const raw=getLocal(WY.settings,{});const s={...BASE,...(raw&&typeof raw==='object'?raw:{})};const aliases={'شكر وتقدير وآراء التجربة':BASE.nav,'شكر وتقدير وآراء أعضاء الفريق':BASE.nav,'بصمات تستحق التقدير':BASE.hero,'شهادة شكر وتقدير':BASE.certs,'أصوات من تجربتنا':BASE.reviews,'آراء أعضاء الفريق':BASE.reviews,'يشارك أعضاء الفريق ما تعلّموه من إعداد الحملة وتنفيذها.':BASE.reviewDesc,'نستمع لآرائكم ونسعد بملاحظاتكم.':BASE.reviewDesc,'ذكريات ومواقف من الحملة':BASE.memories,'المواقف الطريفة':BASE.memories,'مواقف جميلة تستحق أن نتذكرها معًا.':BASE.memoryDesc,'رسائل امتنان لمن كان لهم أثر في رحلتنا.':BASE.certDesc,'لكل من ساهم في وصول رسالتنا، كل الشكر والامتنان.':BASE.subtitle};for(const k of Object.keys(s))if(typeof s[k]==='string'&&Object.prototype.hasOwnProperty.call(aliases,s[k]))s[k]=aliases[s[k]];return s;};
 const list=type=>{const rows=getLocal(WY[type],[]);return Array.isArray(rows)?rows:[];};
@@ -8501,7 +8501,7 @@ function reviewMarkup(x,i=0){
 }
 function renderCertificates(){
  const section=q('wy-certificates-grid'),tabs=q('wy-cert-category-tabs');if(!section||!tabs)return;
- const rows=published('certificate'),settings=getSettings();const validCats=(settings.categories||[]).filter(c=>rows.some(x=>x.category===c));
+ const rows=published('certificate'),settings=getSettings();if(!rows.length)rows.push(PREVIEW.certificate);const validCats=(settings.categories||[]).filter(c=>rows.some(x=>x.category===c));
  if(selectedCategory!=='all'&&!validCats.includes(selectedCategory))selectedCategory='all';
  tabs.innerHTML=validCats.length>1?['all',...validCats].map(c=>`<button type="button" class="wy-btn ${selectedCategory===c?'wy-btn-primary':'wy-btn-ghost'}" data-wy-category="${e(c)}" onclick="waeiCommunity.category(this.dataset.wyCategory)">${c==='all'?'كل الشهادات':e(c)}</button>`).join(''):'';
  const chosen=selectedCategory==='all'?rows:rows.filter(x=>x.category===selectedCategory);certItems=chosen;
@@ -8518,12 +8518,12 @@ function publicReviewMarkup(x,i=0){
  const rating=Math.max(0,Math.min(5,Number(x.rating)||0));
  const stars=rating?`<span class="wy-public-review-stars" aria-label="التقييم ${rating} من 5">${'★'.repeat(rating)}<small>${rating}/5</small></span>`:'';
  const icon=x.role==='school'?'fa-school':'fa-user-graduate';
- return `<article class="wy-review-card wy-3d-slide wy-public-review-card" data-wy-slide="${i}"><div class="wy-review-member"><span class="wy-public-review-icon"><i class="fa-solid ${icon}" aria-hidden="true"></i></span><div class="min-w-0"><strong>${e(name)}</strong><small>${role}</small></div>${stars}</div><div class="wy-review-quote-mark" aria-hidden="true">“</div><p class="wy-review-quote">${e(body)}</p><div class="wy-review-foot">${likeButton('review',x)}</div></article>`;
+ return `<article class="wy-review-card wy-3d-slide wy-public-review-card" data-wy-slide="${i}"><div class="wy-review-member"><span class="wy-public-review-icon"><i class="fa-solid ${icon}" aria-hidden="true"></i></span><div class="min-w-0"><strong>${e(name)}</strong><small>${role}</small></div>${stars}</div><div class="wy-review-quote-mark" aria-hidden="true">“</div><p class="wy-review-quote">${e(body)}</p><div class="wy-review-foot">${x.demo?'نموذج افتراضي للمعاينة فقط':likeButton('review',x)}</div></article>`;
 }
 function renderReviews(){
  const rows=published('review').filter(x=>x.audience==='public'),grid=q('wy-reviews-grid'),summary=q('wy-rating-overview'),feature=q('wy-featured-review');if(!grid||!summary||!feature)return;
- featuredIndex=Math.max(0,Math.min(Math.max(0,rows.length-1),featuredIndex));
- summary.innerHTML=`<span class="wy-review-summary-count">${rows.length} آراء منشورة من الطلاب والمدارس</span>`;
+ const realCount=rows.length;if(!realCount)rows.push(PREVIEW.review);featuredIndex=Math.max(0,Math.min(Math.max(0,rows.length-1),featuredIndex));
+ summary.innerHTML=`<span class="wy-review-summary-count">${realCount} آراء منشورة من الطلاب والمدارس</span>`;
  feature.classList.remove('hidden');grid.classList.add('hidden');
  if(!rows.length){feature.innerHTML=blank('ستظهر هنا آراء الطلاب والمدارس بعد مراجعتها واعتمادها.');return;}
  const slides=rows.map((x,i)=>publicReviewMarkup(x,i)).join('');feature.innerHTML=galleryShell('public-reviews',slides,rows.length,featuredIndex);
@@ -8531,8 +8531,8 @@ function renderReviews(){
 }
 function renderMemories(){
  const wall=q('wy-memory-wall');if(!wall)return;const rows=published('memory');
- const demo={id:'field-moment-preview',demo:true,title:'نقاش حول التدخين السلبي',body:'يمكن أن يتناول هذا الموقف نقاشاً مع الطلاب حول الفرق بين التدخين المباشر والتدخين السلبي، وكيف قد يؤثر دخان الآخرين في أفراد الأسرة والأصدقاء.'};
- const display=rows.length?rows:[demo];memoryIndex=Math.max(0,Math.min(display.length-1,memoryIndex));
+ const demo={id:'field-moment-preview',demo:true,title:'نقاش حول التدخين السلبي',body:'موقف افتراضي: سأل طالب إن كان دخان الآخرين يؤثر عليه رغم أنه لا يدخن. ناقش الفريق معه مفهوم التدخين السلبي وكيف يحمي نفسه وأسرته.'};
+ const display=rows.length?rows:[demo,{id:"demo-field-2",demo:true,title:"ضغط الأصدقاء",body:"موقف افتراضي: عرض صديق سيجارة على طالب أثناء الاستراحة، فرفضها الطالب بهدوء واقترح ممارسة نشاط رياضي مع أصدقائه."}];memoryIndex=Math.max(0,Math.min(display.length-1,memoryIndex));
  const slides=display.map((x,i)=>{
   const text=String(x.body||''),limit=250,long=!x.demo&&text.length>limit;
   const tag=x.demo?'نموذج توضيحي مؤقت — ليس موقفاً موثقاً':'موقف من الميدان';
@@ -8571,7 +8571,7 @@ async function remove(type,id){if(!confirm('تأكيد حذف هذا العنص�
 function openOverlay(id){const el=q(id);if(!el)return;el.hidden=false;document.body.style.overflow='hidden';const focus=el.querySelector('button,input,[contenteditable]');focus?.focus();}
 function closeOverlay(id){const el=q(id);if(el)el.hidden=true;if(!['wy-certificate-overlay','wy-submission-overlay','wy-editor-overlay'].some(x=>q(x)&&!q(x).hidden))document.body.style.overflow='';}
 function category(c){selectedCategory=c;renderCertificates();}
-function openCertificate(id){certItems=selectedCategory==='all'?published('certificate'):published('certificate').filter(x=>x.category===selectedCategory);certIndex=Math.max(0,certItems.findIndex(x=>x.id===id));paintCert();openOverlay('wy-certificate-overlay');}
+function openCertificate(id){certItems=selectedCategory==='all'?published('certificate'):published('certificate').filter(x=>x.category===selectedCategory);if(!certItems.length)certItems=[PREVIEW.certificate];certIndex=Math.max(0,certItems.findIndex(x=>x.id===id));paintCert();openOverlay('wy-certificate-overlay');}
 function paintCert(){if(!certItems.length)return;const x=certItems[certIndex];q('wy-certificate-full').innerHTML=certMarkup(x,true);putText('wy-cert-position',`${certIndex+1} / ${certItems.length}`);window.waeiV12?.certZoom(100);}
 function stepCertificate(delta){if(!certItems.length)return;certIndex=(certIndex+delta+certItems.length)%certItems.length;paintCert();}
 function feature(delta){const rows=published('review').filter(x=>x.audience==='public');if(!rows.length)return;featuredIndex=(featuredIndex+delta+rows.length)%rows.length;renderReviews();}
@@ -8859,7 +8859,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
     </script>
     <!-- Stable non-content effects assets; keep these unchanged during future content edits. -->
-    <script src="./waei-live-effects.js?v=40.9"></script>
+    <script src="./waei-live-effects.js?v=40.11"></script>
 <dialog id="wy14-editor" class="wy14-editor" aria-labelledby="wy14-editor-title"><div id="wy14-editor-content"></div></dialog>
 
 <script>
@@ -8953,7 +8953,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script src="./waei-v36.js?v=40.0"></script>
 <script src="./waei-v37.js?v=40.0"></script>
 <script src="./waei-v38.js?v=40.0"></script>
-<script src="./waei-v40.js?v=40.9"></script>
+<script src="./waei-v40.js?v=40.11"></script>
 
 
 </body>
