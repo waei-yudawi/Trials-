@@ -1,0 +1,27 @@
+Waei Yudawi V40.21
+
+Performance improvement
+- Replaced the Tailwind CDN browser-side compiler with a locally precompiled Tailwind stylesheet. This removes runtime utility compilation and one large external script dependency.
+- Kept Font Awesome and web fonts deferred, and Supabase SDK asynchronous.
+- Kept the V40.20 throttled refresh policy: no full public CMS refresh on each tab focus/restore; realtime updates remain, with a 5-minute fallback refresh.
+- Visitor analytics are batched and delayed rather than written on each navigation/focus.
+- Version tokens are consistent at 40.21.
+
+Functional repairs and preserved features
+- Restored the missing after-quitting recovery panel and its buttons; recovery organ details support horizontal swipe and keyboard navigation.
+- Restored and tested the vape lab route from the direct-smoking type selector; all four vape lab tabs render.
+- Preserved the original interactive refusal challenge and withdrawal tab.
+- Preserved all 10 main screens, the anatomy/body explorer, research, calculator, literature, team field, community, nicotine journey, and existing simulators.
+
+Visual updates
+- Eight transparent 3D Adam illustrations are used for short-term effects in responsive 3D-glass cards.
+- The definition card uses the existing realistic lungs render with layered rising smoke animation.
+- Certificates have a red-and-gold treatment.
+- Public demo/sample certificate, review, and memory placeholders are filtered out.
+
+Validation
+- Node syntax checks passed for the main bundle and inline scripts.
+- CSS parser checks passed.
+- Local HTML/CSS/JS asset references passed.
+- Chromium interaction test passed for all 10 screen switches without document reload, direct-smoking gallery, vape lab route and tabs, recovery panel and organ swipe, 8 short-term images, and withdrawal panel.
+- This is a local package and has not been published to GitHub Pages. Production Supabase/CDN behavior must still be checked on staging after upload.
