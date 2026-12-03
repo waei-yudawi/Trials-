@@ -2470,3 +2470,36 @@ body.wy8-no-motion .wy41-farewell-character>img,body.wy8-no-motion .wy41-farewel
  .wy41-speech{position:absolute;left:8px;right:auto;bottom:170px;width:clamp(145px,22vw,175px);max-width:none;margin:0;padding:9px 11px;font-size:clamp(10px,1.35vw,12px);text-align:center;}
  .wy41-speech:before{left:20px;right:auto;top:auto;bottom:-8px;border-top:8px solid #92202a;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:0;}
 }
+
+/* V40.33: full device frame, visible heat cycle and viewport-scale reactions. */
+#wy8-lab-stage{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible;}
+#wy8-lab-stage .wy41-vape-stage{width:min(100%,520px);max-width:520px;flex:0 1 520px;aspect-ratio:1/1;overflow:hidden;}
+#wy8-lab-stage .wy41-vape-cutaway{transform:rotate(-10deg) scale(.91);filter:none;}
+#wy8-lab-stage .wy41-hotspot{left:60%;min-height:36px;transform:translateY(-50%);}
+#wy8-lab-stage .wy41-hotspot.is-active,#wy8-lab-stage .wy41-hotspot:hover,#wy8-lab-stage .wy41-hotspot:focus-visible{transform:translateY(-50%) scale(1.025);}
+#wy8-lab-stage .wy41-tip{top:16%;}#wy8-lab-stage .wy41-liquid{top:41%;}#wy8-lab-stage .wy41-heat{top:55%;}#wy8-lab-stage .wy41-battery{top:75%;}
+#wy8-lab-stage .wy41-hotspot:before{width:clamp(14px,6vw,38px);}
+.wy44-coil,.wy44-vapor{position:absolute;pointer-events:none;opacity:0;z-index:1;}
+.wy44-coil{left:36%;top:49%;width:24%;height:14%;border-radius:35%;background:radial-gradient(ellipse,#fff3b8bb,#ff8a17aa 38%,transparent 72%);mix-blend-mode:screen;}
+.wy44-vapor{left:48%;top:7%;width:24%;height:20%;}
+.wy44-vapor i{position:absolute;left:10%;bottom:0;width:55%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#b4bec6bb,#d7dce099 45%,transparent 72%);opacity:0;}
+#wy8-lab-stage.heat-run .wy44-coil{animation:wy44-heat 1.8s ease-in-out infinite alternate;}
+#wy8-lab-stage.heat-run .wy44-vapor{opacity:1;}
+#wy8-lab-stage.heat-run .wy44-vapor i{animation:wy44-vapor 2.4s ease-out infinite;}
+#wy8-lab-stage.heat-run .wy44-vapor i:nth-child(2){animation-delay:.8s;}#wy8-lab-stage.heat-run .wy44-vapor i:nth-child(3){animation-delay:1.6s;}
+@keyframes wy44-heat{from{opacity:.25;transform:scale(.85)}to{opacity:1;transform:scale(1.12)}}
+@keyframes wy44-vapor{0%{opacity:0;transform:translate(0,15%) scale(.5)}25%{opacity:.85}100%{opacity:0;transform:translate(90%,-100%) scale(1.6)}}
+.wy41-adam{display:block;width:min(100vw,780px);height:45vh;height:45dvh;max-height:520px;padding:0;transform:translate3d(0,115%,0);}
+.wy41-adam.is-visible{transform:translate3d(0,0,0);}
+.wy41-character-wrap{position:absolute;left:0;bottom:0;width:min(49vw,350px);height:100%;}
+.wy41-person{width:100%;height:100%;max-height:none;object-fit:contain;object-position:bottom left;}
+.wy41-speech{position:absolute;left:min(51vw,365px);right:8px;bottom:18%;width:auto;max-width:390px;margin:0;padding:clamp(10px,2vw,18px);font-size:clamp(12px,2.9vw,17px);text-align:right;line-height:1.55;}
+.wy41-speech:before{left:-9px;right:auto;top:30%;bottom:auto;border:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-right:10px solid #92202a;}
+.wy44-particles{position:absolute;inset:0;pointer-events:none;overflow:visible;}
+.wy44-particles i{position:absolute;left:65%;top:35%;font:900 clamp(22px,5vw,42px)/1 Arial,sans-serif;color:#b21d29;text-shadow:0 1px 2px white;opacity:0;}
+.wy41-adam.is-visible:not([data-kind="correct"]) .wy44-particles i{animation:wy44-fly 1.5s ease-out both;}
+.wy44-particles i:nth-child(1){--dx:-80px;--dy:-75px;}.wy44-particles i:nth-child(2){--dx:65px;--dy:-90px;animation-delay:.12s!important;}.wy44-particles i:nth-child(3){--dx:95px;--dy:-25px;animation-delay:.24s!important;}.wy44-particles i:nth-child(4){--dx:-55px;--dy:-115px;animation-delay:.35s!important;}.wy44-particles i:nth-child(5){--dx:30px;--dy:-120px;animation-delay:.45s!important;}
+@keyframes wy44-fly{0%{opacity:0;transform:scale(.3)}20%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(35deg) scale(1.1)}}
+@media(max-width:370px){.wy41-speech{font-size:11px;padding:9px;}.wy41-character-wrap{width:49vw;}}
+@media(prefers-reduced-motion:reduce){.wy44-particles i,.wy44-coil,.wy44-vapor i{animation:none!important;}#wy8-lab-stage.heat-run .wy44-coil{opacity:.85;}#wy8-lab-stage.heat-run .wy44-vapor i:first-child{opacity:.7;}}
+body.wy8-no-motion .wy44-particles i,body.wy8-no-motion .wy44-coil,body.wy8-no-motion .wy44-vapor i{animation:none!important;}body.wy8-no-motion #wy8-lab-stage.heat-run .wy44-coil{opacity:.85;}body.wy8-no-motion #wy8-lab-stage.heat-run .wy44-vapor i:first-child{opacity:.7;}
