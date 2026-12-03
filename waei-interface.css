@@ -2045,3 +2045,21 @@ html,body{max-width:100%;overflow-x:hidden!important}
 @media(prefers-reduced-motion:reduce){#wy8-lab-stage .wy8-process-line,#wy8-lab-stage .wy8-process-point{animation:none!important}}
 
 #wy14-classic .wy14-chem .wy14-chem-icon{width:52px!important;height:58px!important;flex:0 0 58px!important;overflow:hidden!important;position:relative!important;display:block!important} #wy14-classic .wy14-chem .wy14-chem-icon img.wy27-chem-photo,#wy14-classic .wy14-chem .wy14-chem-icon img{position:static!important;inset:auto!important;display:block!important;width:100%!important;height:100%!important;min-height:0!important;max-height:58px!important;max-width:52px!important;object-fit:contain!important;transform:none!important;margin:0!important} #wy14-classic .wy14-chem{overflow:hidden!important} #wy8-lab-stage .wy8-device{position:static!important;display:block!important;opacity:1!important;visibility:visible!important} #wy8-lab-stage .wy8-device[hidden]{display:none!important}
+
+
+/* V40.16: transparent Adam cutouts, restrained movement, and the original red/gray/white theme. */
+#wy-v7-story-visual .wy40-art img.wy40-cutout{
+  animation:wy40-cutout-float 5.2s ease-in-out infinite!important;
+  transform-origin:50% 72%;
+  filter:drop-shadow(0 8px 12px rgba(31,41,55,.12))!important;
+  background:transparent!important;
+}
+@keyframes wy40-cutout-float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.012)}}
+#wy8-mirror .wy38-symptom-detail .wy8-mirror-portrait{background:radial-gradient(ellipse at center,#e8eaed 0%,#fff 76%)!important;}
+#wy8-mirror .wy38-symptom-detail .wy38-symptom-img{animation:wy40-cutout-float 4.8s ease-in-out infinite!important;object-fit:contain!important;background:transparent!important;}
+#wy8-lab-stage .wy8-lab-reference{position:absolute!important;top:10px!important;inset-inline-end:10px!important;width:clamp(54px,15vw,92px)!important;height:clamp(54px,15vw,92px)!important;object-fit:contain!important;padding:5px!important;border:1px solid #e1e5e9!important;border-radius:12px!important;background:rgba(255,255,255,.92)!important;z-index:3!important;box-shadow:0 4px 12px rgba(31,41,55,.08)!important;}
+@media(prefers-reduced-motion:reduce){#wy-v7-story-visual .wy40-art img.wy40-cutout,#wy8-mirror .wy38-symptom-detail .wy38-symptom-img{animation:none!important;}}
+html.wy8-no-motion #wy-v7-story-visual .wy40-art img.wy40-cutout,html.wy8-no-motion #wy8-mirror .wy38-symptom-detail .wy38-symptom-img{animation:none!important;}
+/* Keep the journey image stage strictly red / gray / white. */
+#wy-v7-panel-0 #wy-v7-story-visual{background:radial-gradient(ellipse at 50% 52%,#edf0f2 0%,#fff 74%)!important;}
+#wy-v7-story-visual .wy30-story-label{background:#f1f2f4!important;color:#991b1b!important;}

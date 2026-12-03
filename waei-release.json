@@ -1,22 +1,26 @@
 {
-  "release": "V40.15",
-  "version": "40.15",
+  "release": "V40.16",
+  "version": "40.16",
   "date": "2026-12-03",
-  "status": "repair-static-checked",
+  "status": "static-validation-passed-browser-test-limited",
   "deployment": "not-published",
-  "based_on": "V40.14",
+  "based_on": "V40.15",
   "changes": [
-    "Flattened image directories; restored vape stages and separated renderer failures; fixed chemical image bounds; converted journey art to WebP."
+    "استبدال مشاهد رحلة النيكوتين الخمسة برسومات آدم ثلاثية الأبعاد بخلفية شفافة وألوان الأحمر والرمادي والأبيض، مع حركة CSS خفيفة تحترم إعداد تقليل الحركة.",
+    "ضمان ظهور أعراض الإقلاع الخمسة وصور آدم المحلية حتى لو احتوت الإعدادات القديمة على مفاتيح حذف أو إخفاء.",
+    "ضمان ظهور جهاز الفيب ومراحله الأربع وخطوط الشرح؛ الصور المخصصة لا تخفي الجهاز الأساسي عند فشلها أو كونها فارغة.",
+    "إضافة توافق structuredClone وObject.hasOwn وإعادة تهيئة مستقلة لأقسام الرحلة والإقلاع والفيب.",
+    "الإبقاء على مختبر السيجارة ومختبر النباتات ومحتواهما الأصلي، وعلى تنظيم الصور في مجلد assets/depth واحد."
   ],
   "bundle": "waei-app.js",
   "styles": "waei-interface.css",
   "notes": [
-    "Lab-only visual refinements",
-    "Original cigarette combustion interaction preserved",
-    "Vape-specific content restored from existing source mappings",
-    "Plant lab keeps its original four stages and quiz",
-    "Withdrawal challenge retains five symptoms, Adam artwork and breathing exercise",
-    "JavaScript modules consolidated into one ordered bundle"
+    "No new sections or navigation changes",
+    "Cigarette combustion flow and chemical information preserved",
+    "Vape uses vape-specific stages only: parts, liquid, heating, aerosol",
+    "Plant lab keeps four original stages and quiz",
+    "Quit challenge retains Adam, five symptoms, advice and 4-2-6 breathing",
+    "All image assets remain in one flat assets/depth directory"
   ],
-  "validation": "JavaScript and inline script syntax passed; CSS parsed without errors; HTML IDs and local references checked; live browser testing not performed."
+  "validation": "Static JavaScript and inline-script syntax, CSS parsing, HTML structure, image decoding, local asset references and ZIP integrity are checked. Live browser interaction could not be fully verified in this environment."
 }
