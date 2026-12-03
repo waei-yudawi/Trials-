@@ -1990,6 +1990,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  function initGuideWave(){
  const root=document.querySelector('.wy46-farewell'); if(!root || root.dataset.ready) return; root.dataset.ready='1';
  const arm=root.querySelector('.wy46-arm'), message=root.querySelector('.wy46-message'), close=root.querySelector('.wy46-close');
+ const panel=root.closest('[role=tabpanel]'); if(!panel)return; document.body.appendChild(root);
+ function sync(){const visible=!panel.hidden && panel.getClientRects().length>0 && getComputedStyle(panel).visibility!=='hidden'; root.hidden=!visible; if(!visible){message.hidden=true;arm.hidden=false;arm.setAttribute('aria-expanded','false');}}
+ new MutationObserver(sync).observe(panel,{attributes:true,attributeFilter:['hidden','class','style','aria-hidden']});
+ for(let parent=panel.parentElement;parent&&parent!==document.body;parent=parent.parentElement){new MutationObserver(sync).observe(parent,{attributes:true,attributeFilter:['hidden','class','style','aria-hidden']});}
+ sync();
  function toggle(open){message.hidden=!open; arm.hidden=open; arm.setAttribute('aria-expanded',String(open)); if(open) close.focus({preventScroll:true}); else arm.focus({preventScroll:true});}
  arm.addEventListener('click',()=>toggle(true)); close.addEventListener('click',()=>toggle(false)); root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!message.hidden) toggle(false);});
  }
