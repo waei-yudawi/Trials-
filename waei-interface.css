@@ -2285,3 +2285,12 @@ main>[id^="screen-"]>.bento-card:not(.hero-gradient),main>[id^="screen-"]>.wy-v7
 #subSection-awarenessVideos,#publicFaqSection{background:linear-gradient(145deg,#f9fafb,#e6ebf1)!important;border:1px solid #ccd5df!important;box-shadow:0 8px 20px -15px #34405455!important;}
 #awarenessVideosGridContainer>div:not(.col-span-full),#publicFaqCards .waei-flip-card .waei-flip-face{background:linear-gradient(145deg,#fff,#e3e9f0)!important;border:1px solid #c8d2dd!important;box-shadow:0 8px 16px -10px #34405455!important;}
 .wy14-stat-grid>div,#wy14-classic .wy14-stat-grid>div{background:linear-gradient(145deg,#fff,#e9edf2)!important;border-color:#ccd5df!important;}
+
+/* V40.26: compact home cards, contained larger artwork. */
+#screen-home #slimBentoTabsContainer.wy8-nav > div.bento-tab-stripe[id][role="button"] {display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,38%)!important;direction:rtl;align-items:center!important;gap:6px!important;padding:9px 10px!important;min-height:76px!important;height:auto!important;overflow:hidden!important;}
+#screen-home #slimBentoTabsContainer.wy8-nav > div.bento-tab-stripe[id][role="button"] > .wy8-nav-icon {grid-column:2;grid-row:1;position:relative!important;inset:auto!important;width:100%!important;min-width:0!important;max-width:none!important;height:clamp(66px,20vw,110px)!important;max-height:none!important;overflow:hidden!important;transform:none!important;margin:0!important;}
+#screen-home #slimBentoTabsContainer.wy8-nav > div.bento-tab-stripe[id][role="button"] > .wy8-nav-icon > img {position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;padding:0!important;transform:none!important;}
+#screen-home #slimBentoTabsContainer.wy8-nav > div.bento-tab-stripe[id][role="button"] > .wy10-card-copy {grid-column:1;grid-row:1;min-width:0!important;width:100%!important;margin:0!important;padding:0!important;}
+#screen-home #slimBentoTabsContainer.wy8-nav > div.bento-tab-stripe.wy8-wide[id][role="button"] {grid-template-columns:minmax(0,1fr) minmax(0,25%)!important;}
+#screen-home #slimBentoTabsContainer.wy8-nav > div.bento-tab-stripe.wy8-wide[id][role="button"] > .wy8-nav-icon {height:clamp(76px,23vw,124px)!important;}
+#screen-home #slimBentoTabsContainer.wy8-nav > div.bento-tab-stripe[id][role="button"] > .wy8-nav-arrow {display:none!important;}
