@@ -2043,3 +2043,5 @@ html,body{max-width:100%;overflow-x:hidden!important}
 @keyframes wy8-line-draw{from{stroke-dashoffset:35;opacity:.3}to{stroke-dashoffset:0;opacity:1}}
 @keyframes wy8-point-pulse{50%{r:7;filter:drop-shadow(0 0 3px #991b1b66)}}
 @media(prefers-reduced-motion:reduce){#wy8-lab-stage .wy8-process-line,#wy8-lab-stage .wy8-process-point{animation:none!important}}
+
+#wy14-classic .wy14-chem .wy14-chem-icon{width:52px!important;height:58px!important;flex:0 0 58px!important;overflow:hidden!important;position:relative!important;display:block!important} #wy14-classic .wy14-chem .wy14-chem-icon img.wy27-chem-photo,#wy14-classic .wy14-chem .wy14-chem-icon img{position:static!important;inset:auto!important;display:block!important;width:100%!important;height:100%!important;min-height:0!important;max-height:58px!important;max-width:52px!important;object-fit:contain!important;transform:none!important;margin:0!important} #wy14-classic .wy14-chem{overflow:hidden!important} #wy8-lab-stage .wy8-device{position:static!important;display:block!important;opacity:1!important;visibility:visible!important} #wy8-lab-stage .wy8-device[hidden]{display:none!important}

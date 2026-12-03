@@ -1,17 +1,12 @@
 {
-  "release": "V40.14",
-  "version": "40.14",
+  "release": "V40.15",
+  "version": "40.15",
   "date": "2026-12-03",
-  "status": "ready-for-upload",
+  "status": "repair-static-checked",
   "deployment": "not-published",
-  "based_on": "V40.13",
+  "based_on": "V40.14",
   "changes": [
-    "حصر التعديلات في المختبرات وتحديات الإقلاع وتنظيم ملفات JavaScript.",
-    "الإبقاء على محاكاة احتراق السيجارة ومنطقها؛ عرض المواد الكيميائية الست في شريط أفقي صغير أسفل المحاكاة.",
-    "تحديث صور مراحل مختبر النباتات الأربع إلى مشاهد موحّدة بطبق خزفي، مع انتقال بصري بين المراحل والإبقاء على الاختبار.",
-    "إعادة بيانات ومراحل الفيب الخاصة بالقسم بدلاً من تحويلها إلى معلومات السيجارة، وإضافة خط إرشادي للجزء المحدد مع شرح الخطوة.",
-    "الإبقاء على تحديات الإقلاع بخمسة أعراض وآدم والنصائح وتمرين التنفس 4-2-6.",
-    "دمج ملفات JavaScript في ملف واحد مع الحفاظ على ترتيب تنفيذها."
+    "Flattened image directories; restored vape stages and separated renderer failures; fixed chemical image bounds; converted journey art to WebP."
   ],
   "bundle": "waei-app.js",
   "styles": "waei-interface.css",
