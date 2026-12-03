@@ -2503,3 +2503,21 @@ body.wy8-no-motion .wy41-farewell-character>img,body.wy8-no-motion .wy41-farewel
 @media(max-width:370px){.wy41-speech{font-size:11px;padding:9px;}.wy41-character-wrap{width:49vw;}}
 @media(prefers-reduced-motion:reduce){.wy44-particles i,.wy44-coil,.wy44-vapor i{animation:none!important;}#wy8-lab-stage.heat-run .wy44-coil{opacity:.85;}#wy8-lab-stage.heat-run .wy44-vapor i:first-child{opacity:.7;}}
 body.wy8-no-motion .wy44-particles i,body.wy8-no-motion .wy44-coil,body.wy8-no-motion .wy44-vapor i{animation:none!important;}body.wy8-no-motion #wy8-lab-stage.heat-run .wy44-coil{opacity:.85;}body.wy8-no-motion #wy8-lab-stage.heat-run .wy44-vapor i:first-child{opacity:.7;}
+
+/* V40.34: guide reactions; retain global overlay and original guide artwork. */
+.wy41-adam .wy41-character-wrap{width:min(49vw,350px);height:100%;}
+.wy41-adam .wy41-person{object-fit:contain;object-position:bottom left;}
+.wy41-adam.is-visible[data-kind="correct"] .wy44-particles i{color:#21834c;animation:wy44-fly 1.5s ease-out both;}
+.wy41-adam[data-kind="tip"] .wy41-burst{left:83%;top:15%;}
+.wy41-adam[data-kind="tip"] .wy41-smoke{left:82%;top:9%;}
+@media(prefers-reduced-motion:reduce){.wy41-adam.is-visible[data-kind="correct"] .wy44-particles i{animation:none!important;}}
+body.wy8-no-motion .wy41-adam.is-visible[data-kind="correct"] .wy44-particles i{animation:none!important;}
+
+/* V40.35: persistent, non-modal guide farewell */
+.wy45-guide-farewell{display:flex;align-items:center;gap:clamp(10px,3vw,28px);direction:ltr;min-width:0;max-width:100%;margin:12px 0 20px;padding:16px 16px 0;border-radius:22px;background:linear-gradient(135deg,#76151b,#a51e25);color:#fff;overflow:hidden;box-sizing:border-box;border:1px solid #c78d60;}
+.wy45-guide-farewell>img{display:block;align-self:flex-end;width:clamp(100px,30%,230px);height:auto;object-fit:contain;flex-shrink:0;}
+.wy45-guide-farewell>div{direction:rtl;min-width:0;flex:1;padding-bottom:16px;overflow-wrap:anywhere;}
+.wy45-guide-farewell span,.wy45-guide-farewell strong{color:#ffe2ac;font-size:clamp(12px,2vw,15px);}
+.wy45-guide-farewell h3{color:#fff;font-size:clamp(17px,3vw,25px);margin:5px 0;line-height:1.5;}
+.wy45-guide-farewell p{color:#fff;font-size:clamp(12px,2vw,16px);line-height:1.7;margin:6px 0;}
+@media(max-width:360px){.wy45-guide-farewell{padding:10px 8px 0;gap:8px}.wy45-guide-farewell>img{width:30%;min-width:0}}

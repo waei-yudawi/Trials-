@@ -1,0 +1,7 @@
+Optional removal after deploying V40.35; retain if referenced by live CMS.
+assets/depth/adam-reaction-warning.webp
+assets/depth/adam-vape-shock.webp
+assets/depth/adam-reaction-correct.webp
+assets/depth/adam-reaction-explain.webp
+assets/depth/adam-farewell.webp
+assets/depth/adam-wave-hand.webp

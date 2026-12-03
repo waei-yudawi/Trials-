@@ -1934,33 +1934,34 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (()=>{
  'use strict';
  const $=id=>document.getElementById(id);
- let timers=[];let overlay=null;let teaser=null;let farewell=null;let farewellQueued=false;let farewellReturnFocus=null;
+ let timers=[];let overlay=null;
  const clear=()=>{timers.forEach(clearTimeout);timers=[];};
  const later=(fn,ms)=>timers.push(setTimeout(fn,ms));
  const messages={
-  battery:['adam-reaction-warning','تنبيه مهم','قد يؤدي تلف البطارية أو ارتفاع حرارتها إلى نشوب حريق أو حدوث انفجار.'],
-  tip:['adam-vape-shock','انتبه!','لا يقتصر الخطر على الرذاذ؛ فقد يشكّل الجهاز نفسه خطراً إذا تعطّل أو ارتفعت حرارته.'],
-  correct:['adam-reaction-correct','أحسنت!','إجابة صحيحة. واصل استكشاف الحقائق.'],
-  wrong:['adam-reaction-explain','حاول مجدداً','ليست هذه الإجابة الصحيحة. اقرأ التوضيح ثم تابع التعلّم.']
+  battery:['guide-warning','تنبيه مهم','قد يؤدي تلف البطارية أو ارتفاع حرارتها إلى نشوب حريق أو حدوث انفجار.'],
+  tip:['guide-shock','انتبه!','لا يقتصر الخطر على الرذاذ؛ فقد يشكّل الجهاز نفسه خطراً إذا تعطّل أو ارتفعت حرارته.'],
+  correct:['guide-correct','أحسنت!','إجابة صحيحة. واصل استكشاف الحقائق.'],
+  wrong:['guide-explain','حاول مجدداً','ليست هذه الإجابة الصحيحة. اقرأ التوضيح ثم تابع التعلّم.']
  };
  function ensureOverlay(){
   if(overlay)return overlay;
   overlay=document.createElement('aside');overlay.className='wy41-adam';overlay.setAttribute('aria-live','polite');
-  overlay.innerHTML='<div class="wy41-character-wrap"><img class="wy41-person" alt="آدم" decoding="async"><span class="wy41-vape-prop" aria-hidden="true" hidden></span><svg class="wy41-burst" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2 60 25 84 12 78 38 99 50 77 61 87 87 60 76 50 99 39 76 13 88 23 61 1 50 24 39 13 13 40 24Z" fill="#f2c45e" stroke="#92202a" stroke-width="4" stroke-linejoin="round"/><path d="M50 27 55 45 72 50 55 56 50 74 44 56 28 50 44 45Z" fill="#fff2d0"/></svg><span class="wy41-smoke" aria-hidden="true"></span><span class="wy44-particles" aria-hidden="true"><i>×</i><i>×</i><i>!</i><i>×</i><i>✦</i></span></div><div class="wy41-speech" role="status"><strong></strong><p></p></div>';
+  overlay.innerHTML='<div class="wy41-character-wrap"><img class="wy41-person" alt="مرشد وعي يُداوي" decoding="async"><span class="wy41-vape-prop" aria-hidden="true" hidden></span><svg class="wy41-burst" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2 60 25 84 12 78 38 99 50 77 61 87 87 60 76 50 99 39 76 13 88 23 61 1 50 24 39 13 13 40 24Z" fill="#f2c45e" stroke="#92202a" stroke-width="4" stroke-linejoin="round"/><path d="M50 27 55 45 72 50 55 56 50 74 44 56 28 50 44 45Z" fill="#fff2d0"/></svg><span class="wy41-smoke" aria-hidden="true"></span><span class="wy44-particles" aria-hidden="true"><i>×</i><i>×</i><i>!</i><i>×</i><i>✦</i></span></div><div class="wy41-speech" role="status"><strong></strong><p></p></div>';
   document.body.append(overlay);return overlay;
  }
  window.waei41Adam=(kind)=>{
   const m=messages[kind];if(!m)return;clear();const el=ensureOverlay();
   el.classList.remove('is-visible','is-speaking','is-tip','is-burst','is-battery');
-  el.dataset.kind=kind;const img=el.querySelector('.wy41-person');img.src='assets/depth/'+m[0]+'.webp?v=40.32';img.alt='آدم: '+m[1];
+  el.dataset.kind=kind;const img=el.querySelector('.wy41-person');img.src='assets/depth/'+m[0]+'.webp?v=40.35';img.alt='مرشد وعي يُداوي: '+m[1];
+  el.querySelectorAll('.wy44-particles i').forEach((node,i)=>{node.textContent=(kind==='correct'?['✓','✦','✓','✧','✓']:kind==='wrong'?['×','×','!','×','✦']:['!','×','!','✦','!'])[i];});
   el.querySelector('.wy41-vape-prop').hidden=true;
   el.querySelector('.wy41-burst').hidden=kind!=='tip';el.querySelector('.wy41-smoke').hidden=kind!=='tip';
   el.querySelector('strong').textContent=m[1];el.querySelector('p').textContent=m[2];
   later(()=>el.classList.add('is-visible'),30);
   if(kind==='tip'){
    el.classList.add('is-tip');
-   later(()=>el.classList.add('is-burst'),850);
-   later(()=>el.classList.add('is-speaking'),1100);
+   later(()=>el.classList.add('is-burst'),450);
+   later(()=>el.classList.add('is-speaking'),700);
    later(()=>el.classList.remove('is-speaking'),4700);
    later(()=>el.classList.remove('is-visible','is-tip','is-burst'),5050);
   }else{
@@ -1970,27 +1971,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    later(()=>el.classList.remove('is-visible','is-battery'),3150);
   }
  };
- function closeFarewell(){if(farewell){const closing=farewell;closing.classList.remove('is-open');setTimeout(()=>closing.remove(),350);farewell=null;}if(teaser){teaser.remove();teaser=null;}const target=farewellReturnFocus;farewellReturnFocus=null;if(target?.isConnected&&!target.closest('[hidden],.hidden,.admin-force-hidden'))requestAnimationFrame(()=>target.focus({preventScroll:true}));}
- function openFarewell(){
-  if(teaser){teaser.remove();teaser=null;}
-  farewellReturnFocus=document.querySelector('#wy-v7-panel-3 .wy-v7-question-chip')||document.querySelector('#wy-v7-tab-3');
-  if(!farewell){
-   farewell=document.createElement('div');farewell.className='wy41-farewell';farewell.setAttribute('role','dialog');farewell.setAttribute('aria-modal','true');farewell.setAttribute('aria-label','رسالة وداع من آدم');
-   farewell.innerHTML=`<div class="wy41-farewell-glass"><button type="button" class="wy41-farewell-close" aria-label="إغلاق رسالة آدم">×</button><div class="wy41-farewell-spark wy41-spark-one">✦</div><div class="wy41-farewell-spark wy41-spark-two">✧</div><div class="wy41-farewell-character"><img src="assets/depth/adam-farewell.webp?v=40.32" alt="آدم يلوّح مودعاً" decoding="async"></div><div class="wy41-farewell-copy"><span>نهاية الرحلة، وبداية قرار واعٍ</span><h2>سعدت برفقتك في هذه الرحلة!</h2><p>أتمنى أن تحمل معك معرفة تساعدك على حماية صحتك واتخاذ قرارات أفضل.</p><strong>اعتنِ بنفسك. — آدم ♡</strong></div></div>`;
-   document.body.append(farewell);farewell.querySelector('.wy41-farewell-close').addEventListener('click',closeFarewell);farewell.addEventListener('click',e=>{if(e.target===farewell)closeFarewell();});
-  }
-  requestAnimationFrame(()=>farewell?.classList.add('is-open'));farewell.querySelector('.wy41-farewell-close')?.focus({preventScroll:true});
- }
- function showFarewellTeaser(){
-  if(farewellQueued||!$('screen-sayno')||$('screen-sayno').classList.contains('hidden')||$('wy-v7-panel-3')?.hidden)return;
-  farewellQueued=true;
-  teaser=document.createElement('button');teaser.type='button';teaser.className='wy41-farewell-teaser';teaser.setAttribute('aria-label','اسحب يد آدم إلى أعلى أو اضغط عليها لعرض رسالة الوداع');
-  teaser.innerHTML='<span class="wy41-teaser-hint">إلى لقاء قريب</span><img src="assets/depth/adam-wave-hand.webp?v=40.32" alt="" aria-hidden="true">';
-  document.body.append(teaser);
-  let startY=null;teaser.addEventListener('pointerdown',e=>{startY=e.clientY;teaser.setPointerCapture?.(e.pointerId);});
-  teaser.addEventListener('pointerup',e=>{if(startY!==null&&startY-e.clientY>12){e.preventDefault();openFarewell();}startY=null;});
-  teaser.addEventListener('click',openFarewell);
- }
  document.addEventListener('click',e=>{
   const part=e.target.closest?.('[data-wy41-part]');if(part){
    const k=part.dataset.wy41Part;document.querySelectorAll('#wy8-lab-stage [data-wy41-part]').forEach(node=>{const active=node===part;node.classList.toggle('is-active',active);node.setAttribute('aria-pressed',String(active));});const tabKey=k==='tip'?'aerosol':k;const tab=document.querySelector('#wy8-lab-tabs [data-key="'+tabKey+'"]');
@@ -2003,7 +1983,5 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    const key=alt.dataset.wy43Alt,item=data[key];if(!item)return;root.dataset.active=key;const image=$('wy43-alternative-image');if(image){image.src='assets/depth/'+item[0]+'?v=40.32';image.alt='آدم: '+item[2];}const kicker=$('wy43-alternative-kicker'),title=$('wy43-alternative-title'),copy=$('wy43-alternative-text');if(kicker)kicker.textContent=(key==='walk'?'01':key==='water'?'02':key==='gum'?'03':'04')+' / '+item[1];if(title)title.textContent=item[2];if(copy)copy.textContent=item[3];const breath=root.querySelector('.wy43-breath-link');if(breath)breath.hidden=key!=='breathe';root.querySelectorAll('[data-wy43-alt]').forEach(btn=>{const active=btn===alt;btn.classList.toggle('is-active',active);btn.setAttribute('aria-pressed',String(active));});
   }
  });
- document.addEventListener('click',e=>{const chip=e.target.closest?.('#wy-v7-doctor-chips .wy-v7-question-chip');if(chip)setTimeout(showFarewellTeaser,650);},true);
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&farewell){e.preventDefault();closeFarewell();return;}const part=e.target.closest?.('[data-wy41-part]');if(part&&(e.key==='Enter'||e.key===' ')){e.preventDefault();part.click();}});
- const guide=$('wy-v7-panel-3');if(guide&&typeof MutationObserver!=='undefined'){const dismissGuideOverlay=()=>{if($('screen-sayno')?.classList.contains('hidden')||guide.hidden){if(teaser){teaser.remove();teaser=null;}farewellQueued=false;if(farewell)closeFarewell();}};const observer=new MutationObserver(dismissGuideOverlay);observer.observe($('screen-sayno'),{attributes:true,attributeFilter:['class']});observer.observe(guide,{attributes:true,attributeFilter:['hidden','class']});}
+ document.addEventListener('keydown',e=>{const part=e.target.closest?.('[data-wy41-part]');if(part&&(e.key==='Enter'||e.key===' ')){e.preventDefault();part.click();}});
 })();
