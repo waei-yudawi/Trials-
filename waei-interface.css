@@ -2253,23 +2253,35 @@ html.wy8-no-motion #wy-v7-story-visual .wy40-art img.wy40-cutout,html.wy8-no-mot
 
 #slimBentoTabsContainer.wy8-nav .wy8-nav-icon img{filter:none!important;}
 
-/* Home navigation only: restore visible glass card boundaries. */
-#screen-home #slimBentoTabsContainer.wy8-nav .bento-tab-stripe {
-  background: linear-gradient(145deg, rgba(255,255,255,.98) 0%, rgba(247,249,252,.94) 48%, rgba(229,234,241,.88) 100%) !important;
-  border: 1px solid #cbd2dc !important;
-  border-radius: 18px !important;
-  box-shadow: inset 0 2px 2px #fff, inset 0 -2px 4px #64748b12, 0 5px 14px -5px #26344630 !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
+
+/* Home navigation: explicit glass surface on the nine actual cards. */
+#screen-home #slimBentoTabsContainer.wy8-nav > div.bento-tab-stripe[id][role="button"] {
+ background: linear-gradient(145deg,#ffffff 0%,#f3f5f8 48%,#e5eaf0 100%) !important;
+ border: 1.5px solid #c3ccd7 !important;
+ border-radius: 20px !important;
+ box-shadow: inset 0 2px 1px #fff, inset 0 -2px 5px #64748b15, 0 6px 14px -7px #33415555 !important;
+ -webkit-backdrop-filter: blur(12px) !important; backdrop-filter: blur(12px) !important;
 }
-#screen-home #slimBentoTabsContainer.wy8-nav .bento-tab-stripe:hover,
-#screen-home #slimBentoTabsContainer.wy8-nav .bento-tab-stripe:active {
-  background: linear-gradient(145deg,#fff,#e9edf3) !important;
-  border-color: #b9c2ce !important;
-  box-shadow: inset 0 2px 3px #fff, 0 4px 12px -5px #26344640 !important;
-}
-#screen-home #slimBentoTabsContainer.wy8-nav .bento-tab-stripe:focus-visible {
-  outline: 2px solid #991b1b !important;
-  outline-offset: 3px;
-}
-#screen-home #slimBentoTabsContainer.wy8-nav .wy8-nav-icon img {filter:none !important;}
+#screen-home #slimBentoTabsContainer.wy8-nav > div.bento-tab-stripe[id][role="button"]:active { background: linear-gradient(145deg,#fff,#e0e6ee) !important; border-color:#aab7c7 !important; }
+#screen-home #slimBentoTabsContainer.wy8-nav > div.bento-tab-stripe[id][role="button"]:focus-visible { outline:2px solid #991b1b !important; outline-offset:2px; }
+#screen-home #slimBentoTabsContainer.wy8-nav .wy8-nav-icon img {filter:none!important;}
+
+/* Scoped news heading reset. */
+#screen-team-field #teamFieldSubTab-newsSubTab > div:first-child {border:0!important; border-radius:0!important; box-shadow:none!important; background:transparent!important; outline:none!important; filter:none!important;}
+#screen-team-field #teamFieldSubTab-newsSubTab > div:first-child::before, #screen-team-field #teamFieldSubTab-newsSubTab > div:first-child::after {content:none!important;display:none!important;}
+
+/* V40.25: restrained surface hierarchy and neutral separators. */
+html body{background:#eef1f4!important;}
+html body>main{background:transparent!important;}
+/* Missing custom Tailwind border colors must not fall back to currentColor. */
+main [class~="border-brandGray-100"],main [class~="border-brandGray-200"],main [class~="border-brandGray-300"]{border-color:#d5dbe2!important;}
+main :is(.bento-card,.wy-v7-shell,.wy-lit-shell,.wy-community-card,.wy-pdf-section)>div:first-child:is(.border-b,.wy11-section-head),main [id^="teamFieldSubTab-"]>div:first-child.border-b,#subSection-awarenessVideos>div:first-child,#publicFaqSection>div:first-child{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;outline:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+main :is(.bento-card,.wy-v7-shell,.wy-lit-shell,.wy-community-card,.wy-pdf-section)>div:first-child.border-b::before,main :is(.bento-card,.wy-v7-shell,.wy-lit-shell,.wy-community-card,.wy-pdf-section)>div:first-child.border-b::after,#subSection-awarenessVideos>div:first-child::before,#subSection-awarenessVideos>div:first-child::after{content:none!important;display:none!important;}
+#awarenessVideosGridContainer>div>div:last-child>div.border-t{border:0!important;box-shadow:none!important;padding-top:8px!important;}
+main>[id^="screen-"]>.bento-card:not(.hero-gradient),main>[id^="screen-"]>.wy-v7-shell,main>[id^="screen-"]>.wy-lit-shell,main>[id^="screen-"]>.wy-community-card,main>[id^="screen-"]>.wy-pdf-section{background:linear-gradient(145deg,#fafbfc,#e8edf2)!important;border-color:#d2d9e1!important;box-shadow:0 8px 20px -15px #34405455!important;}
+#screen-home #slimBentoTabsContainer.wy8-nav>div.bento-tab-stripe[id][role="button"]{background:linear-gradient(145deg,#fff,#e1e7ee)!important;border:1px solid #bcc8d4!important;box-shadow:inset 0 1px 1px #fff,0 5px 12px -8px #33415566!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+#screen-home #slimBentoTabsContainer.wy8-nav>div.bento-tab-stripe[id][role="button"]:is(#wy8-nav-team-field,#wy8-nav-knowledge){background:linear-gradient(145deg,#fff,#f0e3e5)!important;border-color:#d8bfc4!important;}
+#screen-home #slimBentoTabsContainer.wy8-nav>div#wy8-nav-community.bento-tab-stripe[id][role="button"]{background:linear-gradient(145deg,#fffdf8,#f1e6d1)!important;border-color:#d9c7a6!important;}
+#subSection-awarenessVideos,#publicFaqSection{background:linear-gradient(145deg,#f9fafb,#e6ebf1)!important;border:1px solid #ccd5df!important;box-shadow:0 8px 20px -15px #34405455!important;}
+#awarenessVideosGridContainer>div:not(.col-span-full),#publicFaqCards .waei-flip-card .waei-flip-face{background:linear-gradient(145deg,#fff,#e3e9f0)!important;border:1px solid #c8d2dd!important;box-shadow:0 8px 16px -10px #34405455!important;}
+.wy14-stat-grid>div,#wy14-classic .wy14-stat-grid>div{background:linear-gradient(145deg,#fff,#e9edf2)!important;border-color:#ccd5df!important;}
