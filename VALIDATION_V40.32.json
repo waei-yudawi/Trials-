@@ -1,0 +1,95 @@
+{
+  "release": "V40.32",
+  "static_checks": {
+    "passed": 42,
+    "failed": 0,
+    "html_parse": "PASS",
+    "html_id_count": 596,
+    "duplicate_html_ids": [],
+    "responsive_viewport_meta": "PASS",
+    "external_javascript_syntax": "PASS",
+    "inline_javascript_syntax": "PASS (4 inline scripts)",
+    "css_top_level_rule_count": 2795,
+    "css_parse_errors": [],
+    "css_declaration_parse_errors": [],
+    "missing_local_asset_references": [],
+    "image_asset_count": 106,
+    "invalid_images": [],
+    "exact_duplicate_image_groups": [],
+    "active_short_term_images": 8,
+    "active_withdrawal_images": 5,
+    "active_healthy_alternative_images": 4,
+    "near_duplicate_pairs_in_active_groups": [],
+    "withdrawal_vs_how_to_say_no_icon_duplicates": [],
+    "old_short_skin_asset_preserved_byte_for_byte": true,
+    "all_v40_31_project_paths_retained": true,
+    "corrected_icon_pack_files": 9,
+    "corrected_icon_pack_mismatches": [],
+    "obsolete_selected_materials_summary_absent": true,
+    "short_term_acne_asset": "short-acne-detail.webp",
+    "legacy_short_acne_asset_unreferenced": true,
+    "no_active_image_assignment_duplicates": true,
+    "all_v40_24_project_paths_retained": true,
+    "all_layout_40_28_files_retained": true
+  },
+  "in_memory_chromium": {
+    "viewports_css_px": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "sections": [
+      "vape",
+      "healthy alternatives",
+      "withdrawal symptoms",
+      "research infographic"
+    ],
+    "horizontal_overflow": false,
+    "page_level_javascript_errors": [],
+    "local_asset_request_failures": [],
+    "blocked_external_requests": 3,
+    "tested_final_package": true,
+    "overlay_positions_tested_at_css_px": [
+      390,
+      768,
+      1440
+    ]
+  },
+  "interaction_checks": {
+    "vape_hotspots": 4,
+    "battery_adam_warning_visible": true,
+    "battery_warning_formal_arabic": true,
+    "battery_overlay_auto_hidden": true,
+    "mouthpiece_adam_reaction_visible": true,
+    "mouthpiece_burst_state": true,
+    "mouthpiece_message_visible": true,
+    "mouthpiece_overlay_auto_hidden": true,
+    "healthy_alternative_choices": 4,
+    "alternative_water_updates_image": true,
+    "withdrawal_symptom_controls": 5,
+    "craving_loads_unique_adam_image": true,
+    "awareness_guide_question_controls": 10,
+    "farewell_teaser_after_guide_interaction": true,
+    "farewell_dialog_opens": true,
+    "farewell_dialog_closes_with_escape": true,
+    "page_level_javascript_errors": []
+  },
+  "research_infographic": {
+    "container_count": 1,
+    "narrative_steps": 3,
+    "original_explanatory_copy_retained": true,
+    "mobile_rendered": true,
+    "desktop_rendered": true
+  },
+  "deployment": "NOT PUBLISHED",
+  "production_cms_supabase_and_physical_device_testing": "OWNER-SIDE RELEASE GATE",
+  "farewell_visual": {
+    "mobile_rendered": true,
+    "desktop_rendered": true,
+    "adam_farewell_image_loaded": true,
+    "horizontal_overflow": false,
+    "teaser_removed_when_dialog_opens": true,
+    "page_errors": []
+  }
+}

@@ -1,0 +1,44 @@
+Waei Yudawi — V40.32
+====================
+
+This release completes the previously approved visual and interaction work while preserving the original project files and existing sections.
+
+Completed work
+--------------
+1. Vape simulation
+   - Retained the realistic cutaway vape illustration and direct component hotspots.
+   - Kept the four existing component interactions (mouthpiece, liquid, heating element, battery).
+   - Removed only the previously requested "selected materials" summary panel; the component simulation and its content remain.
+   - Added a global Adam warning reaction for battery selection and a brief cartoon shock reaction for the mouthpiece.
+   - Speech bubbles are positioned away from Adam's face and the main device components, including on narrow screens.
+
+2. Adam reactions and farewell
+   - Reused the supplied Adam artwork from the project assets for the viewport-level reactions.
+   - Kept reactions outside cards/containers, with automatic dismissal and no layout shift.
+   - Improved farewell focus restoration, Escape-key dismissal, and touch handling.
+   - Preserved the red glass farewell direction with subtle gold accents.
+
+3. Healthy alternatives and studies
+   - Kept the approved swap interaction and its four distinct Adam illustrations.
+   - Kept the approved epigenetic infographic and the original supporting explanatory copy.
+   - New copy remains in Modern Standard Arabic.
+
+4. Withdrawal imagery and icon consistency
+   - Added six separate transparent Adam illustrations; five are used for the five withdrawal states.
+   - Updated the withdrawal section to use distinct 3D Adam images rather than reusing unrelated illustrations.
+   - Changed overlapping icon assignments between withdrawal, the nicotine journey, and related sections to distinct semantic icons.
+   - Existing legacy image files were retained; no original image file was deleted.
+
+5. Responsive refinements
+   - Added focused layout refinements for 320, 390, 768, and 1440 pixel viewports.
+   - Added safe-area handling and reduced-motion fallbacks for overlays and motion.
+   - No horizontal overflow was detected in the tested sections at those widths.
+
+Preservation
+------------
+- All files present in Waei_Yudawi_V40.24_Final.zip remain in the release package.
+- The nine files from Waei_Corrected_9_Icons.zip are included byte-for-byte.
+- Existing content, sections, and legacy assets remain; only the explicitly requested selected-materials summary UI was removed.
+- No GitHub deployment was performed.
+
+See TEST_REPORT_V40.32.txt and VALIDATION_V40.32.json for validation details and limitations.

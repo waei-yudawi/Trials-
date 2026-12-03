@@ -1,0 +1,28 @@
+WAEI YUDAWI — RELEASE NOTES V40.30
+Date: 2026-12-03
+Base: V40.24 Final + Layout 40.28 + Corrected 9 Icons + V40.29 local integration
+
+COMPLETED IN THIS BUILD
+- Replaced the flat vape illustration with the supplied realistic cutaway artwork. The four device regions are direct, accessible hotspots: mouthpiece, liquid, heating element and battery.
+- Added a global Adam overlay for battery warnings and the mouthpiece reaction. Adam enters from the lower-left viewport edge, the speech bubble appears beside him, and both leave automatically.
+- Used original Adam project artwork for reactions; the mouthpiece scene uses the existing Adam smoking illustration with a vape-device overlay and a brief non-graphic comic burst.
+- Added the farewell hand teaser and red-glass farewell panel after a user interacts with the awareness guide.
+- Added a responsive narrative infographic to the epigenetics research card and retained the original explanatory paragraph and its framing.
+- Replaced the healthy-alternatives accordions with the approved swap interaction and four distinct transparent Adam illustrations.
+- Replaced the near-duplicate craving artwork with a distinct craving illustration. Existing symptom assets remain in the package.
+- Added responsive CSS, safe-area handling, keyboard accessibility and reduced-motion support.
+- Added a narrowly targeted runtime guard for the obsolete selected-materials summary; it does not remove the materials shelf, tabs or simulator content.
+
+PRESERVATION
+- All original archive files are retained. No project file was intentionally deleted.
+- The nine corrected navigation icons are copied from the supplied corrected-icons archive.
+- Existing page sections, source content, controls, admin routes, Supabase adapters and original assets remain in place.
+
+VALIDATION
+- waei-app.js syntax: PASS (node --check).
+- All inline JavaScript blocks: PASS (node --check).
+- HTML parse and duplicate IDs: PASS (zero duplicate IDs).
+- CSS parse: PASS (zero top-level parse errors).
+- Referenced local image assets: PASS (zero missing direct references).
+- ZIP integrity: to be recorded after packaging.
+- Real-browser/device validation and production CMS verification: PENDING.

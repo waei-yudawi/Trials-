@@ -1,0 +1,42 @@
+Asset audit — V40.32
+====================
+
+New distinct Adam withdrawal illustrations:
+- adam-symptom-anger.webp
+- adam-symptom-stress.webp
+- adam-symptom-headache.webp
+- adam-symptom-focus.webp
+- adam-symptom-craving.webp
+- adam-symptom-calm.webp (retained as an additional unused pose)
+
+Short-term impact illustrations:
+- Eight active image assignments are distinct.
+- short-skin.webp is a new, distinct Adam mirror pose. The active acne card uses short-acne-detail.webp, a separate close-up without the magnifier. The older short-acne.webp remains archived but is not used by the active renderer.
+- The previous short-skin.webp is preserved byte-for-byte as short-skin-legacy.webp and is not used by the active renderer.
+
+Healthy alternatives use four distinct Adam illustrations:
+- alternative-walk.webp
+- alternative-water.webp
+- alternative-gum.webp
+- alternative-breathe.webp
+
+Adam reactions/farewell use separate assets:
+- adam-reaction-correct.webp
+- adam-reaction-explain.webp
+- adam-reaction-warning.webp
+- adam-vape-shock.webp
+- adam-farewell.webp
+- adam-wave-hand.webp
+
+Vape simulation:
+- vape-cutaway.webp is the interactive cutaway illustration.
+- vape-exterior.webp is retained for compatibility and is not layered over the cutaway or Adam's vape-reaction pose.
+- The older vape.webp asset remains in the archive for compatibility.
+
+Duplicate prevention:
+- No exact pixel-identical image assets were found.
+- No perceptual near-duplicates were found within the active short-term, withdrawal, or healthy-alternative image groups.
+- Withdrawal symptom icons do not repeat the icons used by the “كيف تقول لا؟” experience tabs.
+- Team-review cards use per-person initials instead of repeating the same decorative team image.
+- Section header artwork is not reused as the matching navigation icon artwork.
+- Older legacy assets remain in the package; they are retained for compatibility and are not assigned as duplicate images in the active renderers.

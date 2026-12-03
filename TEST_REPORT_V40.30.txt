@@ -1,0 +1,20 @@
+WAEI YUDAWI V40.30 — STATIC VALIDATION REPORT
+Date: 2026-12-03
+
+PASS
+1. Node syntax check for waei-app.js.
+2. Node syntax check for every inline JavaScript block extracted from index.html.
+3. HTML parsing with lxml; no duplicate IDs found.
+4. CSS parsing with tinycss2; no top-level CSS parse errors.
+5. Direct local asset reference scan; no missing referenced image files found.
+6. The nine supplied corrected navigation icon files match the integrated project copies.
+7. All source files from the V40.29 integrated baseline remain in the working tree; this build adds assets and modifies existing files without intentional deletion.
+
+NOT YET VERIFIED
+- Live browser interaction on iOS Safari, Android Chrome and desktop browsers.
+- Production Supabase/CMS data and owner/admin workflows.
+- Final visual positioning on physical devices and screen-reader testing.
+- GitHub Pages deployment and cache propagation.
+
+NOTE
+A local headless Chromium screenshot attempt did not complete in the execution environment, so it is not reported as a passing browser test. The build is a validated integration candidate, not a claim of zero possible runtime defects.

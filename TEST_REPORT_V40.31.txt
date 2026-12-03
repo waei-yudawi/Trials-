@@ -1,0 +1,4 @@
+V40.31 validation
+PASS: Node syntax for external JS and four inline scripts; HTML IDs unique; CSS top-level parsing; local image references exist; all V40.24, V40.29 and V40.30 archive files retained.
+LIMIT: Chromium navigation blocked by administrator (ERR_BLOCKED_BY_ADMINISTRATOR). No live responsive or interaction pass claimed. Production CMS and physical devices untested.
+Identical image files retained for compatibility: []

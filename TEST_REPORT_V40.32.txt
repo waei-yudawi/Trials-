@@ -1,0 +1,84 @@
+Waei Yudawi V40.32 — Final Validation Report
+============================================
+
+Overall result
+--------------
+PASS: 42/42 static validation checks on the final packaged tree.
+PASS: in-memory Chromium responsive checks at 320, 390, 768 and 1440 CSS pixels on the final packaged tree.
+PASS: interactive vape, Adam reaction, alternatives, withdrawal and farewell checks on the final packaged tree.
+PASS: research infographic rendered at mobile and desktop sizes; farewell dialog rendered at mobile and desktop sizes.
+NOT PUBLISHED: no GitHub Pages deployment or production CMS/Supabase write was performed.
+
+Static validation
+-----------------
+- HTML parsing: PASS.
+- HTML IDs: 596 IDs; no duplicates.
+- Main JavaScript syntax: PASS (waei-app.js).
+- Inline JavaScript syntax: PASS (4 inline scripts).
+- CSS parsing: PASS (2,795 top-level rules; no parser errors in rules or declaration blocks).
+- Local HTML/CSS/JS asset references: PASS; no missing local references.
+- Image integrity: PASS (106 depth assets readable; no corrupt image files).
+- Exact pixel duplicate audit: PASS (no identical image assets across the 106 packaged depth images).
+- Perceptual uniqueness in active visual collections: PASS for 8 short-term illustrations, 5 withdrawal illustrations, and 4 healthy-alternative illustrations.
+- Withdrawal icons and “كيف تقول لا؟” experience icons: PASS; no repeated icon names between these groups.
+- Short-term skin illustration: PASS; new short-skin.webp is distinct from the active short-acne-detail.webp; the older short-acne.webp is retained but not used by the active renderer. The previous image is preserved byte-for-byte as short-skin-legacy.webp.
+- Team review cards: PASS; repeated team avatar art replaced with person-specific initials, while the original art file remains in the archive.
+- Original project preservation: PASS; all file paths from the V40.31 working archive remain present. No route, section, quiz, chat, admin workflow, simulator option, database integration or stored content collection was intentionally removed.
+- Corrected 9-icon pack: PASS; all 9 supplied icon files match the uploaded corrected pack byte-for-byte.
+- Obsolete selected-materials summary: PASS; the exact summary label and empty-state message are absent from the delivered static UI. The material palette and simulator behavior remain intact.
+
+In-memory Chromium responsive checks
+------------------------------------
+Test harness loaded the project files locally and blocked external network requests. Tested viewport widths: 320, 390, 768 and 1440 CSS pixels.
+- Vape simulator: no horizontal overflow at all tested widths.
+- Healthy alternatives: no horizontal overflow at all tested widths.
+- Withdrawal symptoms: no horizontal overflow at all tested widths.
+- Research section: no horizontal overflow at all tested widths.
+- Page-level JavaScript exceptions: none observed.
+- Local asset request failures: none observed.
+- The isolated harness logged three failed external resource requests (CDN/network resources intentionally blocked); these were not local project assets.
+
+Interaction checks
+------------------
+- Vape component hotspots: 4 found and keyboard accessible.
+- Battery hotspot: Adam warning overlay appears; formal Arabic battery warning appears; overlay automatically exits.
+- Mouthpiece hotspot: Adam reaction appears; burst state and warning message appear; overlay automatically exits.
+- Healthy alternatives: 4 choices found; selecting water updates the selected state and loads alternative-water.webp.
+- Withdrawal symptoms: 5 controls found; selecting craving loads adam-symptom-craving.webp.
+- Awareness guide: 10 question controls found; the farewell teaser appears after interaction; the farewell dialog opens and closes with Escape.
+- Adam battery and mouthpiece reaction images: both load successfully at 640px source width.
+- Farewell visual check: the red-glass dialog rendered at mobile and desktop sizes; the Adam farewell image loaded; no horizontal overflow was observed.
+- Page-level JavaScript exceptions during interactions: none observed.
+
+Research infographic
+--------------------
+- Infographic container: 1 found.
+- Narrative steps: 3 found.
+- Original explanatory copy: 1 retained block found.
+- Mobile and desktop screenshots rendered; no horizontal overflow or page-level exceptions.
+
+Limitations and release gates
+-----------------------------
+- External Font Awesome/CDN and other remote requests were blocked in the isolated harness; production availability must be checked online.
+- Viewport emulation is not a substitute for physical iPhone/Android device testing.
+- Live Supabase/CMS synchronization, authenticated administration, and production data permissions were not tested because no production credentials or writes were used.
+- GitHub Pages deployment was not performed. This is a validated delivery archive, not a published release.
+
+Additional overlay placement check
+----------------------------------
+- Adam's viewport-level battery warning was captured at 390px, 768px, and 1440px.
+- The speech bubble remains separate from Adam's face and is placed in the left-side safe area on mobile/tablet; on desktop it sits beside Adam.
+- The active battery component and its callout remain visible in the tested captures.
+- No horizontal overflow or page-level JavaScript exceptions were observed in these overlay checks.
+- Three external resource requests failed because external CDN requests were intentionally blocked by the local test harness; no local asset request failed.
+
+Final package preservation checks
+---------------------------------
+- All 95 file paths from V40.24 Final are present.
+- All 110 file paths from V40.31 are present.
+- Both files from Layout 40.28 are present.
+- All nine corrected icon files match the supplied icon pack byte-for-byte.
+- The active acne illustration uses short-acne-detail.webp; the old short-acne.webp and short-skin-legacy.webp remain archived and are not used by the active renderer.
+- 106 depth images decode successfully; no pixel-identical image files were found.
+- No near-duplicate images were found in the active short-term, withdrawal, or healthy-alternative collections, or between withdrawal and how-to-say-no illustration groups.
+- The four tested sections (vape, healthy alternatives, withdrawal, research) had no horizontal overflow at 320, 390, 768, or 1440 CSS pixels.
