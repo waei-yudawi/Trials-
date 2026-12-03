@@ -1,0 +1,1 @@
+V40.24: Nine redundant navigation image variants consolidated; crimson embedded in nine WebP files; static asset paths and WebP integrity checked; node syntax checked. Browser retest did not complete; production CMS not verified.

@@ -1,0 +1,27 @@
+screens [['screen-home', 'block'], ['screen-knowledge', 'block'], ['screen-team-field', 'block'], ['screen-anatomy', 'block'], ['screen-lab', 'block'], ['screen-research', 'block'], ['screen-calc', 'block'], ['screen-sayno', 'block'], ['screen-literature', 'block'], ['screen-community', 'block']]
+nav 1
+parts السائل، التسخين، البطارية.
+liquid قد يحتوي السائل على النيكوتين.
+
+النيكوتين
+البروبيلين غليكول
+الغليسرين النباتي
+المنكهات
+heat تسخين السائل يؤدي إلى تكوّن الرذاذ.
+
+شاهد التسخين
+الألدهيدات
+جسيمات المعادن
+جسيمات دقيقة
+aerosol الفيب ليس مجرد بخار ماء؛ بل ينتج رذاذاً قد يحتوي على مواد كيميائية قد تضر الرئتين، وقد يحتوي على النيكوتين.
+
+الألدهيدات
+جسيمات المعادن
+جسيمات دقيقة
+shortTermSymptomsGrid [8, 310, 2043, 'flex']
+anatomyOrgansPillButtons [10, 340, 755, 'flex']
+recovery True
+image [0, 0, 300, 400, 'contain']
+publicFaqCards [2, 334, 564, 'flex']
+awarenessVideosGridContainer [2, 324, 547, 'flex']
+errors []

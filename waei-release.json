@@ -1,14 +1,15 @@
 {
-  "release": "V40.21 Performance + Recovery + Glass UI",
-  "version": "40.21",
+  "release": "V40.24 Asset Cleanup",
+  "version": "40.24",
   "date": "2026-12-03",
-  "status": "local-static-and-runtime-validation-passed",
+  "status": "local-validation",
   "deployment": "not-published",
-  "based_on": "V40.18 full package with V40.19 recovery/knowledge refinements",
+  "based_on": "V40.23",
   "changes": [
-    "Correct three invalid team-field property accesses in shared V8 configuration.",
-    "Map journey art by visible stage position, not underlying story ID; reuse expressive existing art for habit and withdrawal.",
-    "Five new journey illustrations; grayscale navigation assets; cartoon vape overview."
+    "Restore local vape liquid and aerosol educational baseline; preserve cloud overrides",
+    "Remove blocking first-paint gate",
+    "Scope horizontal rails and flat navigation",
+    "Consolidate nine navigation image pairs; bake crimson into image pixels; remove navigation CSS tint"
   ],
   "bundle": "waei-app.js",
   "styles": "waei-interface.css",
@@ -24,7 +25,7 @@
     "Strengthened recovery swipe pointer capture and excluded demo team-story records from all team opinion paths.",
     "Enhanced short-term symptom art depth and responsive sizing without clipping transparent Adam illustrations.",
     "Replaced the Tailwind browser CDN compiler with a locally precompiled stylesheet to remove runtime compilation and a major external dependency.",
-    "Unified all release and cache-busting references at V40.21."
+    "Unified all release and cache-busting references at V40.24."
   ],
-  "validation": "Static validation and isolated Chromium interaction tests passed; external production CDN/Supabase integration and live GitHub Pages deployment were not exercised."
+  "validation": "See local test report; production CMS not verified"
 }
