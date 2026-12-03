@@ -1985,3 +1985,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  });
  document.addEventListener('keydown',e=>{const part=e.target.closest?.('[data-wy41-part]');if(part&&(e.key==='Enter'||e.key===' ')){e.preventDefault();part.click();}});
 })();
+
+;(() => {
+ function initGuideWave(){
+ const root=document.querySelector('.wy46-farewell'); if(!root || root.dataset.ready) return; root.dataset.ready='1';
+ const arm=root.querySelector('.wy46-arm'), message=root.querySelector('.wy46-message'), close=root.querySelector('.wy46-close');
+ function toggle(open){message.hidden=!open; arm.hidden=open; arm.setAttribute('aria-expanded',String(open)); if(open) close.focus({preventScroll:true}); else arm.focus({preventScroll:true});}
+ arm.addEventListener('click',()=>toggle(true)); close.addEventListener('click',()=>toggle(false)); root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!message.hidden) toggle(false);});
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initGuideWave,{once:true}); else initGuideWave();
+})();
